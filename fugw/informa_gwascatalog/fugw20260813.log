@@ -1,0 +1,3606 @@
+[START] gpu=1 a=0.10 r=0.1 e=1e-05 f=BCmodernbertST
+[START] gpu=3 a=0.10 r=0.1 e=1e-03 f=BCmodernbertST
+[START] gpu=2 a=0.10 r=0.1 e=1e-04 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho0.1_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:42:10] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho0.1_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:42:10] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho0.1_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:42:10] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+
+[10:42:11] BCD step 1/10   FUGW loss:      0.30417269468307495     Validation   dense.py:521
+           loss:        0.30417269468307495                                                 
+
+[10:42:11] BCD step 1/10   FUGW loss:      0.29857200384140015     Validation   dense.py:521
+           loss:        0.29857200384140015                                                 
+
+[10:42:11] BCD step 1/10   FUGW loss:      0.3958185911178589      Validation   dense.py:521
+           loss:        0.3958185911178589                                                  
+
+
+
+
+[10:42:12] BCD step 2/10   FUGW loss:      0.25270769000053406     Validation   dense.py:521
+           loss:        0.25270769000053406                                                 
+
+[10:42:12] BCD step 2/10   FUGW loss:      0.2407471239566803      Validation   dense.py:521
+           loss:        0.2407471239566803                                                  
+
+[10:42:12] BCD step 2/10   FUGW loss:      0.3327883780002594      Validation   dense.py:521
+           loss:        0.3327883780002594                                                  
+
+
+
+
+[10:42:13] BCD step 3/10   FUGW loss:      0.20872077345848083     Validation   dense.py:521
+           loss:        0.20872077345848083                                                 
+
+[10:42:13] BCD step 3/10   FUGW loss:      0.20188920199871063     Validation   dense.py:521
+           loss:        0.20188920199871063                                                 
+
+[10:42:13] BCD step 3/10   FUGW loss:      0.3056958019733429      Validation   dense.py:521
+           loss:        0.3056958019733429                                                  
+
+
+
+
+[10:42:14] BCD step 4/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:15] BCD step 4/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:15] BCD step 4/10   FUGW loss:      0.2888745963573456      Validation   dense.py:521
+           loss:        0.2888745963573456                                                  
+
+
+
+
+[10:42:15] BCD step 5/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:16] BCD step 5/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:16] BCD step 5/10   FUGW loss:      0.2760567367076874      Validation   dense.py:521
+           loss:        0.2760567367076874                                                  
+
+
+
+
+[10:42:16] BCD step 6/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:17] BCD step 6/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:17] BCD step 6/10   FUGW loss:      0.2647462785243988      Validation   dense.py:521
+           loss:        0.2647462785243988                                                  
+
+
+
+
+[10:42:18] BCD step 7/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:18] BCD step 7/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:18] BCD step 7/10   FUGW loss:      0.2534787654876709      Validation   dense.py:521
+           loss:        0.2534787654876709                                                  
+
+
+
+
+[10:42:19] BCD step 8/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:19] BCD step 8/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:19] BCD step 8/10   FUGW loss:      0.240912064909935       Validation   dense.py:521
+           loss:        0.240912064909935                                                   
+
+
+
+
+[10:42:20] BCD step 9/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:20] BCD step 9/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+[10:42:20] BCD step 9/10   FUGW loss:      0.22568678855895996     Validation   dense.py:521
+           loss:        0.22568678855895996                                                 
+
+
+
+[10:42:21] BCD step 10/10  FUGW loss:      nan     Validation loss:        nan  dense.py:521
+           There is NaN in coupling                                             dense.py:541
+
+
+[10:42:22] BCD step 10/10  FUGW loss:      nan     Validation loss:        nan  dense.py:521
+           There is NaN in coupling                                             dense.py:541
+[ERROR] losses are NaN.
+
+[10:42:22] BCD step 10/10  FUGW loss:      0.20876044034957886     Validation   dense.py:521
+           loss:        0.20876044034957886                                                 
+[ERROR] losses are NaN.
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           1e-05
+rho:                           0.1
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.010732654482126236
+Gromov–Wasserstein (geometry): 8.253417036030442e-06
+Marginal constraint dim1:      0.9938932061195374
+Marginal constraint dim2:      0.9970080852508545
+Regularization (entropy):      1.010303258895874
+Total:                         0.20876044034957886
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.01894841529428959
+[10:42:23] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.10_rho0.1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[ERROR] The path or file output/alpha0.10_rho0.1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl doesn't exist.
+[DONE ] gpu=2 a=0.10 r=0.1 e=1e-04 f=BCmodernbertST
+[START] gpu=2 a=0.10 r=0.1 e=1e-02 f=BCmodernbertST
+[ERROR] The path or file output/alpha0.10_rho0.1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl doesn't exist.
+[DONE ] gpu=3 a=0.10 r=0.1 e=1e-03 f=BCmodernbertST
+[START] gpu=3 a=0.10 r=1 e=1e-05 f=BCmodernbertST
+[10:42:27] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho0.1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.10 r=0.1 e=1e-05 f=BCmodernbertST
+[START] gpu=1 a=0.10 r=1 e=1e-04 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho0.1_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:42:42] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho1_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:42:42] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:42:43] BCD step 1/10   FUGW loss:      0.3216559588909149      Validation   dense.py:521
+           loss:        0.3216559588909149                                                  
+
+
+
+[10:42:44] BCD step 1/10   FUGW loss:      0.9332345724105835      Validation   dense.py:521
+           loss:        0.9332345724105835                                                  
+
+[10:42:44] BCD step 2/10   FUGW loss:      0.23671194911003113     Validation   dense.py:521
+           loss:        0.23671194911003113                                                 
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho1_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:42:44] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:42:45] BCD step 2/10   FUGW loss:      0.5575567483901978      Validation   dense.py:521
+           loss:        0.5575567483901978                                                  
+
+
+[10:42:45] BCD step 3/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+
+[10:42:46] BCD step 1/10   FUGW loss:      0.45338869094848633     Validation   dense.py:521
+           loss:        0.45338869094848633                                                 
+
+
+[10:42:46] BCD step 3/10   FUGW loss:      0.477268248796463       Validation   dense.py:521
+           loss:        0.477268248796463                                                   
+
+
+[10:42:46] BCD step 4/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+
+[10:42:47] BCD step 2/10   FUGW loss:      0.44949227571487427     Validation   dense.py:521
+           loss:        0.44949227571487427                                                 
+
+
+[10:42:47] BCD step 4/10   FUGW loss:      0.45957034826278687     Validation   dense.py:521
+           loss:        0.45957034826278687                                                 
+
+
+[10:42:47] BCD step 5/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+
+[10:42:48] BCD step 3/10   FUGW loss:      0.44816190004348755     Validation   dense.py:521
+           loss:        0.44816190004348755                                                 
+
+
+[10:42:48] BCD step 5/10   FUGW loss:      0.4542774558067322      Validation   dense.py:521
+           loss:        0.4542774558067322                                                  
+
+
+[10:42:49] BCD step 6/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+
+[10:42:49] BCD step 4/10   FUGW loss:      0.4476467967033386      Validation   dense.py:521
+           loss:        0.4476467967033386                                                  
+
+
+[10:42:49] BCD step 6/10   FUGW loss:      0.45183247327804565     Validation   dense.py:521
+           loss:        0.45183247327804565                                                 
+
+
+[10:42:50] BCD step 7/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+
+[10:42:50] BCD step 5/10   FUGW loss:      0.44743943214416504     Validation   dense.py:521
+           loss:        0.44743943214416504                                                 
+
+
+[10:42:51] BCD step 7/10   FUGW loss:      0.4506872892379761      Validation   dense.py:521
+           loss:        0.4506872892379761                                                  
+
+
+[10:42:51] BCD step 8/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+
+[10:42:51] BCD step 6/10   FUGW loss:      0.4473539888858795      Validation   dense.py:521
+           loss:        0.4473539888858795                                                  
+
+
+[10:42:52] BCD step 8/10   FUGW loss:      0.4499678611755371      Validation   dense.py:521
+           loss:        0.4499678611755371                                                  
+
+
+[10:42:52] BCD step 9/10   FUGW loss:      nan     Validation loss:        nan  dense.py:521
+
+
+[10:42:53] BCD step 7/10   FUGW loss:      0.44731828570365906     Validation   dense.py:521
+           loss:        0.44731828570365906                                                 
+
+
+[10:42:53] BCD step 9/10   FUGW loss:      0.44955700635910034     Validation   dense.py:521
+           loss:        0.44955700635910034                                                 
+
+
+[10:42:53] BCD step 10/10  FUGW loss:      nan     Validation loss:        nan  dense.py:521
+           There is NaN in coupling                                             dense.py:541
+
+
+[10:42:54] BCD step 8/10   FUGW loss:      0.4473031759262085      Validation   dense.py:521
+           loss:        0.4473031759262085                                                  
+[ERROR] losses are NaN.
+
+[10:42:54] BCD step 10/10  FUGW loss:      0.44924449920654297     Validation   dense.py:521
+           loss:        0.44924449920654297                                                 
+
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           1e-05
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.4899060130119324
+Gromov–Wasserstein (geometry): 0.02384781837463379
+Marginal constraint dim1:      0.0023007190320640802
+Marginal constraint dim2:      0.0035101096145808697
+Regularization (entropy):      13.348230361938477
+Total:                         0.44924449920654297
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9676624536514282
+[10:42:55] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:42:55] BCD step 9/10   FUGW loss:      0.44729703664779663     Validation   dense.py:521
+           loss:        0.44729703664779663                                                 
+[ERROR] The path or file output/alpha0.10_rho0.1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl doesn't exist.
+[DONE ] gpu=2 a=0.10 r=0.1 e=1e-02 f=BCmodernbertST
+[START] gpu=2 a=0.10 r=1 e=1e-03 f=BCmodernbertST
+[OK] Saved: output/alpha0.10_rho1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+[10:42:56] BCD step 10/10  FUGW loss:      0.4472942352294922      Validation   dense.py:521
+           loss:        0.4472942352294922                                                  
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           0.0001
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.4762440323829651
+Gromov–Wasserstein (geometry): 0.022538717836141586
+Marginal constraint dim1:      0.007155140861868858
+Marginal constraint dim2:      0.008011138997972012
+Regularization (entropy):      12.544657707214355
+Total:                         0.4472942352294922
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.940935492515564
+[10:42:57] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.10_rho1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:42:58] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.10 r=1 e=1e-05 f=BCmodernbertST
+[START] gpu=3 a=0.10 r=1 e=1e-02 f=BCmodernbertST
+[10:43:00] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.10 r=1 e=1e-04 f=BCmodernbertST
+[START] gpu=1 a=0.10 r=10 e=1e-05 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho1_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:43:13] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:43:14] BCD step 1/10   FUGW loss:      0.4584471881389618      Validation   dense.py:521
+           loss:        0.4584471881389618                                                  
+
+
+[10:43:16] BCD step 2/10   FUGW loss:      0.4581974744796753      Validation   dense.py:521
+           loss:        0.4581974744796753                                                  
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho1_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:43:16] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:43:17] BCD step 3/10   FUGW loss:      0.458192378282547       Validation   dense.py:521
+           loss:        0.458192378282547                                                   
+
+[10:43:17] BCD step 1/10   FUGW loss:      0.5228456854820251      Validation   dense.py:521
+           loss:        0.5228456854820251                                                  
+
+
+
+[10:43:18] BCD step 4/10   FUGW loss:      0.458191841840744       Validation   dense.py:521
+           loss:        0.458191841840744                                                   
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho10_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:43:18] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+[10:43:18] BCD step 2/10   FUGW loss:      0.5226423740386963      Validation   dense.py:521
+           loss:        0.5226423740386963                                                  
+
+
+
+
+[10:43:19] BCD step 5/10   FUGW loss:      0.45819175243377686     Validation   dense.py:521
+           loss:        0.45819175243377686                                                 
+
+[10:43:19] BCD step 1/10   FUGW loss:      5.440849304199219       Validation   dense.py:521
+           loss:        5.440849304199219                                                   
+
+[10:43:20] BCD step 3/10   FUGW loss:      0.5226422548294067      Validation   dense.py:521
+           loss:        0.5226422548294067                                                  
+
+
+
+
+[10:43:20] BCD step 6/10   FUGW loss:      0.45819181203842163     Validation   dense.py:521
+           loss:        0.45819181203842163                                                 
+
+[10:43:20] BCD step 2/10   FUGW loss:      1.536463975906372       Validation   dense.py:521
+           loss:        1.536463975906372                                                   
+
+
+[10:43:21] BCD step 4/10   FUGW loss:      0.522642195224762       Validation   dense.py:521
+           loss:        0.522642195224762                                                   
+
+
+[10:43:21] BCD step 7/10   FUGW loss:      0.4581918716430664      Validation   dense.py:521
+           loss:        0.4581918716430664                                                  
+
+
+[10:43:21] BCD step 3/10   FUGW loss:      0.7229675650596619      Validation   dense.py:521
+           loss:        0.7229675650596619                                                  
+
+
+[10:43:22] BCD step 5/10   FUGW loss:      0.5226422548294067      Validation   dense.py:521
+           loss:        0.5226422548294067                                                  
+
+
+[10:43:23] BCD step 8/10   FUGW loss:      0.45819172263145447     Validation   dense.py:521
+           loss:        0.45819172263145447                                                 
+
+
+[10:43:23] BCD step 4/10   FUGW loss:      0.5528428554534912      Validation   dense.py:521
+           loss:        0.5528428554534912                                                  
+
+
+[10:43:23] BCD step 6/10   FUGW loss:      0.5226423144340515      Validation   dense.py:521
+           loss:        0.5226423144340515                                                  
+
+
+[10:43:24] BCD step 9/10   FUGW loss:      0.4581916928291321      Validation   dense.py:521
+           loss:        0.4581916928291321                                                  
+
+
+[10:43:24] BCD step 5/10   FUGW loss:      0.4964119791984558      Validation   dense.py:521
+           loss:        0.4964119791984558                                                  
+
+
+[10:43:24] BCD step 7/10   FUGW loss:      0.5226422548294067      Validation   dense.py:521
+           loss:        0.5226422548294067                                                  
+
+
+[10:43:25] BCD step 10/10  FUGW loss:      0.45819181203842163     Validation   dense.py:521
+           loss:        0.45819181203842163                                                 
+
+
+[10:43:25] BCD step 6/10   FUGW loss:      0.47950440645217896     Validation   dense.py:521
+           loss:        0.47950440645217896                                                 
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           0.001
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.47483962774276733
+Gromov–Wasserstein (geometry): 0.022397659718990326
+Marginal constraint dim1:      0.008038049563765526
+Marginal constraint dim2:      0.008885471150279045
+Regularization (entropy):      11.672883987426758
+Total:                         0.45819181203842163
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9369120001792908
+[10:43:26] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:43:26] BCD step 8/10   FUGW loss:      0.522642195224762       Validation   dense.py:521
+           loss:        0.522642195224762                                                   
+
+[OK] Saved: output/alpha0.10_rho1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+[10:43:26] BCD step 7/10   FUGW loss:      0.469682514667511       Validation   dense.py:521
+           loss:        0.469682514667511                                                   
+
+[10:43:27] BCD step 9/10   FUGW loss:      0.5226422548294067      Validation   dense.py:521
+           loss:        0.5226422548294067                                                  
+
+
+
+[10:43:28] BCD step 8/10   FUGW loss:      0.4660285413265228      Validation   dense.py:521
+           loss:        0.4660285413265228                                                  
+
+[10:43:28] BCD step 10/10  FUGW loss:      0.522642195224762       Validation   dense.py:521
+           loss:        0.522642195224762                                                   
+
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           0.01
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5101834535598755
+Gromov–Wasserstein (geometry): 0.024663422256708145
+Marginal constraint dim1:      0.01134181022644043
+Marginal constraint dim2:      0.011694085784256458
+Regularization (entropy):      3.79748797416687
+Total:                         0.522642195224762
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9242286086082458
+[10:43:29] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:43:29] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[10:43:29] BCD step 9/10   FUGW loss:      0.464033305644989       Validation   dense.py:521
+           loss:        0.464033305644989                                                   
+[OK] wrote 1326 pairs to: output/alpha0.10_rho1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[OK] Saved: output/alpha0.10_rho1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[DONE ] gpu=2 a=0.10 r=1 e=1e-03 f=BCmodernbertST
+[START] gpu=2 a=0.10 r=10 e=1e-04 f=BCmodernbertST
+
+
+[10:43:30] BCD step 10/10  FUGW loss:      0.4630221426486969      Validation   dense.py:521
+           loss:        0.4630221426486969                                                  
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           1e-05
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5083403587341309
+Gromov–Wasserstein (geometry): 0.025428082793951035
+Marginal constraint dim1:      5.549268735194346e-06
+Marginal constraint dim2:      0.0002775488537736237
+Regularization (entropy):      14.206226348876953
+Total:                         0.4630221426486969
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9987772703170776
+[10:43:31] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.10_rho10_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:43:32] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.10 r=1 e=1e-02 f=BCmodernbertST
+[START] gpu=3 a=0.10 r=10 e=1e-03 f=BCmodernbertST
+[10:43:34] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho10_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.10 r=10 e=1e-05 f=BCmodernbertST
+[START] gpu=1 a=0.10 r=10 e=1e-02 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho10_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:43:47] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:43:49] BCD step 1/10   FUGW loss:      0.46413087844848633     Validation   dense.py:521
+           loss:        0.46413087844848633                                                 
+
+
+[10:43:50] BCD step 2/10   FUGW loss:      0.4617762863636017      Validation   dense.py:521
+           loss:        0.4617762863636017                                                  
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho10_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:43:50] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:43:51] BCD step 3/10   FUGW loss:      0.4615913927555084      Validation   dense.py:521
+           loss:        0.4615913927555084                                                  
+
+[10:43:51] BCD step 1/10   FUGW loss:      0.47382059693336487     Validation   dense.py:521
+           loss:        0.47382059693336487                                                 
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho10_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:43:52] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:43:52] BCD step 4/10   FUGW loss:      0.46152645349502563     Validation   dense.py:521
+           loss:        0.46152645349502563                                                 
+
+
+[10:43:52] BCD step 2/10   FUGW loss:      0.4734102785587311      Validation   dense.py:521
+           loss:        0.4734102785587311                                                  
+
+
+[10:43:53] BCD step 1/10   FUGW loss:      0.5430443286895752      Validation   dense.py:521
+           loss:        0.5430443286895752                                                  
+
+
+[10:43:53] BCD step 5/10   FUGW loss:      0.46147868037223816     Validation   dense.py:521
+           loss:        0.46147868037223816                                                 
+
+
+[10:43:54] BCD step 3/10   FUGW loss:      0.4732687175273895      Validation   dense.py:521
+           loss:        0.4732687175273895                                                  
+
+
+[10:43:54] BCD step 2/10   FUGW loss:      0.5430068373680115      Validation   dense.py:521
+           loss:        0.5430068373680115                                                  
+
+
+[10:43:54] BCD step 6/10   FUGW loss:      0.46144092082977295     Validation   dense.py:521
+           loss:        0.46144092082977295                                                 
+
+
+[10:43:55] BCD step 4/10   FUGW loss:      0.4732166826725006      Validation   dense.py:521
+           loss:        0.4732166826725006                                                  
+
+
+[10:43:55] BCD step 3/10   FUGW loss:      0.5430058240890503      Validation   dense.py:521
+           loss:        0.5430058240890503                                                  
+
+
+[10:43:55] BCD step 7/10   FUGW loss:      0.46140605211257935     Validation   dense.py:521
+           loss:        0.46140605211257935                                                 
+
+
+[10:43:56] BCD step 5/10   FUGW loss:      0.4731963574886322      Validation   dense.py:521
+           loss:        0.4731963574886322                                                  
+
+
+[10:43:56] BCD step 4/10   FUGW loss:      0.5430055260658264      Validation   dense.py:521
+           loss:        0.5430055260658264                                                  
+
+[10:43:57] BCD step 8/10   FUGW loss:      0.461374431848526       Validation   dense.py:521
+           loss:        0.461374431848526                                                   
+
+
+
+
+[10:43:57] BCD step 6/10   FUGW loss:      0.4731886386871338      Validation   dense.py:521
+           loss:        0.4731886386871338                                                  
+
+[10:43:58] BCD step 5/10   FUGW loss:      0.5430064797401428      Validation   dense.py:521
+           loss:        0.5430064797401428                                                  
+
+[10:43:58] BCD step 9/10   FUGW loss:      0.4613425135612488      Validation   dense.py:521
+           loss:        0.4613425135612488                                                  
+
+
+
+
+[10:43:58] BCD step 7/10   FUGW loss:      0.4731859564781189      Validation   dense.py:521
+           loss:        0.4731859564781189                                                  
+
+[10:43:59] BCD step 6/10   FUGW loss:      0.5430068969726562      Validation   dense.py:521
+           loss:        0.5430068969726562                                                  
+
+[10:43:59] BCD step 10/10  FUGW loss:      0.46131429076194763     Validation   dense.py:521
+           loss:        0.46131429076194763                                                 
+
+
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           0.0001
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5076292753219604
+Gromov–Wasserstein (geometry): 0.025345101952552795
+Marginal constraint dim1:      2.120728458976373e-05
+Marginal constraint dim2:      2.9466224077623338e-05
+Regularization (entropy):      14.067411422729492
+Total:                         0.46131429076194763
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9969233870506287
+[10:44:00] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:44:00] BCD step 8/10   FUGW loss:      0.47318536043167114     Validation   dense.py:521
+           loss:        0.47318536043167114                                                 
+[OK] Saved: output/alpha0.10_rho10_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+[10:44:00] BCD step 7/10   FUGW loss:      0.5430046319961548      Validation   dense.py:521
+           loss:        0.5430046319961548                                                  
+
+
+
+[10:44:01] BCD step 9/10   FUGW loss:      0.4731854796409607      Validation   dense.py:521
+           loss:        0.4731854796409607                                                  
+
+[10:44:01] BCD step 8/10   FUGW loss:      0.5430058836936951      Validation   dense.py:521
+           loss:        0.5430058836936951                                                  
+
+
+
+[10:44:02] BCD step 10/10  FUGW loss:      0.4731835722923279      Validation   dense.py:521
+           loss:        0.4731835722923279                                                  
+[10:44:03] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+
+[10:44:03] BCD step 9/10   FUGW loss:      0.5430068969726562      Validation   dense.py:521
+           loss:        0.5430068969726562                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho10_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           0.001
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5066788196563721
+Gromov–Wasserstein (geometry): 0.02523285523056984
+Marginal constraint dim1:      7.65357181080617e-05
+Marginal constraint dim2:      8.45910981297493e-05
+Regularization (entropy):      13.038110733032227
+Total:                         0.4731835722923279
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9939449429512024
+[10:44:03] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.10_rho10_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[DONE ] gpu=2 a=0.10 r=10 e=1e-04 f=BCmodernbertST
+[START] gpu=2 a=0.10 r=50 e=1e-05 f=BCmodernbertST
+
+
+[10:44:04] BCD step 10/10  FUGW loss:      0.5430068969726562      Validation   dense.py:521
+           loss:        0.5430068969726562                                                  
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           0.01
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5541703701019287
+Gromov–Wasserstein (geometry): 0.028714239597320557
+Marginal constraint dim1:      0.00010973169992212206
+Marginal constraint dim2:      0.0001125698909163475
+Regularization (entropy):      3.915919780731201
+Total:                         0.5430068969726562
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9926362037658691
+[10:44:05] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.10_rho10_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:44:06] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho10_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.10 r=10 e=1e-03 f=BCmodernbertST
+[START] gpu=3 a=0.10 r=50 e=1e-04 f=BCmodernbertST
+[10:44:08] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho10_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.10 r=10 e=1e-02 f=BCmodernbertST
+[START] gpu=1 a=0.10 r=50 e=1e-03 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho50_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:44:21] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:44:22] BCD step 1/10   FUGW loss:      25.09264373779297       Validation   dense.py:521
+           loss:        25.09264373779297                                                   
+
+
+[10:44:23] BCD step 2/10   FUGW loss:      5.976653575897217       Validation   dense.py:521
+           loss:        5.976653575897217                                                   
+
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho50_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:44:24] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+[10:44:24] BCD step 3/10   FUGW loss:      1.798985481262207       Validation   dense.py:521
+           loss:        1.798985481262207                                                   
+
+
+
+[10:44:25] BCD step 1/10   FUGW loss:      0.4740833640098572      Validation   dense.py:521
+           loss:        0.4740833640098572                                                  
+
+[10:44:26] BCD step 4/10   FUGW loss:      0.9225459098815918      Validation   dense.py:521
+           loss:        0.9225459098815918                                                  
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho50_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:44:26] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+
+[10:44:26] BCD step 2/10   FUGW loss:      0.4629490077495575      Validation   dense.py:521
+           loss:        0.4629490077495575                                                  
+
+[10:44:27] BCD step 5/10   FUGW loss:      0.637807309627533       Validation   dense.py:521
+           loss:        0.637807309627533                                                   
+
+[10:44:27] BCD step 1/10   FUGW loss:      0.47468051314353943     Validation   dense.py:521
+           loss:        0.47468051314353943                                                 
+
+
+
+
+[10:44:28] BCD step 3/10   FUGW loss:      0.4624274969100952      Validation   dense.py:521
+           loss:        0.4624274969100952                                                  
+
+[10:44:28] BCD step 6/10   FUGW loss:      0.5567710399627686      Validation   dense.py:521
+           loss:        0.5567710399627686                                                  
+
+[10:44:28] BCD step 2/10   FUGW loss:      0.47461333870887756     Validation   dense.py:521
+           loss:        0.47461333870887756                                                 
+
+
+
+
+[10:44:29] BCD step 4/10   FUGW loss:      0.46239978075027466     Validation   dense.py:521
+           loss:        0.46239978075027466                                                 
+
+[10:44:29] BCD step 7/10   FUGW loss:      0.5078232884407043      Validation   dense.py:521
+           loss:        0.5078232884407043                                                  
+
+[10:44:29] BCD step 3/10   FUGW loss:      0.47459685802459717     Validation   dense.py:521
+           loss:        0.47459685802459717                                                 
+
+
+
+
+[10:44:30] BCD step 5/10   FUGW loss:      0.46235406398773193     Validation   dense.py:521
+           loss:        0.46235406398773193                                                 
+
+[10:44:30] BCD step 8/10   FUGW loss:      0.49019283056259155     Validation   dense.py:521
+           loss:        0.49019283056259155                                                 
+
+[10:44:30] BCD step 4/10   FUGW loss:      0.47456657886505127     Validation   dense.py:521
+           loss:        0.47456657886505127                                                 
+
+
+
+
+[10:44:31] BCD step 6/10   FUGW loss:      0.46234452724456787     Validation   dense.py:521
+           loss:        0.46234452724456787                                                 
+
+[10:44:31] BCD step 9/10   FUGW loss:      0.4789707660675049      Validation   dense.py:521
+           loss:        0.4789707660675049                                                  
+
+[10:44:32] BCD step 5/10   FUGW loss:      0.4745587110519409      Validation   dense.py:521
+           loss:        0.4745587110519409                                                  
+
+
+
+
+[10:44:32] BCD step 7/10   FUGW loss:      0.46234267950057983     Validation   dense.py:521
+           loss:        0.46234267950057983                                                 
+
+[10:44:33] BCD step 10/10  FUGW loss:      0.4746415317058563      Validation   dense.py:521
+           loss:        0.4746415317058563                                                  
+
+
+[10:44:33] BCD step 6/10   FUGW loss:      0.4745469391345978      Validation   dense.py:521
+           loss:        0.4745469391345978                                                  
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           1e-05
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5094008445739746
+Gromov–Wasserstein (geometry): 0.025518309324979782
+Marginal constraint dim1:      8.371458761757822e-07
+Marginal constraint dim2:      0.0002688916865736246
+Regularization (entropy):      14.254175186157227
+Total:                         0.4746415317058563
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        1.0005059242248535
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:44:33] BCD step 8/10   FUGW loss:      0.46230295300483704     Validation   dense.py:521
+           loss:        0.46230295300483704                                                 
+[OK] Saved: output/alpha0.10_rho50_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+
+[10:44:34] BCD step 7/10   FUGW loss:      0.47454336285591125     Validation   dense.py:521
+           loss:        0.47454336285591125                                                 
+
+[10:44:35] BCD step 9/10   FUGW loss:      0.46230632066726685     Validation   dense.py:521
+           loss:        0.46230632066726685                                                 
+
+
+
+[10:44:35] BCD step 8/10   FUGW loss:      0.474526584148407       Validation   dense.py:521
+           loss:        0.474526584148407                                                   
+
+[10:44:36] BCD step 10/10  FUGW loss:      0.4622994065284729      Validation   dense.py:521
+           loss:        0.4622994065284729                                                  
+
+[10:44:36] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           0.0001
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.50920569896698
+Gromov–Wasserstein (geometry): 0.025481678545475006
+Marginal constraint dim1:      4.906800086246221e-07
+Marginal constraint dim2:      5.501276518771192e-07
+Regularization (entropy):      14.140918731689453
+Total:                         0.4622994065284729
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9995599389076233
+[10:44:37] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho50_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+
+[10:44:37] BCD step 9/10   FUGW loss:      0.47452306747436523     Validation   dense.py:521
+           loss:        0.47452306747436523                                                 
+[OK] Saved: output/alpha0.10_rho50_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[DONE ] gpu=2 a=0.10 r=50 e=1e-05 f=BCmodernbertST
+[START] gpu=2 a=0.10 r=50 e=1e-02 f=BCmodernbertST
+
+
+[10:44:38] BCD step 10/10  FUGW loss:      0.47451144456863403     Validation   dense.py:521
+           loss:        0.47451144456863403                                                 
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           0.001
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5096116662025452
+Gromov–Wasserstein (geometry): 0.02550319954752922
+Marginal constraint dim1:      1.2733535186271183e-06
+Marginal constraint dim2:      1.571082066220697e-06
+Regularization (entropy):      13.16839599609375
+Total:                         0.47451144456863403
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9991738200187683
+[10:44:39] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.10_rho50_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:44:40] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho50_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.10 r=50 e=1e-04 f=BCmodernbertST
+[START] gpu=3 a=0.50 r=0.1 e=1e-05 f=BCmodernbertST
+[10:44:42] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.10_rho50_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.10 r=50 e=1e-03 f=BCmodernbertST
+[START] gpu=1 a=0.50 r=0.1 e=1e-04 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.10_rho50_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:44:55] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:44:56] BCD step 1/10   FUGW loss:      0.5449150204658508      Validation   dense.py:521
+           loss:        0.5449150204658508                                                  
+
+
+[10:44:57] BCD step 2/10   FUGW loss:      0.5448029041290283      Validation   dense.py:521
+           loss:        0.5448029041290283                                                  
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho0.1_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:44:57] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:44:58] BCD step 3/10   FUGW loss:      0.5447736978530884      Validation   dense.py:521
+           loss:        0.5447736978530884                                                  
+
+[10:44:59] BCD step 1/10   FUGW loss:      0.2466144561767578      Validation   dense.py:521
+           loss:        0.2466144561767578                                                  
+
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho0.1_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:44:59] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+[10:45:00] BCD step 4/10   FUGW loss:      0.5447758436203003      Validation   dense.py:521
+           loss:        0.5447758436203003                                                  
+
+[10:45:00] BCD step 2/10   FUGW loss:      0.22269271314144135     Validation   dense.py:521
+           loss:        0.22269271314144135                                                 
+
+
+
+
+[10:45:01] BCD step 1/10   FUGW loss:      0.21271611750125885     Validation   dense.py:521
+           loss:        0.21271611750125885                                                 
+
+[10:45:01] BCD step 5/10   FUGW loss:      0.5447676777839661      Validation   dense.py:521
+           loss:        0.5447676777839661                                                  
+
+[10:45:01] BCD step 3/10   FUGW loss:      0.2150660753250122      Validation   dense.py:521
+           loss:        0.2150660753250122                                                  
+
+
+
+
+[10:45:02] BCD step 2/10   FUGW loss:      0.2074296474456787      Validation   dense.py:521
+           loss:        0.2074296474456787                                                  
+
+[10:45:02] BCD step 6/10   FUGW loss:      0.5447721481323242      Validation   dense.py:521
+           loss:        0.5447721481323242                                                  
+
+[10:45:02] BCD step 4/10   FUGW loss:      0.2115359902381897      Validation   dense.py:521
+           loss:        0.2115359902381897                                                  
+
+
+
+
+[10:45:03] BCD step 3/10   FUGW loss:      0.20694926381111145     Validation   dense.py:521
+           loss:        0.20694926381111145                                                 
+
+[10:45:03] BCD step 7/10   FUGW loss:      0.5447752475738525      Validation   dense.py:521
+           loss:        0.5447752475738525                                                  
+
+[10:45:03] BCD step 5/10   FUGW loss:      0.20965421199798584     Validation   dense.py:521
+           loss:        0.20965421199798584                                                 
+
+
+
+
+[10:45:04] BCD step 4/10   FUGW loss:      0.20688433945178986     Validation   dense.py:521
+           loss:        0.20688433945178986                                                 
+
+[10:45:04] BCD step 8/10   FUGW loss:      0.544781506061554       Validation   dense.py:521
+           loss:        0.544781506061554                                                   
+
+[10:45:04] BCD step 6/10   FUGW loss:      0.20853391289710999     Validation   dense.py:521
+           loss:        0.20853391289710999                                                 
+
+
+
+
+[10:45:05] BCD step 5/10   FUGW loss:      0.20687340199947357     Validation   dense.py:521
+           loss:        0.20687340199947357                                                 
+
+[10:45:05] BCD step 9/10   FUGW loss:      0.544769823551178       Validation   dense.py:521
+           loss:        0.544769823551178                                                   
+
+[10:45:06] BCD step 7/10   FUGW loss:      0.2078453004360199      Validation   dense.py:521
+           loss:        0.2078453004360199                                                  
+
+
+
+
+[10:45:06] BCD step 6/10   FUGW loss:      0.2068713754415512      Validation   dense.py:521
+           loss:        0.2068713754415512                                                  
+
+[10:45:07] BCD step 10/10  FUGW loss:      0.5447728633880615      Validation   dense.py:521
+           loss:        0.5447728633880615                                                  
+
+[10:45:07] BCD step 8/10   FUGW loss:      0.207405686378479       Validation   dense.py:521
+           loss:        0.207405686378479                                                   
+
+======= hyperparameters =======
+alpha:                         0.1
+eps:                           0.01
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5579753518104553
+Gromov–Wasserstein (geometry): 0.029078155755996704
+Marginal constraint dim1:      4.303309651731979e-06
+Marginal constraint dim2:      4.303046807763167e-06
+Regularization (entropy):      3.9256937503814697
+Total:                         0.5447728633880615
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9985355138778687
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.10_rho50_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+[10:45:08] BCD step 7/10   FUGW loss:      0.20687098801136017     Validation   dense.py:521
+           loss:        0.20687098801136017                                                 
+
+[10:45:08] BCD step 9/10   FUGW loss:      0.20711730420589447     Validation   dense.py:521
+           loss:        0.20711730420589447                                                 
+
+
+
+[10:45:09] BCD step 8/10   FUGW loss:      0.206870898604393       Validation   dense.py:521
+           loss:        0.206870898604393                                                   
+
+[10:45:09] BCD step 10/10  FUGW loss:      0.206919863820076       Validation   dense.py:521
+           loss:        0.206919863820076                                                   
+
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           1e-05
+rho:                           0.1
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.27843454480171204
+Gromov–Wasserstein (geometry): 0.007978897541761398
+Marginal constraint dim1:      0.3020336925983429
+Marginal constraint dim2:      0.33458036184310913
+Regularization (entropy):      5.174330234527588
+Total:                         0.206919863820076
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.5809614062309265
+[10:45:10] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:45:10] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[10:45:10] BCD step 9/10   FUGW loss:      0.2068708837032318      Validation   dense.py:521
+           loss:        0.2068708837032318                                                  
+[OK] Saved: output/alpha0.50_rho0.1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[OK] wrote 1326 pairs to: output/alpha0.10_rho50_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=2 a=0.10 r=50 e=1e-02 f=BCmodernbertST
+[START] gpu=2 a=0.50 r=0.1 e=1e-03 f=BCmodernbertST
+
+
+[10:45:11] BCD step 10/10  FUGW loss:      0.20687086880207062     Validation   dense.py:521
+           loss:        0.20687086880207062                                                 
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.0001
+rho:                           0.1
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.25019389390945435
+Gromov–Wasserstein (geometry): 0.006558050401508808
+Marginal constraint dim1:      0.37311220169067383
+Marginal constraint dim2:      0.4074673652648926
+Regularization (entropy):      4.369278430938721
+Total:                         0.20687086880207062
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.5279768705368042
+[10:45:12] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.50_rho0.1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:45:13] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho0.1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.50 r=0.1 e=1e-05 f=BCmodernbertST
+[START] gpu=3 a=0.50 r=0.1 e=1e-02 f=BCmodernbertST
+[10:45:15] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho0.1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.50 r=0.1 e=1e-04 f=BCmodernbertST
+[START] gpu=1 a=0.50 r=1 e=1e-05 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho0.1_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:45:29] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:45:30] BCD step 1/10   FUGW loss:      0.2157118022441864      Validation   dense.py:521
+           loss:        0.2157118022441864                                                  
+
+
+[10:45:31] BCD step 2/10   FUGW loss:      0.21099025011062622     Validation   dense.py:521
+           loss:        0.21099025011062622                                                 
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho0.1_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:45:31] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:45:32] BCD step 3/10   FUGW loss:      0.21058125793933868     Validation   dense.py:521
+           loss:        0.21058125793933868                                                 
+
+[10:45:32] BCD step 1/10   FUGW loss:      0.24585223197937012     Validation   dense.py:521
+           loss:        0.24585223197937012                                                 
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho1_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:45:33] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:45:33] BCD step 4/10   FUGW loss:      0.21051785349845886     Validation   dense.py:521
+           loss:        0.21051785349845886                                                 
+
+
+[10:45:34] BCD step 2/10   FUGW loss:      0.23429304361343384     Validation   dense.py:521
+           loss:        0.23429304361343384                                                 
+
+
+[10:45:34] BCD step 1/10   FUGW loss:      0.4149991273880005      Validation   dense.py:521
+           loss:        0.4149991273880005                                                  
+
+
+[10:45:34] BCD step 5/10   FUGW loss:      0.21050594747066498     Validation   dense.py:521
+           loss:        0.21050594747066498                                                 
+
+
+[10:45:35] BCD step 3/10   FUGW loss:      0.23184092342853546     Validation   dense.py:521
+           loss:        0.23184092342853546                                                 
+
+
+[10:45:35] BCD step 2/10   FUGW loss:      0.28505969047546387     Validation   dense.py:521
+           loss:        0.28505969047546387                                                 
+
+
+[10:45:36] BCD step 6/10   FUGW loss:      0.21050351858139038     Validation   dense.py:521
+           loss:        0.21050351858139038                                                 
+
+
+[10:45:36] BCD step 4/10   FUGW loss:      0.2306702882051468      Validation   dense.py:521
+           loss:        0.2306702882051468                                                  
+
+
+[10:45:36] BCD step 3/10   FUGW loss:      0.26842355728149414     Validation   dense.py:521
+           loss:        0.26842355728149414                                                 
+
+
+[10:45:37] BCD step 7/10   FUGW loss:      0.2105030119419098      Validation   dense.py:521
+           loss:        0.2105030119419098                                                  
+
+
+[10:45:37] BCD step 5/10   FUGW loss:      0.22978575527668        Validation   dense.py:521
+           loss:        0.22978575527668                                                    
+
+
+[10:45:38] BCD step 4/10   FUGW loss:      0.26517564058303833     Validation   dense.py:521
+           loss:        0.26517564058303833                                                 
+
+
+[10:45:38] BCD step 8/10   FUGW loss:      0.21050292253494263     Validation   dense.py:521
+           loss:        0.21050292253494263                                                 
+
+
+[10:45:38] BCD step 6/10   FUGW loss:      0.2288280576467514      Validation   dense.py:521
+           loss:        0.2288280576467514                                                  
+
+
+[10:45:39] BCD step 5/10   FUGW loss:      0.2640376091003418      Validation   dense.py:521
+           loss:        0.2640376091003418                                                  
+
+
+[10:45:39] BCD step 9/10   FUGW loss:      0.21050289273262024     Validation   dense.py:521
+           loss:        0.21050289273262024                                                 
+
+
+[10:45:39] BCD step 7/10   FUGW loss:      0.22737078368663788     Validation   dense.py:521
+           loss:        0.22737078368663788                                                 
+
+
+[10:45:40] BCD step 6/10   FUGW loss:      0.2636367380619049      Validation   dense.py:521
+           loss:        0.2636367380619049                                                  
+
+
+[10:45:40] BCD step 10/10  FUGW loss:      0.21050286293029785     Validation   dense.py:521
+           loss:        0.21050286293029785                                                 
+
+
+[10:45:41] BCD step 8/10   FUGW loss:      0.224172443151474       Validation   dense.py:521
+           loss:        0.224172443151474                                                   
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.001
+rho:                           0.1
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.23104430735111237
+Gromov–Wasserstein (geometry): 0.005656606517732143
+Marginal constraint dim1:      0.4251376986503601
+Marginal constraint dim2:      0.45914915204048157
+Regularization (entropy):      3.7237210273742676
+Total:                         0.21050286293029785
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.4900028705596924
+[10:45:41] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.50_rho0.1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+[10:45:41] BCD step 7/10   FUGW loss:      0.2634046673774719      Validation   dense.py:521
+           loss:        0.2634046673774719                                                  
+
+[10:45:42] BCD step 9/10   FUGW loss:      0.21535465121269226     Validation   dense.py:521
+           loss:        0.21535465121269226                                                 
+
+
+[10:45:43] BCD step 8/10   FUGW loss:      0.26325979828834534     Validation   dense.py:521
+           loss:        0.26325979828834534                                                 
+
+
+
+[10:45:43] BCD step 10/10  FUGW loss:      nan     Validation loss:        nan  dense.py:521
+           There is NaN in coupling                                             dense.py:541
+
+[10:45:44] BCD step 9/10   FUGW loss:      0.26313069462776184     Validation   dense.py:521
+           loss:        0.26313069462776184                                                 
+[ERROR] losses are NaN.
+[10:45:44] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho0.1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+
+[DONE ] gpu=2 a=0.50 r=0.1 e=1e-03 f=BCmodernbertST
+[START] gpu=2 a=0.50 r=1 e=1e-04 f=BCmodernbertST
+[ERROR] The path or file output/alpha0.50_rho0.1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl doesn't exist.
+[DONE ] gpu=3 a=0.50 r=0.1 e=1e-02 f=BCmodernbertST
+[START] gpu=3 a=0.50 r=1 e=1e-03 f=BCmodernbertST
+
+[10:45:45] BCD step 10/10  FUGW loss:      0.26300594210624695     Validation   dense.py:521
+           loss:        0.26300594210624695                                                 
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           1e-05
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.4996335506439209
+Gromov–Wasserstein (geometry): 0.022589433938264847
+Marginal constraint dim1:      0.0007401459151878953
+Marginal constraint dim2:      0.0010169737506657839
+Regularization (entropy):      13.733980178833008
+Total:                         0.26300594210624695
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9819427132606506
+[10:45:46] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.50_rho1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:45:49] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.50 r=1 e=1e-05 f=BCmodernbertST
+[START] gpu=1 a=0.50 r=1 e=1e-02 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho1_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:46:02] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho1_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:46:03] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:46:04] BCD step 1/10   FUGW loss:      0.26523345708847046     Validation   dense.py:521
+           loss:        0.26523345708847046                                                 
+
+[10:46:04] BCD step 1/10   FUGW loss:      0.2742288112640381      Validation   dense.py:521
+           loss:        0.2742288112640381                                                  
+
+
+
+[10:46:05] BCD step 2/10   FUGW loss:      0.26380491256713867     Validation   dense.py:521
+           loss:        0.26380491256713867                                                 
+
+[10:46:05] BCD step 2/10   FUGW loss:      0.2741052806377411      Validation   dense.py:521
+           loss:        0.2741052806377411                                                  
+
+
+
+[10:46:06] BCD step 3/10   FUGW loss:      0.26330822706222534     Validation   dense.py:521
+           loss:        0.26330822706222534                                                 
+
+[10:46:06] BCD step 3/10   FUGW loss:      0.2741025984287262      Validation   dense.py:521
+           loss:        0.2741025984287262                                                  
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho1_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:46:07] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:46:07] BCD step 4/10   FUGW loss:      0.2631177008152008      Validation   dense.py:521
+           loss:        0.2631177008152008                                                  
+
+
+[10:46:08] BCD step 4/10   FUGW loss:      0.27410227060317993     Validation   dense.py:521
+           loss:        0.27410227060317993                                                 
+
+
+[10:46:08] BCD step 1/10   FUGW loss:      0.31919050216674805     Validation   dense.py:521
+           loss:        0.31919050216674805                                                 
+
+
+[10:46:08] BCD step 5/10   FUGW loss:      0.263042151927948       Validation   dense.py:521
+           loss:        0.263042151927948                                                   
+
+
+[10:46:09] BCD step 5/10   FUGW loss:      0.2741023302078247      Validation   dense.py:521
+           loss:        0.2741023302078247                                                  
+
+
+[10:46:09] BCD step 2/10   FUGW loss:      0.3191244900226593      Validation   dense.py:521
+           loss:        0.3191244900226593                                                  
+
+
+[10:46:09] BCD step 6/10   FUGW loss:      0.2630119323730469      Validation   dense.py:521
+           loss:        0.2630119323730469                                                  
+
+
+[10:46:10] BCD step 6/10   FUGW loss:      0.27410244941711426     Validation   dense.py:521
+           loss:        0.27410244941711426                                                 
+
+
+[10:46:10] BCD step 3/10   FUGW loss:      0.31912437081336975     Validation   dense.py:521
+           loss:        0.31912437081336975                                                 
+
+
+[10:46:10] BCD step 7/10   FUGW loss:      0.2629998028278351      Validation   dense.py:521
+           loss:        0.2629998028278351                                                  
+
+
+[10:46:11] BCD step 7/10   FUGW loss:      0.2741023004055023      Validation   dense.py:521
+           loss:        0.2741023004055023                                                  
+
+
+[10:46:11] BCD step 4/10   FUGW loss:      0.3191244602203369      Validation   dense.py:521
+           loss:        0.3191244602203369                                                  
+
+
+[10:46:12] BCD step 8/10   FUGW loss:      0.262994647026062       Validation   dense.py:521
+           loss:        0.262994647026062                                                   
+
+
+
+[10:46:12] BCD step 8/10   FUGW loss:      0.27410244941711426     Validation   dense.py:521
+           loss:        0.27410244941711426                                                 
+
+[10:46:13] BCD step 5/10   FUGW loss:      0.3191244900226593      Validation   dense.py:521
+           loss:        0.3191244900226593                                                  
+
+[10:46:13] BCD step 9/10   FUGW loss:      0.2629927694797516      Validation   dense.py:521
+           loss:        0.2629927694797516                                                  
+
+
+
+
+[10:46:13] BCD step 9/10   FUGW loss:      0.2741023600101471      Validation   dense.py:521
+           loss:        0.2741023600101471                                                  
+
+[10:46:14] BCD step 6/10   FUGW loss:      0.3191244602203369      Validation   dense.py:521
+           loss:        0.3191244602203369                                                  
+
+[10:46:14] BCD step 10/10  FUGW loss:      0.2629920244216919      Validation   dense.py:521
+           loss:        0.2629920244216919                                                  
+
+
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.0001
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.49078840017318726
+Gromov–Wasserstein (geometry): 0.021838583052158356
+Marginal constraint dim1:      0.0025597456842660904
+Marginal constraint dim2:      0.0028055948205292225
+Regularization (entropy):      13.131683349609375
+Total:                         0.2629920244216919
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9648869037628174
+[10:46:15] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:46:15] BCD step 10/10  FUGW loss:      0.2741025388240814      Validation   dense.py:521
+           loss:        0.2741025388240814                                                  
+[OK] Saved: output/alpha0.50_rho1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+[10:46:15] BCD step 7/10   FUGW loss:      0.3191244602203369      Validation   dense.py:521
+           loss:        0.3191244602203369                                                  
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.001
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.49078992009162903
+Gromov–Wasserstein (geometry): 0.021834097802639008
+Marginal constraint dim1:      0.0030266353860497475
+Marginal constraint dim2:      0.003263413906097412
+Regularization (entropy):      11.500467300415039
+Total:                         0.2741025388240814
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9614240527153015
+[10:46:16] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.50_rho1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+[10:46:17] BCD step 8/10   FUGW loss:      0.3191244304180145      Validation   dense.py:521
+           loss:        0.3191244304180145                                                  
+
+
+[10:46:18] BCD step 9/10   FUGW loss:      0.3191244304180145      Validation   dense.py:521
+           loss:        0.3191244304180145                                                  
+[10:46:18] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+
+[DONE ] gpu=2 a=0.50 r=1 e=1e-04 f=BCmodernbertST
+[START] gpu=2 a=0.50 r=10 e=1e-05 f=BCmodernbertST
+[10:46:18] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+
+[10:46:19] BCD step 10/10  FUGW loss:      0.3191244304180145      Validation   dense.py:521
+           loss:        0.3191244304180145                                                  
+[DONE ] gpu=3 a=0.50 r=1 e=1e-03 f=BCmodernbertST
+[START] gpu=3 a=0.50 r=10 e=1e-04 f=BCmodernbertST
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.01
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5637978315353394
+Gromov–Wasserstein (geometry): 0.027041327208280563
+Marginal constraint dim1:      0.004084358923137188
+Marginal constraint dim2:      0.004103637766093016
+Regularization (entropy):      1.5516865253448486
+Total:                         0.3191244304180145
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9546490907669067
+[10:46:20] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.50_rho1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:46:23] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.50 r=1 e=1e-02 f=BCmodernbertST
+[START] gpu=1 a=0.50 r=10 e=1e-03 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho10_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:46:36] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho10_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:46:37] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:46:38] BCD step 1/10   FUGW loss:      1.8024141788482666      Validation   dense.py:521
+           loss:        1.8024141788482666                                                  
+
+[10:46:38] BCD step 1/10   FUGW loss:      0.26851215958595276     Validation   dense.py:521
+           loss:        0.26851215958595276                                                 
+
+
+
+[10:46:39] BCD step 2/10   FUGW loss:      0.47889280319213867     Validation   dense.py:521
+           loss:        0.47889280319213867                                                 
+
+[10:46:39] BCD step 2/10   FUGW loss:      0.2681450843811035      Validation   dense.py:521
+           loss:        0.2681450843811035                                                  
+
+
+
+[10:46:40] BCD step 3/10   FUGW loss:      0.31308048963546753     Validation   dense.py:521
+           loss:        0.31308048963546753                                                 
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho10_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:46:40] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+[10:46:40] BCD step 3/10   FUGW loss:      0.2681000828742981      Validation   dense.py:521
+           loss:        0.2681000828742981                                                  
+
+
+
+
+[10:46:41] BCD step 4/10   FUGW loss:      0.281036913394928       Validation   dense.py:521
+           loss:        0.281036913394928                                                   
+
+[10:46:41] BCD step 1/10   FUGW loss:      0.28003668785095215     Validation   dense.py:521
+           loss:        0.28003668785095215                                                 
+
+[10:46:41] BCD step 4/10   FUGW loss:      0.2680794596672058      Validation   dense.py:521
+           loss:        0.2680794596672058                                                  
+
+
+
+
+[10:46:42] BCD step 5/10   FUGW loss:      0.2717875838279724      Validation   dense.py:521
+           loss:        0.2717875838279724                                                  
+
+[10:46:42] BCD step 2/10   FUGW loss:      0.27982091903686523     Validation   dense.py:521
+           loss:        0.27982091903686523                                                 
+
+[10:46:43] BCD step 5/10   FUGW loss:      0.26805901527404785     Validation   dense.py:521
+           loss:        0.26805901527404785                                                 
+
+
+
+
+[10:46:43] BCD step 6/10   FUGW loss:      0.2693095803260803      Validation   dense.py:521
+           loss:        0.2693095803260803                                                  
+
+[10:46:43] BCD step 3/10   FUGW loss:      0.27976149320602417     Validation   dense.py:521
+           loss:        0.27976149320602417                                                 
+
+[10:46:44] BCD step 6/10   FUGW loss:      0.26804453134536743     Validation   dense.py:521
+           loss:        0.26804453134536743                                                 
+
+
+
+
+[10:46:45] BCD step 7/10   FUGW loss:      0.26823732256889343     Validation   dense.py:521
+           loss:        0.26823732256889343                                                 
+
+[10:46:45] BCD step 4/10   FUGW loss:      0.27974045276641846     Validation   dense.py:521
+           loss:        0.27974045276641846                                                 
+
+[10:46:45] BCD step 7/10   FUGW loss:      0.2680318057537079      Validation   dense.py:521
+           loss:        0.2680318057537079                                                  
+
+
+
+
+[10:46:46] BCD step 8/10   FUGW loss:      0.26762980222702026     Validation   dense.py:521
+           loss:        0.26762980222702026                                                 
+
+[10:46:46] BCD step 5/10   FUGW loss:      0.2797326445579529      Validation   dense.py:521
+           loss:        0.2797326445579529                                                  
+
+[10:46:46] BCD step 8/10   FUGW loss:      0.2680208086967468      Validation   dense.py:521
+           loss:        0.2680208086967468                                                  
+
+
+
+
+[10:46:47] BCD step 9/10   FUGW loss:      0.267417848110199       Validation   dense.py:521
+           loss:        0.267417848110199                                                   
+
+[10:46:47] BCD step 6/10   FUGW loss:      0.27972808480262756     Validation   dense.py:521
+           loss:        0.27972808480262756                                                 
+
+[10:46:47] BCD step 9/10   FUGW loss:      0.26801028847694397     Validation   dense.py:521
+           loss:        0.26801028847694397                                                 
+
+
+
+
+[10:46:48] BCD step 10/10  FUGW loss:      0.26721885800361633     Validation   dense.py:521
+           loss:        0.26721885800361633                                                 
+
+[10:46:48] BCD step 7/10   FUGW loss:      0.279725581407547       Validation   dense.py:521
+           loss:        0.279725581407547                                                   
+
+[10:46:49] BCD step 10/10  FUGW loss:      0.2680008113384247      Validation   dense.py:521
+           loss:        0.2680008113384247                                                  
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           1e-05
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5097590684890747
+Gromov–Wasserstein (geometry): 0.023381292819976807
+Marginal constraint dim1:      3.752626980713103e-06
+Marginal constraint dim2:      4.69139231427107e-05
+Regularization (entropy):      14.201746940612793
+Total:                         0.26721885800361633
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9988127946853638
+[10:46:49] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[OK] Saved: output/alpha0.50_rho10_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.0001
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5095043778419495
+Gromov–Wasserstein (geometry): 0.023363210260868073
+Marginal constraint dim1:      6.970562026253901e-06
+Marginal constraint dim2:      9.231171134160832e-06
+Regularization (entropy):      14.050080299377441
+Total:                         0.2680008113384247
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9982554912567139
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:46:50] BCD step 8/10   FUGW loss:      0.27972668409347534     Validation   dense.py:521
+           loss:        0.27972668409347534                                                 
+[OK] Saved: output/alpha0.50_rho10_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+[10:46:51] BCD step 9/10   FUGW loss:      0.27972689270973206     Validation   dense.py:521
+           loss:        0.27972689270973206                                                 
+
+
+[10:46:52] BCD step 10/10  FUGW loss:      0.27972665429115295     Validation   dense.py:521
+           loss:        0.27972665429115295                                                 
+[10:46:52] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho10_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[10:46:52] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.001
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.51031094789505
+Gromov–Wasserstein (geometry): 0.023419953882694244
+Marginal constraint dim1:      2.9412165531539358e-05
+Marginal constraint dim2:      3.1489322282141075e-05
+Regularization (entropy):      12.25219440460205
+Total:                         0.27972665429115295
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9962491393089294
+[10:46:53] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho10_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=2 a=0.50 r=10 e=1e-05 f=BCmodernbertST
+[START] gpu=2 a=0.50 r=10 e=1e-02 f=BCmodernbertST
+[OK] Saved: output/alpha0.50_rho10_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[DONE ] gpu=3 a=0.50 r=10 e=1e-04 f=BCmodernbertST
+[START] gpu=3 a=0.50 r=50 e=1e-05 f=BCmodernbertST
+[10:46:56] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho10_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.50 r=10 e=1e-03 f=BCmodernbertST
+[START] gpu=1 a=0.50 r=50 e=1e-04 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho10_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:47:10] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho50_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:47:11] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:47:12] BCD step 1/10   FUGW loss:      0.32646942138671875     Validation   dense.py:521
+           loss:        0.32646942138671875                                                 
+
+[10:47:12] BCD step 1/10   FUGW loss:      7.890835762023926       Validation   dense.py:521
+           loss:        7.890835762023926                                                   
+
+
+
+[10:47:13] BCD step 2/10   FUGW loss:      0.32644015550613403     Validation   dense.py:521
+           loss:        0.32644015550613403                                                 
+
+[10:47:13] BCD step 2/10   FUGW loss:      1.3448046445846558      Validation   dense.py:521
+           loss:        1.3448046445846558                                                  
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho50_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:47:14] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:47:14] BCD step 3/10   FUGW loss:      0.32644081115722656     Validation   dense.py:521
+           loss:        0.32644081115722656                                                 
+
+
+[10:47:14] BCD step 3/10   FUGW loss:      0.49687716364860535     Validation   dense.py:521
+           loss:        0.49687716364860535                                                 
+
+
+[10:47:15] BCD step 1/10   FUGW loss:      0.26974037289619446     Validation   dense.py:521
+           loss:        0.26974037289619446                                                 
+
+
+[10:47:15] BCD step 4/10   FUGW loss:      0.3264409303665161      Validation   dense.py:521
+           loss:        0.3264409303665161                                                  
+
+
+[10:47:16] BCD step 4/10   FUGW loss:      0.33691784739494324     Validation   dense.py:521
+           loss:        0.33691784739494324                                                 
+
+
+[10:47:16] BCD step 2/10   FUGW loss:      0.2684552073478699      Validation   dense.py:521
+           loss:        0.2684552073478699                                                  
+
+
+[10:47:16] BCD step 5/10   FUGW loss:      0.3264392614364624      Validation   dense.py:521
+           loss:        0.3264392614364624                                                  
+
+
+[10:47:17] BCD step 5/10   FUGW loss:      0.2914143204689026      Validation   dense.py:521
+           loss:        0.2914143204689026                                                  
+
+
+[10:47:17] BCD step 3/10   FUGW loss:      0.2683797776699066      Validation   dense.py:521
+           loss:        0.2683797776699066                                                  
+
+
+[10:47:17] BCD step 6/10   FUGW loss:      0.3264392614364624      Validation   dense.py:521
+           loss:        0.3264392614364624                                                  
+
+
+[10:47:18] BCD step 6/10   FUGW loss:      0.2793474495410919      Validation   dense.py:521
+           loss:        0.2793474495410919                                                  
+
+
+[10:47:18] BCD step 4/10   FUGW loss:      0.2683388888835907      Validation   dense.py:521
+           loss:        0.2683388888835907                                                  
+
+
+[10:47:18] BCD step 7/10   FUGW loss:      0.32644161581993103     Validation   dense.py:521
+           loss:        0.32644161581993103                                                 
+
+
+[10:47:19] BCD step 7/10   FUGW loss:      0.2741403579711914      Validation   dense.py:521
+           loss:        0.2741403579711914                                                  
+
+
+[10:47:19] BCD step 5/10   FUGW loss:      0.268329381942749       Validation   dense.py:521
+           loss:        0.268329381942749                                                   
+
+[10:47:20] BCD step 8/10   FUGW loss:      0.3264428675174713      Validation   dense.py:521
+           loss:        0.3264428675174713                                                  
+
+
+
+
+[10:47:20] BCD step 8/10   FUGW loss:      0.2710718512535095      Validation   dense.py:521
+           loss:        0.2710718512535095                                                  
+
+[10:47:21] BCD step 6/10   FUGW loss:      0.26833221316337585     Validation   dense.py:521
+           loss:        0.26833221316337585                                                 
+
+[10:47:21] BCD step 9/10   FUGW loss:      0.3264416456222534      Validation   dense.py:521
+           loss:        0.3264416456222534                                                  
+
+
+
+
+[10:47:21] BCD step 9/10   FUGW loss:      0.2700066566467285      Validation   dense.py:521
+           loss:        0.2700066566467285                                                  
+
+[10:47:22] BCD step 7/10   FUGW loss:      0.26834097504615784     Validation   dense.py:521
+           loss:        0.26834097504615784                                                 
+
+[10:47:22] BCD step 10/10  FUGW loss:      0.3264428377151489      Validation   dense.py:521
+           loss:        0.3264428377151489                                                  
+
+
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.01
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5911913514137268
+Gromov–Wasserstein (geometry): 0.02952776849269867
+Marginal constraint dim1:      4.042933142045513e-05
+Marginal constraint dim2:      4.0309587348019704e-05
+Regularization (entropy):      1.5275871753692627
+Total:                         0.3264428377151489
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9955264329910278
+[10:47:23] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:47:23] BCD step 10/10  FUGW loss:      0.2690225839614868      Validation   dense.py:521
+           loss:        0.2690225839614868                                                  
+[OK] Saved: output/alpha0.50_rho10_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+[10:47:23] BCD step 8/10   FUGW loss:      0.2683289051055908      Validation   dense.py:521
+           loss:        0.2683289051055908                                                  
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           1e-05
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5102798938751221
+Gromov–Wasserstein (geometry): 0.02341970056295395
+Marginal constraint dim1:      3.460170319158351e-07
+Marginal constraint dim2:      4.0264691051561385e-05
+Regularization (entropy):      14.223339080810547
+Total:                         0.2690225839614868
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9995943903923035
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.50_rho50_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+[10:47:24] BCD step 9/10   FUGW loss:      0.2683348059654236      Validation   dense.py:521
+           loss:        0.2683348059654236                                                  
+
+
+[10:47:26] BCD step 10/10  FUGW loss:      0.2683316469192505      Validation   dense.py:521
+           loss:        0.2683316469192505                                                  
+[10:47:26] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho10_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.0001
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5104043483734131
+Gromov–Wasserstein (geometry): 0.02343425154685974
+Marginal constraint dim1:      6.15530737491099e-08
+Marginal constraint dim2:      1.918863290484296e-09
+Regularization (entropy):      14.09181022644043
+Total:                         0.2683316469192505
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9997535943984985
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[DONE ] gpu=2 a=0.50 r=10 e=1e-02 f=BCmodernbertST
+[START] gpu=2 a=0.50 r=50 e=1e-03 f=BCmodernbertST
+[OK] Saved: output/alpha0.50_rho50_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:47:27] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho50_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.50 r=50 e=1e-05 f=BCmodernbertST
+[START] gpu=3 a=0.50 r=50 e=1e-02 f=BCmodernbertST
+[10:47:29] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho50_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.50 r=50 e=1e-04 f=BCmodernbertST
+[START] gpu=1 a=0.90 r=0.1 e=1e-05 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho50_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:47:44] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.50_rho50_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:47:45] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:47:45] BCD step 1/10   FUGW loss:      0.2803429067134857      Validation   dense.py:521
+           loss:        0.2803429067134857                                                  
+
+[10:47:46] BCD step 1/10   FUGW loss:      0.3271511197090149      Validation   dense.py:521
+           loss:        0.3271511197090149                                                  
+
+
+
+[10:47:47] BCD step 2/10   FUGW loss:      0.28026703000068665     Validation   dense.py:521
+           loss:        0.28026703000068665                                                 
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho0.1_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:47:47] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[10:47:47] BCD step 2/10   FUGW loss:      0.327085942029953       Validation   dense.py:521
+           loss:        0.327085942029953                                                   
+
+
+
+
+[10:47:48] BCD step 3/10   FUGW loss:      0.2802538275718689      Validation   dense.py:521
+           loss:        0.2802538275718689                                                  
+
+[10:47:48] BCD step 3/10   FUGW loss:      0.327077180147171       Validation   dense.py:521
+           loss:        0.327077180147171                                                   
+
+[10:47:48] BCD step 1/10   FUGW loss:      0.06724410504102707     Validation   dense.py:521
+           loss:        0.06724410504102707                                                 
+
+
+
+
+[10:47:49] BCD step 4/10   FUGW loss:      0.2802530825138092      Validation   dense.py:521
+           loss:        0.2802530825138092                                                  
+
+
+[10:47:49] BCD step 2/10   FUGW loss:      0.06519077718257904     Validation   dense.py:521
+           loss:        0.06519077718257904                                                 
+[10:47:49] BCD step 4/10   FUGW loss:      0.32707735896110535     Validation   dense.py:521
+           loss:        0.32707735896110535                                                 
+
+
+
+
+[10:47:50] BCD step 5/10   FUGW loss:      0.2802419364452362      Validation   dense.py:521
+           loss:        0.2802419364452362                                                  
+
+
+[10:47:51] BCD step 3/10   FUGW loss:      0.06465841084718704     Validation   dense.py:521
+           loss:        0.06465841084718704                                                 
+[10:47:51] BCD step 5/10   FUGW loss:      0.32707375288009644     Validation   dense.py:521
+           loss:        0.32707375288009644                                                 
+
+
+
+
+[10:47:51] BCD step 6/10   FUGW loss:      0.2802407443523407      Validation   dense.py:521
+           loss:        0.2802407443523407                                                  
+
+[10:47:52] BCD step 4/10   FUGW loss:      0.06453025341033936     Validation   dense.py:521
+           loss:        0.06453025341033936                                                 
+
+[10:47:52] BCD step 6/10   FUGW loss:      0.3270789086818695      Validation   dense.py:521
+           loss:        0.3270789086818695                                                  
+
+
+
+[10:47:52] BCD step 7/10   FUGW loss:      0.28023138642311096     Validation   dense.py:521
+           loss:        0.28023138642311096                                                 
+
+
+[10:47:53] BCD step 5/10   FUGW loss:      0.06447703391313553     Validation   dense.py:521
+           loss:        0.06447703391313553                                                 
+
+
+[10:47:53] BCD step 7/10   FUGW loss:      0.3270728886127472      Validation   dense.py:521
+           loss:        0.3270728886127472                                                  
+
+
+[10:47:54] BCD step 8/10   FUGW loss:      0.2802315354347229      Validation   dense.py:521
+           loss:        0.2802315354347229                                                  
+
+
+[10:47:54] BCD step 6/10   FUGW loss:      0.06444700062274933     Validation   dense.py:521
+           loss:        0.06444700062274933                                                 
+
+
+[10:47:54] BCD step 8/10   FUGW loss:      0.3270789086818695      Validation   dense.py:521
+           loss:        0.3270789086818695                                                  
+
+[10:47:55] BCD step 9/10   FUGW loss:      0.28023210167884827     Validation   dense.py:521
+           loss:        0.28023210167884827                                                 
+
+
+
+
+[10:47:55] BCD step 7/10   FUGW loss:      0.06442699581384659     Validation   dense.py:521
+           loss:        0.06442699581384659                                                 
+
+[10:47:55] BCD step 9/10   FUGW loss:      0.3270760774612427      Validation   dense.py:521
+           loss:        0.3270760774612427                                                  
+
+[10:47:56] BCD step 10/10  FUGW loss:      0.2802243232727051      Validation   dense.py:521
+           loss:        0.2802243232727051                                                  
+
+
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.001
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5121426582336426
+Gromov–Wasserstein (geometry): 0.023572035133838654
+Marginal constraint dim1:      5.461421892505314e-07
+Marginal constraint dim2:      3.0769396630603296e-07
+Regularization (entropy):      12.32431411743164
+Total:                         0.2802243232727051
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9995013475418091
+[10:47:57] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:47:57] BCD step 10/10  FUGW loss:      0.3270701467990875      Validation   dense.py:521
+           loss:        0.3270701467990875                                                  
+
+[10:47:57] BCD step 8/10   FUGW loss:      0.06441254168748856     Validation   dense.py:521
+           loss:        0.06441254168748856                                                 
+[OK] Saved: output/alpha0.50_rho50_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+======= hyperparameters =======
+alpha:                         0.5
+eps:                           0.01
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.593591034412384
+Gromov–Wasserstein (geometry): 0.029750831425189972
+Marginal constraint dim1:      1.5140179812078713e-06
+Marginal constraint dim2:      1.3352039331948617e-06
+Regularization (entropy):      1.5256768465042114
+Total:                         0.3270701467990875
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9991094470024109
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[OK] Saved: output/alpha0.50_rho50_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+[10:47:58] BCD step 9/10   FUGW loss:      0.0644044280052185      Validation   dense.py:521
+           loss:        0.0644044280052185                                                  
+
+
+[10:47:59] BCD step 10/10  FUGW loss:      0.06439866125583649     Validation   dense.py:521
+           loss:        0.06439866125583649                                                 
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           1e-05
+rho:                           0.1
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.4701089859008789
+Gromov–Wasserstein (geometry): 0.013866987079381943
+Marginal constraint dim1:      0.02382572367787361
+Marginal constraint dim2:      0.02411291003227234
+Regularization (entropy):      11.360462188720703
+Total:                         0.06439866125583649
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.8941889405250549
+[10:48:00] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[10:48:00] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.50_rho50_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[OK] Saved: output/alpha0.90_rho0.1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:48:00] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[DONE ] gpu=2 a=0.50 r=50 e=1e-03 f=BCmodernbertST
+[START] gpu=2 a=0.90 r=0.1 e=1e-04 f=BCmodernbertST
+[OK] wrote 1326 pairs to: output/alpha0.50_rho50_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.50 r=50 e=1e-02 f=BCmodernbertST
+[START] gpu=3 a=0.90 r=0.1 e=1e-03 f=BCmodernbertST
+[10:48:03] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho0.1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.90 r=0.1 e=1e-05 f=BCmodernbertST
+[START] gpu=1 a=0.90 r=0.1 e=1e-02 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho0.1_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:48:18] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho0.1_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:48:19] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:48:19] BCD step 1/10   FUGW loss:      0.06625456362962723     Validation   dense.py:521
+           loss:        0.06625456362962723                                                 
+
+
+
+[10:48:20] BCD step 1/10   FUGW loss:      0.07417136430740356     Validation   dense.py:521
+           loss:        0.07417136430740356                                                 
+
+[10:48:20] BCD step 2/10   FUGW loss:      0.06560410559177399     Validation   dense.py:521
+           loss:        0.06560410559177399                                                 
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho0.1_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:48:21] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:48:21] BCD step 2/10   FUGW loss:      0.07330312579870224     Validation   dense.py:521
+           loss:        0.07330312579870224                                                 
+
+
+[10:48:22] BCD step 3/10   FUGW loss:      0.06551357358694077     Validation   dense.py:521
+           loss:        0.06551357358694077                                                 
+
+
+[10:48:22] BCD step 1/10   FUGW loss:      0.08332715928554535     Validation   dense.py:521
+           loss:        0.08332715928554535                                                 
+
+
+[10:48:22] BCD step 3/10   FUGW loss:      0.07319776713848114     Validation   dense.py:521
+           loss:        0.07319776713848114                                                 
+
+
+[10:48:23] BCD step 4/10   FUGW loss:      0.06547866761684418     Validation   dense.py:521
+           loss:        0.06547866761684418                                                 
+
+
+[10:48:23] BCD step 2/10   FUGW loss:      0.08329422026872635     Validation   dense.py:521
+           loss:        0.08329422026872635                                                 
+
+
+[10:48:23] BCD step 4/10   FUGW loss:      0.07314678281545639     Validation   dense.py:521
+           loss:        0.07314678281545639                                                 
+
+
+[10:48:24] BCD step 5/10   FUGW loss:      0.06545352935791016     Validation   dense.py:521
+           loss:        0.06545352935791016                                                 
+
+
+[10:48:24] BCD step 3/10   FUGW loss:      0.08329422026872635     Validation   dense.py:521
+           loss:        0.08329422026872635                                                 
+
+
+[10:48:25] BCD step 5/10   FUGW loss:      0.07311682403087616     Validation   dense.py:521
+           loss:        0.07311682403087616                                                 
+
+
+[10:48:25] BCD step 6/10   FUGW loss:      0.06543244421482086     Validation   dense.py:521
+           loss:        0.06543244421482086                                                 
+
+
+[10:48:26] BCD step 4/10   FUGW loss:      0.08329421281814575     Validation   dense.py:521
+           loss:        0.08329421281814575                                                 
+
+
+[10:48:26] BCD step 6/10   FUGW loss:      0.07310264557600021     Validation   dense.py:521
+           loss:        0.07310264557600021                                                 
+
+
+[10:48:26] BCD step 7/10   FUGW loss:      0.06541560590267181     Validation   dense.py:521
+           loss:        0.06541560590267181                                                 
+
+
+[10:48:27] BCD step 5/10   FUGW loss:      0.08329420536756516     Validation   dense.py:521
+           loss:        0.08329420536756516                                                 
+
+
+[10:48:27] BCD step 7/10   FUGW loss:      0.07309559732675552     Validation   dense.py:521
+           loss:        0.07309559732675552                                                 
+
+
+[10:48:27] BCD step 8/10   FUGW loss:      0.06540463864803314     Validation   dense.py:521
+           loss:        0.06540463864803314                                                 
+
+
+[10:48:28] BCD step 6/10   FUGW loss:      0.08329421281814575     Validation   dense.py:521
+           loss:        0.08329421281814575                                                 
+
+
+[10:48:28] BCD step 8/10   FUGW loss:      0.07309003174304962     Validation   dense.py:521
+           loss:        0.07309003174304962                                                 
+
+
+[10:48:29] BCD step 9/10   FUGW loss:      0.0653989315032959      Validation   dense.py:521
+           loss:        0.0653989315032959                                                  
+
+
+[10:48:29] BCD step 7/10   FUGW loss:      0.08329420536756516     Validation   dense.py:521
+           loss:        0.08329420536756516                                                 
+
+
+[10:48:29] BCD step 9/10   FUGW loss:      0.07308469712734222     Validation   dense.py:521
+           loss:        0.07308469712734222                                                 
+
+
+[10:48:30] BCD step 10/10  FUGW loss:      0.06539592146873474     Validation   dense.py:521
+           loss:        0.06539592146873474                                                 
+
+
+[10:48:30] BCD step 8/10   FUGW loss:      0.08329419791698456     Validation   dense.py:521
+           loss:        0.08329419791698456                                                 
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.0001
+rho:                           0.1
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.46873313188552856
+Gromov–Wasserstein (geometry): 0.013736408203840256
+Marginal constraint dim1:      0.02519327960908413
+Marginal constraint dim2:      0.02545691654086113
+Regularization (entropy):      10.948254585266113
+Total:                         0.06539592146873474
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.8889846205711365
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:48:31] BCD step 10/10  FUGW loss:      0.0730796754360199      Validation   dense.py:521
+           loss:        0.0730796754360199                                                  
+[OK] Saved: output/alpha0.90_rho0.1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.001
+rho:                           0.1
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.4725158214569092
+Gromov–Wasserstein (geometry): 0.014034453779459
+Marginal constraint dim1:      0.03432474657893181
+Marginal constraint dim2:      0.03444524481892586
+Regularization (entropy):      6.3200883865356445
+Total:                         0.0730796754360199
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.8683051466941833
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.90_rho0.1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+[10:48:32] BCD step 9/10   FUGW loss:      0.08329419791698456     Validation   dense.py:521
+           loss:        0.08329419791698456                                                 
+
+
+[10:48:33] BCD step 10/10  FUGW loss:      0.08329419791698456     Validation   dense.py:521
+           loss:        0.08329419791698456                                                 
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.01
+rho:                           0.1
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5441423654556274
+Gromov–Wasserstein (geometry): 0.02106735110282898
+Marginal constraint dim1:      0.04030126333236694
+Marginal constraint dim2:      0.040401361882686615
+Regularization (entropy):      0.18490858376026154
+Total:                         0.08329419791698456
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.8561062216758728
+[10:48:34] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.90_rho0.1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:48:34] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho0.1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=2 a=0.90 r=0.1 e=1e-04 f=BCmodernbertST
+[START] gpu=2 a=0.90 r=1 e=1e-05 f=BCmodernbertST
+[10:48:35] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho0.1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.90 r=0.1 e=1e-03 f=BCmodernbertST
+[START] gpu=3 a=0.90 r=1 e=1e-04 f=BCmodernbertST
+[10:48:37] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho0.1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.90 r=0.1 e=1e-02 f=BCmodernbertST
+[START] gpu=1 a=0.90 r=1 e=1e-03 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho1_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:48:52] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho1_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:48:53] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:48:53] BCD step 1/10   FUGW loss:      0.07603857666254044     Validation   dense.py:521
+           loss:        0.07603857666254044                                                 
+
+[10:48:54] BCD step 1/10   FUGW loss:      0.07136381417512894     Validation   dense.py:521
+           loss:        0.07136381417512894                                                 
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho1_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:48:54] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:48:54] BCD step 2/10   FUGW loss:      0.07173829525709152     Validation   dense.py:521
+           loss:        0.07173829525709152                                                 
+
+[10:48:55] BCD step 2/10   FUGW loss:      0.07036230713129044     Validation   dense.py:521
+           loss:        0.07036230713129044                                                 
+
+
+
+
+[10:48:56] BCD step 3/10   FUGW loss:      0.06945541501045227     Validation   dense.py:521
+           loss:        0.06945541501045227                                                 
+
+[10:48:56] BCD step 1/10   FUGW loss:      0.08079402148723602     Validation   dense.py:521
+           loss:        0.08079402148723602                                                 
+
+[10:48:56] BCD step 3/10   FUGW loss:      0.07020001113414764     Validation   dense.py:521
+           loss:        0.07020001113414764                                                 
+
+
+
+
+[10:48:57] BCD step 4/10   FUGW loss:      0.06916973739862442     Validation   dense.py:521
+           loss:        0.06916973739862442                                                 
+
+[10:48:57] BCD step 2/10   FUGW loss:      0.07977132499217987     Validation   dense.py:521
+           loss:        0.07977132499217987                                                 
+
+[10:48:57] BCD step 4/10   FUGW loss:      0.07013630867004395     Validation   dense.py:521
+           loss:        0.07013630867004395                                                 
+
+
+
+
+[10:48:58] BCD step 5/10   FUGW loss:      0.06903620809316635     Validation   dense.py:521
+           loss:        0.06903620809316635                                                 
+
+[10:48:58] BCD step 3/10   FUGW loss:      0.07958343625068665     Validation   dense.py:521
+           loss:        0.07958343625068665                                                 
+
+[10:48:59] BCD step 5/10   FUGW loss:      0.07008589804172516     Validation   dense.py:521
+           loss:        0.07008589804172516                                                 
+
+
+
+[10:48:59] BCD step 6/10   FUGW loss:      0.06896518915891647     Validation   dense.py:521
+           loss:        0.06896518915891647                                                 
+
+
+[10:48:59] BCD step 4/10   FUGW loss:      0.0794815719127655      Validation   dense.py:521
+           loss:        0.0794815719127655                                                  
+
+
+[10:49:00] BCD step 6/10   FUGW loss:      0.07003824412822723     Validation   dense.py:521
+           loss:        0.07003824412822723                                                 
+
+
+[10:49:00] BCD step 7/10   FUGW loss:      0.06893003731966019     Validation   dense.py:521
+           loss:        0.06893003731966019                                                 
+
+
+[10:49:00] BCD step 5/10   FUGW loss:      0.07943456619977951     Validation   dense.py:521
+           loss:        0.07943456619977951                                                 
+
+
+[10:49:01] BCD step 7/10   FUGW loss:      0.07000964879989624     Validation   dense.py:521
+           loss:        0.07000964879989624                                                 
+
+
+[10:49:01] BCD step 8/10   FUGW loss:      0.06887060403823853     Validation   dense.py:521
+           loss:        0.06887060403823853                                                 
+
+
+[10:49:02] BCD step 6/10   FUGW loss:      0.07941760867834091     Validation   dense.py:521
+           loss:        0.07941760867834091                                                 
+
+
+[10:49:02] BCD step 8/10   FUGW loss:      0.06999611109495163     Validation   dense.py:521
+           loss:        0.06999611109495163                                                 
+
+
+[10:49:03] BCD step 9/10   FUGW loss:      0.06884225457906723     Validation   dense.py:521
+           loss:        0.06884225457906723                                                 
+
+
+[10:49:03] BCD step 7/10   FUGW loss:      0.07940579205751419     Validation   dense.py:521
+           loss:        0.07940579205751419                                                 
+
+
+[10:49:03] BCD step 9/10   FUGW loss:      0.06998780369758606     Validation   dense.py:521
+           loss:        0.06998780369758606                                                 
+
+
+[10:49:04] BCD step 10/10  FUGW loss:      0.06882462650537491     Validation   dense.py:521
+           loss:        0.06882462650537491                                                 
+
+
+[10:49:04] BCD step 8/10   FUGW loss:      0.07939412444829941     Validation   dense.py:521
+           loss:        0.07939412444829941                                                 
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           1e-05
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.528861403465271
+Gromov–Wasserstein (geometry): 0.017294451594352722
+Marginal constraint dim1:      0.00011169946810696274
+Marginal constraint dim2:      0.00012152515409979969
+Regularization (entropy):      14.025346755981445
+Total:                         0.06882462650537491
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9935529828071594
+[10:49:05] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+
+[10:49:05] BCD step 10/10  FUGW loss:      0.06998122483491898     Validation   dense.py:521
+           loss:        0.06998122483491898                                                 
+[OK] Saved: output/alpha0.90_rho1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.0001
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5272681713104248
+Gromov–Wasserstein (geometry): 0.017100006341934204
+Marginal constraint dim1:      0.00025763706071302295
+Marginal constraint dim2:      0.00025893139536492527
+Regularization (entropy):      13.478374481201172
+Total:                         0.06998122483491898
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9892629981040955
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:49:05] BCD step 9/10   FUGW loss:      0.07938403636217117     Validation   dense.py:521
+           loss:        0.07938403636217117                                                 
+[OK] Saved: output/alpha0.90_rho1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+[10:49:07] BCD step 10/10  FUGW loss:      0.07937610894441605     Validation   dense.py:521
+           loss:        0.07937610894441605                                                 
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.001
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.545437216758728
+Gromov–Wasserstein (geometry): 0.01830659806728363
+Marginal constraint dim1:      0.0003577931202016771
+Marginal constraint dim2:      0.00035778997698798776
+Regularization (entropy):      7.640859603881836
+Total:                         0.07937610894441605
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9868937134742737
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.90_rho1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[10:49:08] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho1_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=2 a=0.90 r=1 e=1e-05 f=BCmodernbertST
+[START] gpu=2 a=0.90 r=1 e=1e-02 f=BCmodernbertST
+[10:49:09] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho1_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.90 r=1 e=1e-04 f=BCmodernbertST
+[START] gpu=3 a=0.90 r=10 e=1e-05 f=BCmodernbertST
+[10:49:10] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho1_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.90 r=1 e=1e-03 f=BCmodernbertST
+[START] gpu=1 a=0.90 r=10 e=1e-04 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho1_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:49:26] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho10_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:49:27] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+[10:49:27] BCD step 1/10   FUGW loss:      0.09108211100101471     Validation   dense.py:521
+           loss:        0.09108211100101471                                                 
+
+
+
+[10:49:28] BCD step 1/10   FUGW loss:      0.1307414472103119      Validation   dense.py:521
+           loss:        0.1307414472103119                                                  
+
+[10:49:28] BCD step 2/10   FUGW loss:      0.0910675972700119      Validation   dense.py:521
+           loss:        0.0910675972700119                                                  
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho10_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:49:29] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:49:29] BCD step 2/10   FUGW loss:      0.09520260244607925     Validation   dense.py:521
+           loss:        0.09520260244607925                                                 
+
+
+[10:49:29] BCD step 3/10   FUGW loss:      0.0910675972700119      Validation   dense.py:521
+           loss:        0.0910675972700119                                                  
+
+
+[10:49:30] BCD step 1/10   FUGW loss:      0.07172676175832748     Validation   dense.py:521
+           loss:        0.07172676175832748                                                 
+
+
+[10:49:30] BCD step 3/10   FUGW loss:      0.07337784022092819     Validation   dense.py:521
+           loss:        0.07337784022092819                                                 
+
+
+[10:49:31] BCD step 4/10   FUGW loss:      0.09106766432523727     Validation   dense.py:521
+           loss:        0.09106766432523727                                                 
+
+
+[10:49:31] BCD step 2/10   FUGW loss:      0.07082077115774155     Validation   dense.py:521
+           loss:        0.07082077115774155                                                 
+
+
+[10:49:31] BCD step 4/10   FUGW loss:      0.07103806734085083     Validation   dense.py:521
+           loss:        0.07103806734085083                                                 
+
+
+[10:49:32] BCD step 5/10   FUGW loss:      0.0910675972700119      Validation   dense.py:521
+           loss:        0.0910675972700119                                                  
+
+
+[10:49:32] BCD step 3/10   FUGW loss:      0.07067518681287766     Validation   dense.py:521
+           loss:        0.07067518681287766                                                 
+
+
+[10:49:32] BCD step 5/10   FUGW loss:      0.07021160423755646     Validation   dense.py:521
+           loss:        0.07021160423755646                                                 
+
+
+[10:49:33] BCD step 6/10   FUGW loss:      0.0910675972700119      Validation   dense.py:521
+           loss:        0.0910675972700119                                                  
+
+
+[10:49:33] BCD step 4/10   FUGW loss:      0.07061504572629929     Validation   dense.py:521
+           loss:        0.07061504572629929                                                 
+
+
+[10:49:34] BCD step 6/10   FUGW loss:      0.07007435709238052     Validation   dense.py:521
+           loss:        0.07007435709238052                                                 
+
+
+[10:49:34] BCD step 7/10   FUGW loss:      0.09106753766536713     Validation   dense.py:521
+           loss:        0.09106753766536713                                                 
+
+
+[10:49:35] BCD step 5/10   FUGW loss:      0.07056288421154022     Validation   dense.py:521
+           loss:        0.07056288421154022                                                 
+
+
+[10:49:35] BCD step 7/10   FUGW loss:      0.06998911499977112     Validation   dense.py:521
+           loss:        0.06998911499977112                                                 
+
+
+[10:49:35] BCD step 8/10   FUGW loss:      0.09106741845607758     Validation   dense.py:521
+           loss:        0.09106741845607758                                                 
+
+
+[10:49:36] BCD step 6/10   FUGW loss:      0.07051073014736176     Validation   dense.py:521
+           loss:        0.07051073014736176                                                 
+
+
+[10:49:36] BCD step 8/10   FUGW loss:      0.06955817341804504     Validation   dense.py:521
+           loss:        0.06955817341804504                                                 
+
+
+[10:49:36] BCD step 9/10   FUGW loss:      0.0910675972700119      Validation   dense.py:521
+           loss:        0.0910675972700119                                                  
+
+
+[10:49:37] BCD step 7/10   FUGW loss:      0.07048089057207108     Validation   dense.py:521
+           loss:        0.07048089057207108                                                 
+
+
+[10:49:37] BCD step 9/10   FUGW loss:      0.0693436786532402      Validation   dense.py:521
+           loss:        0.0693436786532402                                                  
+
+
+[10:49:38] BCD step 10/10  FUGW loss:      0.09106765687465668     Validation   dense.py:521
+           loss:        0.09106765687465668                                                 
+
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.01
+rho:                           1.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.6269751787185669
+Gromov–Wasserstein (geometry): 0.028461195528507233
+Marginal constraint dim1:      0.0004633978824131191
+Marginal constraint dim2:      0.0004635713412426412
+Regularization (entropy):      0.1828097254037857
+Total:                         0.09106765687465668
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9850327968597412
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+
+[10:49:38] BCD step 10/10  FUGW loss:      0.06928727775812149     Validation   dense.py:521
+           loss:        0.06928727775812149                                                 
+[10:49:38] BCD step 8/10   FUGW loss:      0.0704660639166832      Validation   dense.py:521
+           loss:        0.0704660639166832                                                  
+[OK] Saved: output/alpha0.90_rho1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           1e-05
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5326554179191589
+Gromov–Wasserstein (geometry): 0.017554525285959244
+Marginal constraint dim1:      4.258039325577556e-07
+Marginal constraint dim2:      7.634831490577199e-06
+Regularization (entropy):      14.205411911010742
+Total:                         0.06928727775812149
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9996045231819153
+[10:49:39] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[OK] Saved: output/alpha0.90_rho10_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+[10:49:40] BCD step 9/10   FUGW loss:      0.07045716792345047     Validation   dense.py:521
+           loss:        0.07045716792345047                                                 
+
+
+[10:49:41] BCD step 10/10  FUGW loss:      0.07044976949691772     Validation   dense.py:521
+           loss:        0.07044976949691772                                                 
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.0001
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5332820415496826
+Gromov–Wasserstein (geometry): 0.0174732506275177
+Marginal constraint dim1:      1.1330930647091009e-06
+Marginal constraint dim2:      8.946744856075384e-07
+Regularization (entropy):      13.753596305847168
+Total:                         0.07044976949691772
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9993453025817871
+[10:49:42] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[10:49:42] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.90_rho10_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[OK] wrote 1326 pairs to: output/alpha0.90_rho1_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[10:49:42] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho10_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=2 a=0.90 r=1 e=1e-02 f=BCmodernbertST
+[START] gpu=2 a=0.90 r=10 e=1e-03 f=BCmodernbertST
+[DONE ] gpu=3 a=0.90 r=10 e=1e-05 f=BCmodernbertST
+[START] gpu=3 a=0.90 r=10 e=1e-02 f=BCmodernbertST
+[10:49:45] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho10_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.90 r=10 e=1e-04 f=BCmodernbertST
+[START] gpu=1 a=0.90 r=50 e=1e-05 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho10_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:50:00] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho10_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:50:00] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+
+[10:50:01] BCD step 1/10   FUGW loss:      0.08150201290845871     Validation   dense.py:521
+           loss:        0.08150201290845871                                                 
+
+[10:50:02] BCD step 1/10   FUGW loss:      0.09192214161157608     Validation   dense.py:521
+           loss:        0.09192214161157608                                                 
+
+
+
+[10:50:02] BCD step 2/10   FUGW loss:      0.08044100552797318     Validation   dense.py:521
+           loss:        0.08044100552797318                                                 
+
+[10:50:03] BCD step 2/10   FUGW loss:      0.0919058546423912      Validation   dense.py:521
+           loss:        0.0919058546423912                                                  
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho50_eps1e-05
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:50:03] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:50:03] BCD step 3/10   FUGW loss:      0.08023804426193237     Validation   dense.py:521
+           loss:        0.08023804426193237                                                 
+
+
+[10:50:04] BCD step 3/10   FUGW loss:      0.09190580993890762     Validation   dense.py:521
+           loss:        0.09190580993890762                                                 
+
+
+[10:50:04] BCD step 1/10   FUGW loss:      0.37260767817497253     Validation   dense.py:521
+           loss:        0.37260767817497253                                                 
+
+
+[10:50:05] BCD step 4/10   FUGW loss:      0.08012860268354416     Validation   dense.py:521
+           loss:        0.08012860268354416                                                 
+
+
+[10:50:05] BCD step 4/10   FUGW loss:      0.0919056236743927      Validation   dense.py:521
+           loss:        0.0919056236743927                                                  
+
+
+[10:50:05] BCD step 2/10   FUGW loss:      0.1987457275390625      Validation   dense.py:521
+           loss:        0.1987457275390625                                                  
+
+
+[10:50:06] BCD step 5/10   FUGW loss:      0.08007942885160446     Validation   dense.py:521
+           loss:        0.08007942885160446                                                 
+
+
+[10:50:06] BCD step 5/10   FUGW loss:      0.09190445393323898     Validation   dense.py:521
+           loss:        0.09190445393323898                                                 
+
+
+[10:50:07] BCD step 3/10   FUGW loss:      0.08925928175449371     Validation   dense.py:521
+           loss:        0.08925928175449371                                                 
+
+[10:50:07] BCD step 6/10   FUGW loss:      0.08006177842617035     Validation   dense.py:521
+           loss:        0.08006177842617035                                                 
+
+
+
+
+[10:50:08] BCD step 6/10   FUGW loss:      0.0919056236743927      Validation   dense.py:521
+           loss:        0.0919056236743927                                                  
+
+[10:50:08] BCD step 4/10   FUGW loss:      0.07768644392490387     Validation   dense.py:521
+           loss:        0.07768644392490387                                                 
+
+[10:50:08] BCD step 7/10   FUGW loss:      0.08004992455244064     Validation   dense.py:521
+           loss:        0.08004992455244064                                                 
+
+
+
+
+[10:50:09] BCD step 7/10   FUGW loss:      0.0919068232178688      Validation   dense.py:521
+           loss:        0.0919068232178688                                                  
+
+[10:50:09] BCD step 5/10   FUGW loss:      0.07370250672101974     Validation   dense.py:521
+           loss:        0.07370250672101974                                                 
+
+[10:50:09] BCD step 8/10   FUGW loss:      0.0800359696149826      Validation   dense.py:521
+           loss:        0.0800359696149826                                                  
+
+
+
+
+[10:50:10] BCD step 8/10   FUGW loss:      0.09190621972084045     Validation   dense.py:521
+           loss:        0.09190621972084045                                                 
+
+[10:50:10] BCD step 6/10   FUGW loss:      0.07327108830213547     Validation   dense.py:521
+           loss:        0.07327108830213547                                                 
+
+[10:50:10] BCD step 9/10   FUGW loss:      0.08002666383981705     Validation   dense.py:521
+           loss:        0.08002666383981705                                                 
+
+
+
+
+[10:50:11] BCD step 9/10   FUGW loss:      0.0919068232178688      Validation   dense.py:521
+           loss:        0.0919068232178688                                                  
+
+[10:50:11] BCD step 7/10   FUGW loss:      0.07302988320589066     Validation   dense.py:521
+           loss:        0.07302988320589066                                                 
+
+[10:50:12] BCD step 10/10  FUGW loss:      0.0800178200006485      Validation   dense.py:521
+           loss:        0.0800178200006485                                                  
+
+
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.001
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.552693247795105
+Gromov–Wasserstein (geometry): 0.018776997923851013
+Marginal constraint dim1:      3.546791276676231e-06
+Marginal constraint dim2:      3.248768052799278e-06
+Regularization (entropy):      7.781243324279785
+Total:                         0.0800178200006485
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9987152218818665
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:50:12] BCD step 8/10   FUGW loss:      0.07090173661708832     Validation   dense.py:521
+           loss:        0.07090173661708832                                                 
+
+[10:50:12] BCD step 10/10  FUGW loss:      0.09190623462200165     Validation   dense.py:521
+           loss:        0.09190623462200165                                                 
+[OK] Saved: output/alpha0.90_rho10_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.01
+rho:                           10.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.6356094479560852
+Gromov–Wasserstein (geometry): 0.029317039996385574
+Marginal constraint dim1:      4.641195118892938e-06
+Marginal constraint dim2:      4.521985829342157e-06
+Regularization (entropy):      0.18683242797851562
+Total:                         0.09190623462200165
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9984965920448303
+[10:50:13] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[OK] Saved: output/alpha0.90_rho10_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+[10:50:14] BCD step 9/10   FUGW loss:      0.06987182796001434     Validation   dense.py:521
+           loss:        0.06987182796001434                                                 
+
+
+[10:50:15] BCD step 10/10  FUGW loss:      0.06963440030813217     Validation   dense.py:521
+           loss:        0.06963440030813217                                                 
+[10:50:16] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           1e-05
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5328866243362427
+Gromov–Wasserstein (geometry): 0.017569713294506073
+Marginal constraint dim1:      4.423597488312225e-09
+Marginal constraint dim2:      7.812104740878567e-06
+Regularization (entropy):      14.216190338134766
+Total:                         0.06963440030813217
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9999426007270813
+[10:50:16] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho10_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[OK] Saved: output/alpha0.90_rho50_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[DONE ] gpu=2 a=0.90 r=10 e=1e-03 f=BCmodernbertST
+[START] gpu=2 a=0.90 r=50 e=1e-04 f=BCmodernbertST
+[10:50:16] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho10_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.90 r=10 e=1e-02 f=BCmodernbertST
+[START] gpu=3 a=0.90 r=50 e=1e-03 f=BCmodernbertST
+[10:50:19] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho50_eps1e-05/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.90 r=50 e=1e-05 f=BCmodernbertST
+[START] gpu=1 a=0.90 r=50 e=1e-02 f=BCmodernbertST
+[INFO] CUDA_VISIBLE_DEVICES= 2
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho50_eps1e-04
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:50:34] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+[INFO] CUDA_VISIBLE_DEVICES= 3
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho50_eps1e-03
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:50:35] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+[10:50:35] BCD step 1/10   FUGW loss:      0.07174532115459442     Validation   dense.py:521
+           loss:        0.07174532115459442                                                 
+
+
+
+[10:50:36] BCD step 1/10   FUGW loss:      0.08153143525123596     Validation   dense.py:521
+           loss:        0.08153143525123596                                                 
+
+[10:50:36] BCD step 2/10   FUGW loss:      0.07083117216825485     Validation   dense.py:521
+           loss:        0.07083117216825485                                                 
+
+[INFO] CUDA_VISIBLE_DEVICES= 1
+[INFO] torch.cuda.device_count()= 1
+[INFO] current_device= 0
+[INFO] device_name= NVIDIA RTX 6000 Ada Generation
+[INFO] source name: Informa_BCmodernbertST_features
+[INFO] target name: GWAScatalog_BCmodernbertST_features
+[INFO] base directory:  alpha0.90_rho50_eps1e-02
+[INFO] Estimated core tensor memory ≈ 0.40 GB (dtype=torch.float32)
+[INFO] min of D1: -0.20386374 max of D1: 1.0000005
+[INFO] min of D2: -0.31610605 max of D2: 1.0000006
+[DEBUG] X1 (1326, 768) X2 (9615, 768) D1 (1326, 1326) D2 (9615, 9615)
+[10:50:37] Validation data for feature maps is not provided. Using training     dense.py:199
+           data instead.                                                                    
+           Validation data for anatomical kernels is not provided. Using        dense.py:226
+           training data instead.                                                           
+
+
+[10:50:37] BCD step 2/10   FUGW loss:      0.08048933744430542     Validation   dense.py:521
+           loss:        0.08048933744430542                                                 
+
+
+[10:50:37] BCD step 3/10   FUGW loss:      0.07070142775774002     Validation   dense.py:521
+           loss:        0.07070142775774002                                                 
+
+
+
+[10:50:38] BCD step 1/10   FUGW loss:      0.09199017286300659     Validation   dense.py:521
+           loss:        0.09199017286300659                                                 
+
+[10:50:38] BCD step 3/10   FUGW loss:      0.08028670400381088     Validation   dense.py:521
+           loss:        0.08028670400381088                                                 
+
+[10:50:39] BCD step 4/10   FUGW loss:      0.07064429670572281     Validation   dense.py:521
+           loss:        0.07064429670572281                                                 
+
+
+
+
+[10:50:39] BCD step 2/10   FUGW loss:      0.09197355061769485     Validation   dense.py:521
+           loss:        0.09197355061769485                                                 
+
+[10:50:39] BCD step 4/10   FUGW loss:      0.08018317818641663     Validation   dense.py:521
+           loss:        0.08018317818641663                                                 
+
+[10:50:40] BCD step 5/10   FUGW loss:      0.07058616727590561     Validation   dense.py:521
+           loss:        0.07058616727590561                                                 
+
+
+
+
+[10:50:40] BCD step 3/10   FUGW loss:      0.09197299927473068     Validation   dense.py:521
+           loss:        0.09197299927473068                                                 
+
+[10:50:41] BCD step 5/10   FUGW loss:      0.08013101667165756     Validation   dense.py:521
+           loss:        0.08013101667165756                                                 
+
+[10:50:41] BCD step 6/10   FUGW loss:      0.07053272426128387     Validation   dense.py:521
+           loss:        0.07053272426128387                                                 
+
+
+
+
+[10:50:42] BCD step 4/10   FUGW loss:      0.0919807031750679      Validation   dense.py:521
+           loss:        0.0919807031750679                                                  
+
+[10:50:42] BCD step 6/10   FUGW loss:      0.08010970801115036     Validation   dense.py:521
+           loss:        0.08010970801115036                                                 
+
+[10:50:42] BCD step 7/10   FUGW loss:      0.07050640881061554     Validation   dense.py:521
+           loss:        0.07050640881061554                                                 
+
+
+
+
+[10:50:43] BCD step 5/10   FUGW loss:      0.09197435528039932     Validation   dense.py:521
+           loss:        0.09197435528039932                                                 
+
+[10:50:43] BCD step 7/10   FUGW loss:      0.08009643107652664     Validation   dense.py:521
+           loss:        0.08009643107652664                                                 
+
+[10:50:43] BCD step 8/10   FUGW loss:      0.07048685103654861     Validation   dense.py:521
+           loss:        0.07048685103654861                                                 
+
+
+
+
+[10:50:44] BCD step 6/10   FUGW loss:      0.09196832031011581     Validation   dense.py:521
+           loss:        0.09196832031011581                                                 
+
+[10:50:44] BCD step 8/10   FUGW loss:      0.08008363842964172     Validation   dense.py:521
+           loss:        0.08008363842964172                                                 
+
+[10:50:44] BCD step 9/10   FUGW loss:      0.07048666477203369     Validation   dense.py:521
+           loss:        0.07048666477203369                                                 
+
+
+
+
+[10:50:45] BCD step 7/10   FUGW loss:      0.09196833521127701     Validation   dense.py:521
+           loss:        0.09196833521127701                                                 
+
+[10:50:45] BCD step 9/10   FUGW loss:      0.08007236570119858     Validation   dense.py:521
+           loss:        0.08007236570119858                                                 
+
+[10:50:46] BCD step 10/10  FUGW loss:      0.07048249989748001     Validation   dense.py:521
+           loss:        0.07048249989748001                                                 
+
+
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.0001
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5336368083953857
+Gromov–Wasserstein (geometry): 0.017496459186077118
+Marginal constraint dim1:      6.975533040076698e-08
+Marginal constraint dim2:      -1.6866877672327973e-07
+Regularization (entropy):      13.769529342651367
+Total:                         0.07048249989748001
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9999064803123474
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:50:46] BCD step 8/10   FUGW loss:      0.09197133034467697     Validation   dense.py:521
+           loss:        0.09197133034467697                                                 
+[OK] Saved: output/alpha0.90_rho50_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+[10:50:47] BCD step 10/10  FUGW loss:      0.08006385713815689     Validation   dense.py:521
+           loss:        0.08006385713815689                                                 
+
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.001
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.5533803701400757
+Gromov–Wasserstein (geometry): 0.018821854144334793
+Marginal constraint dim1:      3.398956138767062e-08
+Marginal constraint dim2:      -2.0442847414869902e-07
+Regularization (entropy):      7.794675827026367
+Total:                         0.08006385713815689
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.999820351600647
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+
+[10:50:48] BCD step 9/10   FUGW loss:      0.0919683501124382      Validation   dense.py:521
+           loss:        0.0919683501124382                                                  
+[OK] Saved: output/alpha0.90_rho50_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+
+
+[10:50:49] BCD step 10/10  FUGW loss:      0.0919683501124382      Validation   dense.py:521
+           loss:        0.0919683501124382                                                  
+======= hyperparameters =======
+alpha:                         0.9
+eps:                           0.01
+rho:                           50.0
+=== FUGW loss decomposition ===
+Wasserstein (features):        0.6363804340362549
+Gromov–Wasserstein (geometry): 0.029394298791885376
+Marginal constraint dim1:      1.5018798649180098e-07
+Marginal constraint dim2:      -8.824859065725832e-08
+Regularization (entropy):      0.18723377585411072
+Total:                         0.0919683501124382
+pi shape:                      (1326, 9615)
+total mass (sum of pi):        0.9996992349624634
+           FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:90
+           Please check the documentation.                                                  
+[10:50:50] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] Saved: output/alpha0.90_rho50_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.pkl
+[OK] wrote 1326 pairs to: output/alpha0.90_rho50_eps1e-04/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=2 a=0.90 r=50 e=1e-04 f=BCmodernbertST
+[10:50:51] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho50_eps1e-03/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=3 a=0.90 r=50 e=1e-03 f=BCmodernbertST
+[10:50:52] FUGW customizes pickle dumps to separate hyperparams and weights.     utils.py:99
+           Please check the documentation.                                                  
+[OK] wrote 1326 pairs to: output/alpha0.90_rho50_eps1e-02/Informa_BCmodernbertST_features_to_GWAScatalog_BCmodernbertST_features.csv
+[INFO] pi shape = (1326, 9615), extracted pairs = 1326
+[DONE ] gpu=1 a=0.90 r=50 e=1e-02 f=BCmodernbertST
+Done!
