@@ -1,0 +1,281 @@
+# Original cell 0
+import pandas as pd
+#print(pd.__version__)
+informa_org = pd.read_csv('Informa Pharma Consulting Tohoku University PP data pull .csv')
+informa_org.columns, informa_org.shape
+
+# Original cell 1
+informa_org['Approved in the US or Europe'].value_counts()
+
+# Original cell 2
+import numpy
+informa_org['First Launch Year'] = informa_org['Launch Year'].astype(str).str.split('\n')\
+    .apply(lambda x: [float(i) for i in x if i.strip()])\
+    .apply(lambda x: min(x) if x else float('nan'))
+
+informa_org['First Launch Year'].describe()
+
+# Original cell 3
+import matplotlib.pyplot as plt
+plt.hist(informa_org['First Launch Year'], bins=30, color='skyblue', edgecolor='black')
+plt.show()
+
+# Original cell 4
+tmp = informa_org
+tmp['split_dates'] = tmp['Event Date'].str.split('\n')
+exploded = tmp.explode('split_dates')
+
+# 2. Clean empty strings and whitespace
+exploded['split_dates'] = exploded['split_dates'].str.strip()
+exploded = exploded[exploded['split_dates'] != '']
+
+# 3. Transform to datetime (errors='coerce' turns invalid dates into NaT)
+exploded['clean_dates'] = pd.to_datetime(exploded['split_dates'], errors='coerce')
+
+# 4. Group by original index and extract the minimum non-NaN value
+tmp['First Event Date'] = exploded.groupby(exploded.index)['clean_dates'].min()
+tmp['Last Event Date'] = exploded.groupby(exploded.index)['clean_dates'].max()
+tmp['Period'] = tmp['Last Event Date'] - tmp['First Event Date']
+
+
+# Original cell 5
+plt.hist(tmp['First Event Date'], bins=30, color='skyblue', edgecolor='black')
+plt.show()
+
+# Original cell 6
+plt.hist(tmp['Last Event Date'], bins=30, color='skyblue', edgecolor='black')
+plt.show()
+
+# Original cell 7
+tmp["Period_years"] = tmp["Period"].dt.total_seconds() / (24 * 60 * 60 * 365)
+period_days = tmp["Period_years"].dropna()
+
+plt.figure(figsize=(8, 5))
+plt.hist(period_days, bins=30, edgecolor="black")
+plt.xlabel("Period (years)")
+plt.ylabel("Count")
+plt.title("Distribution of Event Period")
+plt.tight_layout()
+plt.show()
+
+# Original cell 8
+informa_org.columns
+
+# Original cell 9
+indexes = indexes = tmp.loc[
+    (tmp["Period_years"] == 0)
+    & (tmp["Global Status"] == "Launched")
+].index
+len(indexes)
+#tmp.drop(indexes, inplace=True)
+
+# Original cell 10
+indexes = tmp[tmp['Event Details'].str.contains("Preclinical", case=False, na=False) == True].index
+len(indexes)
+
+# Original cell 11
+informa_org = informa_org.loc[indexes].copy()
+
+# Original cell 12
+informa_org.shape
+
+# Original cell 13
+
+#status_set = ("Preclinical", "Phase I Clinical Trial", "Phase II Clinical Trial", "Phase III Clinical Trial", "Launched")
+#pattern = '|'.join(status_set)
+status_list = ["Preclinical", "Phase I Clinical Trial", 
+               "Phase II Clinical Trial", "Phase III Clinical Trial", 
+               "Launched"]
+unknown_status_set = ('No Development Reported', 'Withdrawn', 'Suspended',
+                      'Discontinued', 'Not Applicable')
+tmp = informa_org[informa_org['Global Status'].isin(unknown_status_set)].copy()
+print(tmp.shape)
+print(tmp['Global Status'].value_counts())
+
+for pattern in status_list: 
+    tmp['flg'] = tmp['Event Details'].str.contains(pattern, case=False, na=False)
+    tmp.loc[tmp['flg']==True, 'Global Status'] = pattern
+    tmp = tmp.drop(columns='flg')
+
+print(tmp['Global Status'].value_counts())
+
+print(informa_org['Global Status'].value_counts())
+informa_org.loc[tmp.index, 'Global Status'] = tmp['Global Status']
+    
+print(informa_org['Global Status'].value_counts())
+    
+
+# Original cell 14
+
+
+# Original cell 15
+
+
+# Original cell 16
+
+
+# Original cell 17
+informa_df = informa_org[['Drug Disease', 'Target Entrez Gene ID', 'Global Status']].drop_duplicates()
+informa_df = informa_df.dropna(subset=['Drug Disease', 'Target Entrez Gene ID'])
+informa_df
+
+# Original cell 18
+informa_df['Global Status'].value_counts()
+
+# Original cell 19
+
+
+# Original cell 20
+informa_df['Drug Disease'] = informa_df['Drug Disease'].str.split('\n')
+informa_df_exploded = informa_df.explode('Drug Disease')
+informa_df_exploded.shape
+
+# Original cell 21
+informa_df_exploded['Target Entrez Gene ID'] = informa_df_exploded['Target Entrez Gene ID'].str.split('\n')
+informa_df_exploded2 = informa_df_exploded.explode('Target Entrez Gene ID')
+informa_df_exploded2.shape
+
+# Original cell 22
+informa_df_exploded2 = informa_df_exploded2.drop_duplicates()
+informa_df_exploded2.shape
+
+# Original cell 23
+informa_df_exploded['Global Status'].value_counts()
+
+# Original cell 24
+informa_df_exploded
+
+# Original cell 25
+gene_list = informa_df_exploded['Target Entrez Gene ID'].drop_duplicates()
+gene_list
+
+# Original cell 26
+#gene_list.to_csv("gene_list_informa20250827.txt", index=False)
+
+# Original cell 27
+gene_table = pd.read_csv("gProfiler_hsapiens_2025-8-27 13-08-36.csv")
+gene_table = gene_table[['initial_alias', 'name']]
+gene_table.columns = ['Target Entrez Gene ID', 'gene_symbol']
+gene_table
+
+# Original cell 28
+gene_table['gene_symbol'].value_counts()
+
+# Original cell 29
+informa_df_exploded = pd.merge(informa_df_exploded, gene_table, on='Target Entrez Gene ID', how='inner')
+
+# Original cell 30
+informa_df_exploded
+
+# Original cell 31
+#informa_df_exploded.to_csv('informa_gene_trait20250827.tsv', sep='\t', index=False)
+informa_df_exploded.to_csv('informa_gene_trait20260715.tsv', sep='\t', index=False)
+
+# Original cell 32
+trait = informa_df_exploded['Drug Disease'].unique()
+len(trait)
+
+# Original cell 33
+gene = informa_df_exploded['gene_symbol'].unique()
+len(gene)
+
+# Original cell 34
+
+
+# Original cell 35
+
+#B=pd.read_csv('informa_gene_trait20250827.tsv', sep='\t')
+B=pd.read_csv('informa_gene_trait20260715.tsv', sep='\t')
+print(B.columns)
+B['source'] = 'informa'
+B.columns = ['trait', 'gene_id', 'status', 'gene', 'source']
+
+# Original cell 36
+B['status'].value_counts()
+
+
+# Original cell 37
+'''
+B['status_num'] = B['status'].replace({
+    "Not Applicable" :0,
+    "No Development Reported": 0,
+    "Launched": 5,
+    "Preclinical": 1,
+    "Discontinued": 0,
+    "Pre-registration": 5,
+    "Withdrawn": 0,
+    "Registered": 5,
+    "Suspended": 0,
+    "Phase I Clinical Trial": 2,
+    "Phase II Clinical Trial": 3,
+    "Phase III Clinical Trial": 4})
+'''
+B['status_num'] = B['status'].replace({
+    "Not Applicable" :-1,
+    "No Development Reported": -1,
+    "Discontinued": -1,
+    "Withdrawn": -1,
+    "Suspended": -1,
+    "Preclinical": 0,
+    "Phase I Clinical Trial": 1,
+    "Phase II Clinical Trial": 2,
+    "Phase III Clinical Trial": 3,
+    "Launched": 4,
+    "Pre-registration": 5,
+    "Registered": 5,
+})
+
+# Original cell 38
+B['status_num'] = B['status_num'].astype(int)
+
+# Original cell 39
+B = B.groupby(['trait','gene'], as_index=False)['status_num'].agg('max')
+
+# Original cell 40
+B['status_num'].value_counts()
+
+# Original cell 41
+group = B.groupby('trait').agg('max')
+group['status_num'].value_counts()
+
+
+# Original cell 42
+#B.to_csv('informa_gene_trait20250828_final.tsv', sep='\t', index=False)
+#B.to_csv('informa_gene_trait20251212_final.tsv', sep='\t', index=False)
+B.to_csv('informa_gene_trait20260715_final.tsv', sep='\t', index=False)
+
+
+# Original cell 43
+
+
+# Original cell 44
+
+
+# Original cell 45
+
+
+# Original cell 46
+#A=pd.read_csv('gwas_catalog_gene_trait20250826.tsv', sep="\t")
+#A['PVALUE_MLOG'] =A['PVALUE_MLOG']/8
+
+# Original cell 47
+#A.groupby(['MAPPED_TRAIT','MAPPED_GENE'], as_index=False).agg('mean')
+#A['source'] = 'gwas_catalog'
+#A.columns = ['trait', 'gene', 'weight', 'source']
+#A
+
+# Original cell 48
+
+#pd.merge(A,B,on=['trait', 'gene'] )
+
+# Original cell 49
+
+
+# Original cell 50
+
+
+# Original cell 51
+
+
+# Original cell 52
+

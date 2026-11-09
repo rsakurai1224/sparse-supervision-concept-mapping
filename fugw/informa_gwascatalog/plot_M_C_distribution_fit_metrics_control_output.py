@@ -80,8 +80,8 @@ DEFAULT_OUT_DIR = "figures/M_C_distribution_fit_metrics_by_epsilon_alpha_pattern
 RESULT_LABEL_MAP = {
     "result1": "BCmodernbertST",
     "result2": "bgem3dense",
-    "result3": "BCbert",#"clinicalbert",
-    "result4": "BCmodernbert",#"clinicalmodernbert",
+    "result3": "clinicalbert",
+    "result4": "clinicalmodernbert",
     "result5": "modernbert",
     "result6": "modernbertST1",
     "result7": "modernbertST2",
@@ -801,6 +801,8 @@ def main():
         raise FileNotFoundError(f"Input CSV not found: {input_csv}")
 
     df = pd.read_csv(input_csv)
+    from model_policy import exclude_duplicate_model
+    df = exclude_duplicate_model(df)
 
     # Exclude selected result groups before any PKL loading, aggregation, or plotting.
     if EXCLUDE_RESULTS and "result" in df.columns:

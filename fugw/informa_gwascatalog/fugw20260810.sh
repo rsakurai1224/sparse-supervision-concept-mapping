@@ -2,7 +2,7 @@
 set -euo pipefail
 
 #feat_model=("bgem3dense" "umlsbert" "openai")
-feat_model=("modernbert" "clinicalbert" "clinicalmodernbert")
+feat_model=("clinicalbert" "clinicalmodernbert")
 alpha=(0.10 0.50 0.90)
 rho=(0.1 1 10 50)
 epsilon=(1e-05 1e-04 1e-03 1e-02) # 1e-01 5e-01)

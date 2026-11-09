@@ -62,7 +62,6 @@ PKL_FILENAMES = [
     "Informa_bgem3dense_features_to_GWAScatalog_bgem3dense_features.pkl",
     "Informa_clinicalbert_features_to_GWAScatalog_clinicalbert_features.pkl",
     "Informa_clinicalmodernbert_features_to_GWAScatalog_clinicalmodernbert_features.pkl",
-    "Informa_modernbert_features_to_GWAScatalog_modernbert_features.pkl",
     "Informa_modernbertST1_features_to_GWAScatalog_modernbertST1_features.pkl",
     "Informa_modernbertST2_features_to_GWAScatalog_modernbertST2_features.pkl",
     "Informa_openai_features_to_GWAScatalog_openai_features.pkl",

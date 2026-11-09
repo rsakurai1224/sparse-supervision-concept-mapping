@@ -121,10 +121,9 @@ class Embedding:
         embed_df = pd.DataFrame(embed.detach().cpu().numpy())
         embed_df.to_csv(output_file, index=False, header=False)
 
-        scores = all_pairs_cosine_similarity(embed)
-        df = pd.DataFrame(scores)
-        df.to_csv('cossim_' + output_file, index=False, header=False)
-        
+        #scores = all_pairs_cosine_similarity(embed)
+        #df = pd.DataFrame(scores)
+        #df.to_csv('cossim_' + output_file, index=False, header=False)
         return 0
 
 def all_pairs_cosine_similarity(embeddings):

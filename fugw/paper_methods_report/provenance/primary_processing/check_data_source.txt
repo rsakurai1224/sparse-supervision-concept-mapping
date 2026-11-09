@@ -1,0 +1,414 @@
+# Original cell 0
+import pandas as pd
+import os
+os.listdir()
+
+# Original cell 1
+nt = pd.read_csv("data/genetic-evidence-approval-master/data/gene_trait_assoc.tsv", sep="\t")
+nt.columns, nt.shape
+
+# Original cell 2
+dfA = nt[nt['Source']=='GWAS catalog']
+dfB = nt[nt['Source']=='OMIM']
+
+# Original cell 3
+nt[['MSH', 'Phenotype', 'MAPPED_TRAIT']] = nt[['MSH', 'Phenotype', 'MAPPED_TRAIT']].fillna('')
+
+# Original cell 4
+nt['MSH'], nt['Phenotype']
+nt['term'] = nt['MSH'].str.cat(nt['Phenotype'], sep=', ')
+nt['term'] = nt['term'].str.cat(nt['MAPPED_TRAIT'], sep=', ')
+nt['term'] = nt['term'].str.replace(', , ', ', ')
+nt['term']
+
+# Original cell 5
+
+
+# Original cell 6
+nt1 = pd.read_csv("data/genetic-evidence-approval-master/data/target_indication_nmsh.tsv", sep="\t")
+#nt1.columns, nt1.shape
+nt1
+
+# Original cell 7
+nt1['Phase.Latest'].value_counts()
+
+# Original cell 8
+
+nt1['status_num'] = nt1['Phase.Latest'].replace({
+    "Approved": 5,
+    "unknown": 0,
+    "Not Applicable" :0,
+    "No Development Reported": 0,
+    "Launched": 5,
+    "Preclinical": 1,
+    "Discontinued": 0,
+    "Pre-registration": 5,
+    "Withdrawn": 0,
+    "Registered": 5,
+    "Suspended": 0,
+    "Phase I Clinical Trial": 2,
+    "Phase II Clinical Trial": 3,
+    "Phase III Clinical Trial": 4})
+
+# Original cell 9
+nt2 = pd.read_csv("data/genetic-evidence-approval-master/data/target_indication.tsv", sep="\t")
+#nt2.columns, nt2.shape
+nt2
+
+# Original cell 10
+nt2['Phase.Latest'].value_counts()
+
+# Original cell 11
+
+nt2['status_num'] = nt2['Phase.Latest'].replace({
+    "Approved": 5,
+    "unknown": 0,
+    "Not Applicable" :0,
+    "No Development Reported": 0,
+    "Launched": 5,
+    "Preclinical": 1,
+    "Discontinued": 0,
+    "Pre-registration": 5,
+    "Withdrawn": 0,
+    "Registered": 5,
+    "Suspended": 0,
+    "Phase I Clinical Trial": 2,
+    "Phase II Clinical Trial": 3,
+    "Phase III Clinical Trial": 4})
+
+# Original cell 12
+nt2['status_num'].value_counts()
+
+# Original cell 13
+#df_gwas = pd.read_csv("data/gwas_catalog_v1.0-associations_e112_r2024-06-17.tsv", sep="\t")
+#df_gwas = pd.read_csv("data/gwas_catalog_v1.0.2-associations_e112_r2024-06-17.tsv", sep="\t")
+df_gwas = pd.read_csv("data/gwas_catalog_gene_trait20250828_final.tsv", sep="\t")
+df_gwas.columns
+
+
+# Original cell 14
+all(df_gwas['gene'].str.contains(' - '))
+
+# Original cell 15
+#df_drug = pd.read_csv("data/Informa Pharma Consulting Tohoku University PP data pull .csv")
+df_drug = pd.read_csv("data/informa_gene_trait20251212_final.tsv", sep="\t")
+df_drug.columns
+
+# Original cell 16
+df_drug['status_num'].value_counts()
+
+# Original cell 17
+df_disgnet = pd.read_csv("data/all_gene_disease_associations.txt", sep="\t")
+df_disgnet.columns
+
+# Original cell 18
+## integrate disease <= create common IDs
+df_trait = pd.concat([nt['term'].drop_duplicates(), nt1['MSH'].drop_duplicates()], axis=0)
+df_trait = pd.concat([df_trait, nt2['MSH'].drop_duplicates()], axis=0)
+df_trait = pd.concat([df_trait, df_gwas['trait'].drop_duplicates()], axis=0)
+df_trait = pd.concat([df_trait, df_drug['trait'].drop_duplicates()], axis=0)
+df_trait = pd.concat([df_trait, df_disgnet['diseaseName'].drop_duplicates()], axis=0)
+df_trait = df_trait.sort_values().dropna().drop_duplicates().reset_index(drop=True)
+df_trait
+
+# Original cell 19
+any(df_trait.str.contains('not applicable'))
+
+# Original cell 20
+#df_trait.to_csv("data/trait_dic.tsv", sep="\t", header=None)
+
+# Original cell 21
+df_trait_index = df_trait.reset_index()
+df_trait_index.rename(columns={'index': 'trait_no', 0: 'trait'}, inplace=True)
+df_trait_index
+
+# Original cell 22
+
+
+# Original cell 23
+
+
+# Original cell 24
+
+
+# Original cell 25
+df_gene = pd.concat([nt['symbol'].drop_duplicates(), nt1['symbol'].drop_duplicates()], axis=0)
+df_gene = pd.concat([df_gene, nt2['symbol'].drop_duplicates()], axis=0)
+df_gene = pd.concat([df_gene, df_gwas['gene'].drop_duplicates()], axis=0)
+df_gene = pd.concat([df_gene, df_drug['gene'].drop_duplicates()], axis=0)
+df_gene = pd.concat([df_gene, df_disgnet['geneSymbol'].drop_duplicates()], axis=0)
+df_gene = df_gene.sort_values().dropna().drop_duplicates()
+df_gene = df_gene[df_gene.str.contains(' - ')==False]
+df_gene = df_gene.reset_index(drop=True)
+
+# Original cell 26
+#df_gene.to_csv("data/gene_dic.tsv", sep="\t", header=None)
+
+# Original cell 27
+df_gene_index = df_gene.reset_index()
+df_gene_index.rename(columns={'index': 'gene_no', 0: 'gene'}, inplace=True)
+df_gene_index
+
+# Original cell 28
+
+
+# Original cell 29
+# check whether the string ' - ' is included
+any(nt['symbol'].str.contains(' - ')), \
+any(nt1['symbol'].str.contains(' - ')), \
+any(nt2['symbol'].str.contains(' - ')), \
+any(df_gwas['gene'].str.contains(' - ')), \
+any(df_drug['gene'].str.contains(' - ')), \
+any(df_disgnet['geneSymbol'].str.contains(' - '))
+
+
+# Original cell 30
+# index list for each disease network
+target_traits = nt['term'].drop_duplicates().tolist()
+index_nt = [i for i in range(len(df_trait)) if df_trait[i] in target_traits]
+#pd.DataFrame(index_nt).to_csv('data/trait_nt/Kings_trait_index.csv', index=False, header=False)
+
+target_traits = nt1['MSH'].drop_duplicates().tolist()
+index_nt = [i for i in range(len(df_trait)) if df_trait[i] in target_traits]
+#pd.DataFrame(index_nt).to_csv('data/trait_nt/Nelson_trait1_index.csv', index=False, header=False)
+
+target_traits = nt2['MSH'].drop_duplicates().tolist()
+index_nt = [i for i in range(len(df_trait)) if df_trait[i] in target_traits]
+#pd.DataFrame(index_nt).to_csv('data/trait_nt/Nelson_trait2_index.csv', index=False, header=False)
+
+target_traits = df_gwas['trait'].drop_duplicates().tolist()
+index_nt = [i for i in range(len(df_trait)) if df_trait[i] in target_traits]
+#pd.DataFrame(index_nt).to_csv('data/trait_nt/GWAScatalog_index.csv', index=False, header=False)
+
+
+# Original cell 31
+
+target_traits = df_drug['trait'].drop_duplicates().tolist()
+index_nt = [i for i in range(len(df_trait)) if df_trait[i] in target_traits]
+#pd.DataFrame(index_nt).to_csv('data/trait_nt/Informa_index.csv', index=False, header=False)
+
+target_traits = df_disgnet['diseaseName'].drop_duplicates().tolist()
+index_nt = [i for i in range(len(df_trait)) if df_trait[i] in target_traits]
+#pd.DataFrame(index_nt).to_csv('data/trait_nt/DisGeNET_index.csv', index=False, header=False)
+
+
+# Original cell 32
+df_disgnet
+
+# Original cell 33
+
+
+# Original cell 34
+
+
+# Original cell 35
+import numpy as np
+
+#nt['king_flg']=1
+#nt1['nelson_drug_flg']=1
+#nt2['king_drug_flg']= 1
+#df_gwas['gwas_flg']=1
+#df_disgnet['disgnet_flg']=1
+#df_drug['drug_flg']=1
+
+nt['status_num'] = -1 # should it be np.nan?
+df_gwas['status_num'] = -1
+df_disgnet['status_num'] = -1
+
+
+nt['trait'] = nt['term']
+nt1['trait'] = nt1['MSH']
+nt2['trait'] = nt2['MSH']
+df_disgnet['trait'] = df_disgnet['diseaseName']
+
+nt['gene'] = nt['symbol']
+nt1['gene'] = nt1['symbol']
+nt2['gene'] = nt2['symbol']
+df_disgnet['gene'] = df_disgnet['geneSymbol']
+
+# Original cell 36
+
+df_net = None
+flg = True
+df_net = pd.concat([nt[['trait', 'gene', 'status_num']], 
+                    nt1[['trait', 'gene', 'status_num']]], axis=0, copy=flg)
+df_net = pd.concat([df_net, nt2[['trait', 'gene', 'status_num']]], axis=0, copy=flg)
+df_net = pd.concat([df_net, df_gwas[['trait', 'gene', 'status_num']]], axis=0, copy=flg)
+df_net = pd.concat([df_net, df_drug[['trait', 'gene', 'status_num']]], axis=0, copy=flg)
+df_net = pd.concat([df_net, df_disgnet[['trait', 'gene', 'status_num']]], axis=0, copy=flg)
+#df_net = df_net.drop_duplicates()
+df_net
+
+# Original cell 37
+df_net['king_flg'] = df_net[['trait', 'gene']].isin(nt[['trait','gene']]).all(axis=1).astype(int)
+df_net['king_drug_flg'] = df_net[['trait', 'gene']].isin(nt2[['trait','gene']]).all(axis=1).astype(int)
+df_net['nelson_drug_flg'] = df_net[['trait', 'gene']].isin(nt1[['trait','gene']]).all(axis=1).astype(int)
+df_net['drug_flg'] = df_net[['trait', 'gene']].isin(df_drug[['trait','gene']]).all(axis=1).astype(int)
+df_net['gwas_flg'] = df_net[['trait', 'gene']].isin(df_gwas[['trait','gene']]).all(axis=1).astype(int)
+df_net['disgenet_flg'] = df_net[['trait', 'gene']].isin(df_disgnet[['trait','gene']]).all(axis=1).astype(int)
+
+
+# Original cell 38
+
+
+# Original cell 39
+df_net.describe()
+
+# Original cell 40
+tmp = df_net.groupby(['trait', 'gene']).max()
+#tmp.to_csv('data/trait_gene_network_with_flg.csv')
+tmp = pd.read_csv('data/trait_gene_network_with_flg.csv')
+
+tmp = pd.merge(tmp, df_trait_index, on='trait', how='inner')
+tmp = pd.merge(tmp, df_gene_index, on='gene', how='inner')
+#tmp.to_csv('data/trait_gene_network_with_flg.csv')
+
+
+# Original cell 41
+tmp
+
+# Original cell 42
+tmp.describe()
+
+# Original cell 43
+tmp.shape
+
+# Original cell 44
+tmp0 = tmp.groupby('trait').max()
+tmp0['gwas_flg'].value_counts()
+
+# Original cell 45
+flg_cols = ['king_flg','king_drug_flg','nelson_drug_flg','drug_flg','gwas_flg','disgenet_flg']
+tmp[flg_cols].sum(axis=1).value_counts()
+
+# Original cell 46
+
+
+# Original cell 47
+
+
+# Original cell 48
+
+
+# Original cell 49
+gene_corr = pd.read_csv('data/geneshot/correlation.tsv', sep='\t')
+gene_corr
+
+# Original cell 50
+gene_corr_selected = gene_corr[gene_corr['Unnamed: 0'].isin(df_gene)]
+gene_corr_selected = gene_corr_selected.iloc[:,gene_corr_selected.columns.isin(df_gene)]
+
+gene_common = df_gene[df_gene.isin(gene_corr_selected.columns)]
+
+gene_corr_selected = gene_corr_selected[gene_common].set_index(gene_common.index)
+gene_corr_selected
+
+# Original cell 51
+from tqdm import tqdm
+index_add = df_gene[~df_gene.isin(gene_common)].index
+df_add_rows = pd.DataFrame(0, index=index_add, columns=gene_corr_selected.columns)
+df_new = pd.concat([gene_corr_selected, df_add_rows], axis=0)
+df_new = df_new.sort_index(axis=0, level=None, ascending=True, 
+                           inplace=False, kind='quicksort', na_position='last')
+
+
+
+df_add_cols = pd.DataFrame(0, index=df_new.index, columns=index_add)
+df_new.columns = df_gene[df_gene.isin(gene_common)].index
+df_new = pd.concat([df_new, df_add_cols], axis=1)
+df_new = df_new.sort_index(axis=1, level=None, ascending=True, 
+                           inplace=False, kind='quicksort', na_position='last')
+df_new
+
+# Original cell 52
+for i in tqdm(range(len(df_new))):
+    df_new.iloc[i,i] = 1.0
+
+df_new
+
+# Original cell 53
+#df_new.to_csv('data/gene_no_sim.csv')
+
+# Original cell 54
+nt
+
+# Original cell 55
+nt['UI'].isna().value_counts()
+
+# Original cell 56
+nt['trait'].value_counts()
+nt[~nt['UI'].isna()]['trait'].value_counts()
+
+# Original cell 57
+king_mesh = pd.read_csv('data/genetic-evidence-approval-master/data/MeSH_standardization.tsv', sep='\t')
+king_mesh
+
+# Original cell 58
+#!pip install openpyxl
+nelson_mesh = pd.read_excel('data/Nelson-NG2015/Nelson-NG2015-s9.xlsx')
+
+# Original cell 59
+nelson_mesh
+
+# Original cell 60
+nelson_mesh2 = pd.read_excel('data/Nelson-NG2015/Nelson-NG2015-s7.xlsx')
+nelson_mesh2
+
+# Original cell 61
+df_nelson1 = pd.read_csv('data/Nelson-NG2015/Nelson-NG2015-s11-dataset1.txt', sep='\t')
+df_nelson2 = pd.read_csv('data/Nelson-NG2015/Nelson-NG2015-s12-dataset2.txt', sep='\t')
+df_nelson3 = pd.read_csv('data/Nelson-NG2015/Nelson-NG2015-s13-dataset3.txt', sep='\t')
+df_nelson4 = pd.read_csv('data/Nelson-NG2015/Nelson-NG2015-s14-dataset4.txt', sep='\t')
+df_nelson1.columns, df_nelson2.columns, df_nelson3.columns#, df_nelson4.columns
+
+# Original cell 62
+
+for i in range(3):
+    df = pd.read_csv('data/Nelson-NG2015/Nelson-NG2015-s1'+ str(i+1) +'-dataset' + str(i+1) + '.txt', 
+                     sep='\t')
+    msh = df[['MSH', 'MSH.Top']]
+    if i==0:
+        msh_df = msh
+    else:
+        msh_df = pd.concat([msh_df, msh], axis=0)
+
+msh_df = msh_df.drop_duplicates().reset_index(drop=True)
+msh_df.to_csv('data/nelson_msh.csv')
+msh_df
+
+# Original cell 63
+msh_df['MSH.Top'].value_counts()
+
+# Original cell 64
+tmp = pd.concat([msh_df['MSH'], msh_df['MSH.Top']], axis=0).drop_duplicates().sort_values().reset_index(drop=True)
+
+# Original cell 65
+#tmp[~tmp.isna()].to_csv('data/nelson_msh_list.txt', index=False, header=False)
+
+# Original cell 66
+assigned = pd.read_csv('mesh/output/assigned_terms.csv', sep='\t')
+assigned
+
+# Original cell 67
+msh_list = tmp[~tmp.isna()].drop_duplicates().reset_index(drop=True)
+msh_list = pd.DataFrame(msh_list, columns=['input'])
+merged_df = pd.merge(msh_list, assigned, on='input', how='left')
+msh_list.loc[~merged_df['assigned'].isna(), 'input'] = merged_df['assigned']
+msh_list.to_csv('data/nelson_msh_list_renew20260121.txt', index=False, header=False)
+
+# Original cell 68
+
+
+# Original cell 69
+import numpy as np
+msh_dist = np.load('mesh/output/dist2025.npy')
+msh_dist
+
+# Original cell 70
+
+
+# Original cell 71
+
+
+# Original cell 72
+

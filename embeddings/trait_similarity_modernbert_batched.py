@@ -133,6 +133,7 @@ def all_pairs_cosine_similarity(embeddings):
     return similarity_matrix
 
 if __name__ == '__main__':
+    #output_file = "embedding_umlsbert.csv"
     output_file = "embedding_modernbert.csv"
     trait = pd.read_csv('../data/trait_dic.tsv', header=None, sep="\t")
 

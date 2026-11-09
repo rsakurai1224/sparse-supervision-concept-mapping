@@ -51,7 +51,8 @@ class Embedding:
         sim = pd.DataFrame(embed1 @ embed2.T)
         #sim = pd.DataFrame(all_pairs_cosine_similarity(embed2))        
         sim.to_csv("embeddings/densescore.csv", index=False, header=False)
-        
+
+        '''
         embed1 = self.get_embed(text1, vec_type='colbert_vecs')
         embed2 = self.get_embed(text2, vec_type='colbert_vecs')
         
@@ -69,7 +70,7 @@ class Embedding:
             #df = pd.DataFrame({'term1':[text1[i]]*l,'term2':text2,'score':score_list})
             #df = df[df['score']>cutoff]
             df.to_csv(output_file, index=False, header=False, mode='a')
-        
+        '''
         return 0
 
 def all_pairs_cosine_similarity(embeddings):

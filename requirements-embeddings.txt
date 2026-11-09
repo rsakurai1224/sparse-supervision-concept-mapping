@@ -1,0 +1,13 @@
+-r requirements.txt
+# Optional generation/API dependencies. Select torch build for your hardware.
+torch>=2.2
+transformers>=4.48
+sentence-transformers>=3
+FlagEmbedding>=1.2
+huggingface-hub>=0.24
+openai>=1
+anthropic>=0.40
+tiktoken>=0.7
+python-dotenv>=1
+requests>=2.31
+fugw

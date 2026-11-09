@@ -1,0 +1,14 @@
+{
+  "data/regenerate_gene_trait_list20251212.ipynb": {
+    "sha256": "2e34c197da273fe3c47cc362e47385d594bcbd90a5cc9a8e0ebd55ed8613c744"
+  },
+  "data/regenerate_gene_trait_list_gwascatalog.ipynb": {
+    "sha256": "90b30906a1c96ca3434699019e2861dd246a7c76495781ab1dee5235bfb704a1"
+  },
+  "check_data.ipynb": {
+    "sha256": "c96ceb17152553b22db98388685df30675a9e5d9cc9f042d4c4db6eb1cb6d39e"
+  },
+  "gen_fugw_inputdata.py": {
+    "sha256": "021c89228005286350fb56d629591229a1f6af39f6fc257ffe7b6ca936704526"
+  }
+}

@@ -1,3 +1,17 @@
+#python3 run_logistic_from_llmjudge_openai_sampled_labels_parallel_anyname.py \
+#  --root-dir output \
+#  --logistic-script prevalence_calibrated_logistic.py \
+#  --sample-frac 0.1 \
+#  --random-state 42 \
+#  --covariate-cols pi_score,m_source,c_source \
+#  --n-jobs 4 \
+#  --overwrite
+#
+#python3 summarize_llmjudge_openai_predictions_with_relation_truth_v2.py \
+#  --root-dir output \
+#  --summary-csv output/llmjudge_openai_prediction_summary_with_relation_truth_v2.csv
+
+
 bash run_llmjudge_openai_sample_frac_sweep.sh # pi_score,m_score,c_score
 
 SAMPLE_SWEEP_DIR="llmjudge_openai_sample_frac_sweep_pattern1" COVARIATE_COLS="pi_score" bash ./run_llmjudge_openai_sample_frac_sweep.sh 

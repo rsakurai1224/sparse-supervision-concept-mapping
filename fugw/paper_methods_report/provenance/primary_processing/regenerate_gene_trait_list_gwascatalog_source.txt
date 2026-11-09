@@ -1,0 +1,46 @@
+# Original cell 1
+import pandas as pd
+
+gwas_org = pd.read_csv("gwas_catalog_v1.0.2-associations_e112_r2024-06-17.tsv", sep="\t")
+gwas_org.columns
+
+# Original cell 2
+gwas_df = gwas_org[['MAPPED_TRAIT', 'MAPPED_GENE', 'PVALUE_MLOG']].drop_duplicates()#, 'P-VALUE (TEXT)', 'OR or BETA', '95% CI (TEXT)']].drop_duplicates()
+gwas_df = gwas_df[gwas_df['MAPPED_GENE'].str.contains(' - ')==False]
+gwas_df = gwas_df.dropna(subset=['MAPPED_TRAIT', 'MAPPED_GENE'])
+gwas_df
+
+# Original cell 3
+gwas_df['MAPPED_GENE'] = gwas_df['MAPPED_GENE'].str.split('; ')
+gwas_df_exploded = gwas_df.explode('MAPPED_GENE')
+gwas_df_exploded
+
+# Original cell 4
+gwas_df_exploded['MAPPED_GENE'] = gwas_df_exploded['MAPPED_GENE'].str.split(', ')
+gwas_df_exploded = gwas_df_exploded.explode('MAPPED_GENE')
+gwas_df_exploded
+
+# Original cell 5
+#gwas_df_exploded.to_csv('gwas_catalog_gene_trait20250826.tsv', sep="\t", index=False)
+
+
+# Original cell 6
+
+
+# Original cell 7
+#trait = out['MAPPED_TRAIT'].unique()
+#len(trait)
+
+# Original cell 8
+#gene = out['MAPPED_GENE'].unique()
+#len(gene)
+
+# Original cell 9
+A=pd.read_csv('gwas_catalog_gene_trait20250826.tsv', sep="\t")
+A['PVALUE_MLOG'] =A['PVALUE_MLOG']/8
+
+# Original cell 10
+A.groupby(['MAPPED_TRAIT','MAPPED_GENE'], as_index=False).agg('mean')
+
+# Original cell 11
+#A.to_csv('gwas_catalog_gene_trait20250828_final.tsv', sep="\t", index=False)

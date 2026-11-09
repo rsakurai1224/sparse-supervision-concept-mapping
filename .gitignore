@@ -1,0 +1,45 @@
+# Allowlist the release's source and explicitly reviewed presentation assets.
+*
+!*/
+!*.py
+!*.sh
+!*.md
+!*.tex
+!requirements*.txt
+!.gitignore
+!SOURCE_MANIFEST.json
+!/historical_notebooks/*.ipynb
+!/historical_notebooks/embeddings/*.ipynb
+!/fugw/paper_methods_report/figures/**/*.png
+!/fugw/paper_methods_report/figures/**/*.pdf
+!/.github/workflows/check-release.yml
+# Runtime/credential locations must never be staged, even if source-like.
+**/.env*
+**/.aws/**
+**/.codex/**
+**/.agents/**
+**/.ipynb_checkpoints/**
+**/__pycache__/**
+**/.venv/**
+**/input/**
+**/output/**
+**/output20*/**
+**/data/**
+**/embeddings/**
+# Restore source-only top-level embedding scripts (not runtime embedding data).
+!/embeddings/*.py
+**/vendor/**
+**/runs/**
+**/llmjudge_output/**
+**/expanded/**
+**/broad_refit/**
+**/opus16_retry/**
+**/st2_prefix_experiment/**
+**/mesh_style_analysis/**
+**/feature_ablation/**
+**/nonlinear_comparison/**
+
+!/historical_notebooks/embeddings/*.ipynb
+!/fugw/paper_methods_report/provenance/primary_processing/*_source.txt
+!/fugw/paper_methods_report/provenance/primary_processing/validation.json
+!/fugw/paper_methods_report/provenance/primary_processing/notebook_sources.json

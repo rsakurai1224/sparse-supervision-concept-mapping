@@ -1,0 +1,56 @@
+{
+  "inputs": {
+    "Informa Pharma Consulting Tohoku University PP data pull .csv": {
+      "sha256": "ef349782cd299e90be2c419009c5df259eded2004a3d0572fe69d3b8dd2410c3",
+      "bytes": 61984525
+    },
+    "gProfiler_hsapiens_2025-8-27 13-08-36.csv": {
+      "sha256": "4746c98d5fb3d6049e8afd1ef698c8925a212584d142434c896111581e042fa3",
+      "bytes": 312796
+    },
+    "gwas_catalog_v1.0.2-associations_e112_r2024-06-17.tsv": {
+      "sha256": "7f24a2822e8b3ce5950c5423c0aaab506981bedb900d1250877c75722aade3ec",
+      "bytes": 389990942
+    },
+    "informa_gene_trait20251212_final.tsv": {
+      "sha256": "b635e2e07ce7fda7b07fe8c9d96f38af1f22c48532ff2c80ab613f7c29f66973",
+      "bytes": 1181690
+    },
+    "informa_gene_trait20260715_final.tsv": {
+      "sha256": "1cb5119477e47415941f501c3ccb98c96270741d7401cfd2f722fe7cdde98fcb",
+      "bytes": 1181690
+    },
+    "gwas_catalog_gene_trait20250828_final.tsv": {
+      "sha256": "8fcd90efbaf190292a75fb14bc3395b8303d5a8618912621f2b71aacca5c10d0",
+      "bytes": 26865818
+    },
+    "trait_dic.tsv": {
+      "sha256": "8244c48c4d9aeba649eab57243029fb691829a323da4746dc2fb1729c8859d2c",
+      "bytes": 1401884
+    },
+    "trait_nt/Informa_index.csv": {
+      "sha256": "ea4b33aa46f7a80ceb9c6939bb6c27db2169034254df08e69d61d9eb510ebf98",
+      "bytes": 7410
+    },
+    "trait_nt/GWAScatalog_index.csv": {
+      "sha256": "fd5fd120fef7560d31a3588f9c54ec97c4e5341db73038c11973eb2d37ea6e96",
+      "bytes": 56005
+    }
+  },
+  "pandas": "2.2.3",
+  "numpy": "2.1.2",
+  "Informa": {
+    "raw_rows": 90522,
+    "gene_trait_pairs": 37220,
+    "traits": 1326,
+    "status_num_reconstructed": false,
+    "dictionary_rows_and_order_verified": true
+  },
+  "GWAScatalog": {
+    "raw_rows": 622784,
+    "derived_rows": 407079,
+    "traits": 9615,
+    "max_weight_absolute_difference": 1.1368683772161603e-13,
+    "dictionary_rows_and_order_verified": true
+  }
+}

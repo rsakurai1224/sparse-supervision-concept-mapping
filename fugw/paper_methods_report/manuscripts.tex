@@ -1,0 +1,890 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,amsmath,longtable,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xr}
+\externaldocument{supp}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\parskip}{0.5em}
+\usepackage{authblk}
+
+\begin{document}
+\date{}
+\title{Sparse supervision supports assessment of biomedical concept mappings}
+\author[1]{Rieko Sakurai}
+\affil[1]{Statistical Genetics Team, RIKEN Center for Advanced Intelligence Project, Nihonbashi 1-chome Mitsui Building 15F, 1-4-1 Nihonbashi, Chuo-ku, Tokyo 103-0027, Japan.}
+\affil[]{Correspondence: \texttt{rieko.sakurai@riken.jp}}
+\maketitle
+
+\section{Abstract}\label{sec:abstract}
+Biomedical resources describe related concepts with different terminology, granularity and relational structure. Fused unbalanced Gromov--Wasserstein transport proposes cross-resource correspondences but does not establish whether individual pairs are correct. We provide a new tool to assess pairs: a small randomly labeled sample can predict pair correctness with transport mass, source structural, and marginal diagnostics. In a Medical Subject Headings benchmark spanning 320 alignment settings, adding both diagnostics to transport-only logistic regression reduced mean Brier score from 0.1568 to 0.1508 with 5\% of candidates labelled; a small neural predictor achieved 0.1440. Mean AUROC was 0.8002 for transport-only logistic regression, 0.7897 with both diagnostics and 0.7980 for the neural predictor. In a therapeutic-indication to genetic-trait task, diagnostic preferences varied across seven embeddings when assessed against language-model reference judgements; mean AUROC for the three-feature logistic model ranged from 0.8549 to 0.9322 across embeddings. Prevalence correction reduced mean Brier score from 0.1065 to 0.0716 in this task. These real-data judgements require expert validation. These results support probability scoring trained on a small randomly labelled sample to prioritize candidate correspondences for review.
+
+\section{Introduction}\label{sec:introduction}
+Biomedical knowledge is distributed across an expanding ecosystem of databases describing disease, phenotypes, genetic associations, molecular mechanisms, drugs and therapeutic indications. Integrating these resources is essential for translating observations across biological scales, from human genetic associations to disease mechanisms and therapeutic hypotheses. The NHGRI--EBI GWAS Catalog systematically curates genotype--phenotype associations \cite{sollis2023gwas}, whereas disease-centered resources including DisGeNET integrate genetic and genomic evidence for disease-associated genes and variants \cite{Pinero2017DisGeNET}. Drug and therapeutic knowledge is represented in complementary resources such as DrugBank \cite{Knox2024DrugBank}. However, these resources have been developed independently and consequently describe overlapping biological concepts using different identifiers, terminologies, levels of granularity, and underlying conceptual frameworks.
+
+A longstanding strategy for addressing this heterogeneity is to normalize biomedical entities through controlled vocabularies and ontologies. The Unified Medical Language System (UMLS) provides mappings across biomedical terminologies \cite{bodenreider2004umls}, while Disease Ontology, Human Phenotype Ontology and Experimental Factor Ontology provide structured representations of disease, phenotypes and experimental concepts \cite{Schriml2022DiseaseOntology,Kohler2021HPO,Malone2010EFO}. Ontology-based normalization has become an important component of biomedical data integration. Disease concepts have been mapped across vocabularies to integrate drug--disease relationships with molecular interaction networks \cite{Ruiz2021MultiscaleInteractome} and ontology-derived dictionaries have been used as weak supervision for clinical entity recognition \cite{Fries2021OntologyWeakSupervision}. The Bioteque harmonizes heterogeneous biomedical databases into a common knowledge graph using standardized vocabularies, cross-references and semantic similarity \cite{FernandezTorras2022Bioteque}. PhenoPLIER combines gene--trait associations and drug-induced transcriptional responses in a shared gene-expression representation \cite{Pividori2023PhenoPLIER}. DREAMwalk instead learns from a biomedical knowledge graph to predict drug--disease associations \cite{Bang2023DREAMwalk}.
+
+These developments demonstrate the utility of standard vocabularies, but they also expose a limitation: mapping entities to a common vocabulary does not eliminate heterogeneity in the underlying biological concepts. Disease definitions may differ across resources in terminology, granularity, biological mechanism and intended use. Sadegh et al. showed that heterogeneous disease-associated networks can agree at a global level while becoming substantially less consistent around individual diseases and their local network neighborhoods \cite{sadegh2023definitions}. 
+
+Representation learning provides another route to normalization and integration. Biomedical language models such as BioBERT, ClinicalBERT and PubMedBERT produce contextual representations specialized for biomedical language \cite{Lee2020BioBERT,alsentzer2019clinical,Gu2022PubMedBERT}. Knowledge-aware models incorporate terminologies or synonym information directly during representation learning. UmlsBERT integrates UMLS concept information and semantic types during pretraining \cite{Michalopoulos2021UmlsBERT}, while Sap-BERT uses UMLS synonymy to learn biomedical entity representations optimized for alignment \cite{Liu2021SapBERT}. CODER uses UMLS synonyms and relation triplets to learn medical term representations \cite{yuan2022coder}. More recent graph-alignment work in multi-institutional electronic health records has also combined ontology-derived relationships with learned representations to bridge heterogeneous coding systems \cite{Zhou2026GAME}. 
+
+These advances underscore a practical challenge in biomedical knowledge integration: the suitability of a pretrained representation model depends on the specific concepts and relationships involved in the mapping task. Model scale, training domain and benchmark performance offer useful indications of this suitability, while the reliability of the resulting correspondences requires task-specific evaluation. Where exhaustive adjudication is infeasible, a small, randomly labelled sample provides an empirical basis for assessing candidate mappings and guiding their subsequent use.
+
+Semantic representations alone, however, capture only part of the information available for determining correspondence. Biomedical entities are embedded within relational systems: diseases share genes and variants, therapeutic indications share molecular targets or mechanisms, and concepts participate in hierarchical or semantic relationships. The neighborhood surrounding an entity can therefore contain information complementary to its textual representation. 
+
+Optimal transport (OT) provides a mathematical framework for aligning such heterogeneous spaces. Entropic regularization and Sinkhorn optimization make OT computationally tractable at scale \cite{Cuturi2013Sinkhorn}. Gromov--Wasserstein (GW) optimal transport aligns datasets according to their internal relational geometries rather than requiring directly comparable coordinates \cite{Peyre2016GromovWasserstein}. Fused Gromov--Wasserstein (FGW) combines feature similarity with relational geometry \cite{vayer2019fgw}, while unbalanced formulations relax the requirement that all probability mass must have a counterpart \cite{Chizat2018UnbalancedDynamic,Chizat2018Scaling}. Fused unbalanced Gromov--Wasserstein (FUGW) combines these properties, jointly exploiting feature similarity and relational geometry while allowing unmatched mass \cite{thual2022fugw}.
+
+GW- and OT-based approaches are increasingly used in biological data integration. Applications include single-cell multi-omics alignment \cite{Demetci2022SCOT,Cao2022UniPort}, spatial transcriptomics alignment \cite{Zeira2022SpatialAlignment,Xia2024STGEARS}, metric-geometry analysis of cell morphology \cite{Govek2023CAJAL}, multi-omics spatial integration \cite{Yang2025SIMO}, multi-sample spatial transcriptomics \cite{Fang2025Stereopy}, and multi-objective transfer between single-cell and spatial omics \cite{Rahimi2024DOT}. Together, these applications establish an important principle: two biological spaces can be aligned by preserving internal relationships even when direct one-to-one correspondence is unavailable.
+
+Biomedical knowledge alignment nevertheless introduces a problem that global transport optimization alone cannot resolve. An individual source concept may have no corresponding target concept, several plausible counterparts, or a counterpart represented at a different level of granularity. Requiring exhaustive correspondence may therefore turn genuine differences in database coverage into spurious mappings. Reliable biomedical knowledge alignment requires assessing both the overall degree of alignment between two knowledge spaces and the confidence in each individual correspondence. 
+
+Here, we combine semantic representations with FUGW optimal transport to address these questions.
+
+Semantic representations encode the meanings of individual concepts, while relational geometries describe their positions within their respective biomedical knowledge spaces. We then perform a source-level transport fitness diagnosis using a marginal-mass mismatch measure $M$ and a structural mismatch measure $C$ to characterize local mapping support. Finally, because exhaustive manual curation is generally infeasible, we use logistic regression and prevalence adjustment to estimate candidate-correctness probabilities from transport-derived signals and a small random sample of labelled pairs, drawing on prior-probability adjustment principles \cite{Saerens2002PriorProbability}.
+
+Our approach involved applying an embedding model to the text of terms and definitions, then using the output as input to the FUGW for mapping. We then labelled a small random sample of extracted pairs and used it to estimate correctness probabilities for the remaining candidates. Extracted FUGW candidate sets can contain incorrect pairs, and the final transport objective alone does not establish individual-pair correctness. We evaluate probability prediction and candidate ranking across transport settings and embedding models; reference-judge sensitivity is examined in Supplementary Sections~\ref{sec:supp-judge} and~\ref{sec:supp-strict}.
+
+\section{Results}\label{sec:results}
+
+\subsection{Shared findings across MeSH and Informa--GWAS}\label{sec:shared-findings}
+
+We evaluated correspondence scoring in two settings: MeSH preferred-term--definition mapping, where matching record identifiers define correct candidates, and Informa--GWAS Catalog mapping, where language-model judgements distinguish equivalent, related and unrelated concepts. In both settings, models used the candidate transport score ($\pi$), source structural contribution ($C$) and source marginal mismatch ($M$), with randomly selected labelled training subsets disjoint from held-out evaluation rows. Probability prediction was assessed using Brier score and logarithmic loss (lower is better), while ranking was assessed separately using ROC-AUC, average precision and precision among the ten highest-ranked candidates (P@10). The historical balanced comparisons comprised 320 MeSH conditions and 280 retained Informa--GWAS conditions, but these represent different parameter and embedding designs; their absolute probability scores are not directly comparable.
+
+The clearest shared result was the benefit of prevalence correction. Adjusting the three-feature logistic model to the positive fraction estimated from random training labels reduced mean Brier from 0.1905 to 0.1508 in MeSH and from 0.1065 to 0.0716 across the seven retained Informa--GWAS embeddings. Mean logarithmic loss decreased from 0.5659 to 0.4668 in MeSH and from 0.3761 to 0.2776 in Informa--GWAS. After averaging training seeds, Brier improved in 302 of 320 MeSH conditions and 277 of 280 Informa--GWAS conditions; logarithmic loss improved in 308 and 272 conditions, respectively. These comparisons hold fitted models and evaluation rows fixed and isolate the correction step, rather than comparing alternative calibration methods.
+
+Both datasets also showed that probability quality and ranking performance favour different choices. Raw transport remained a strong ranking baseline: in the matched MeSH analysis, it had the highest mean ROC-AUC (0.8002) and average precision (0.6239), even though additional diagnostics improved probability prediction and top-ten precision. Supplementary Sections~\ref{sec:supp-judge} and~\ref{sec:supp-strict} examine the effect of an alternative reference judge on probability estimates and ranking. Prevalence correction applies a common monotonic shift to logits and therefore does not itself improve ranking apart from numerical ties.
+
+The shared correction benefit was accompanied by dataset-specific feature and learner preferences. In MeSH, $\pi+C+M$ gave the lowest mean logistic probability losses, and nonlinear learners improved on logistic regression. In the historical Informa--GWAS comparison, $\pi+M$ gave the lowest mean logistic Brier score, $\pi$ alone gave the lowest logarithmic loss, and logistic regression outperformed the tested nonlinear learners when all used $\pi+C+M$. The following analyses detail these common findings and the conditions under which their supporting feature combinations and ranking effects differ.
+
+\subsection{MeSH benchmark for correspondence probabilities}\label{sec:mesh-benchmark}
+
+We evaluated whether a small randomly labelled training sample could support probability estimates of correctness for candidate pairs produced by fused unbalanced Gromov--Wasserstein (FUGW) term mapping. Medical Subject Headings (MeSH) preferred terms and definitions were embedded separately using \texttt{text-embedding-3-small} (1,536 dimensions). Source and target sets each contained 15,480 entries, with shared-record fractions of 20\%, 40\%, 60\%, 80\% or 100\%. Each overlap setting was evaluated using 64 FUGW hyperparameter combinations, giving 320 alignments. Correct candidate pairs were defined by agreement of source and target record identifiers. We evaluated the transport score ($\pi$), source structural contribution ($C$) and source marginal mismatch ($M$) as predictors of candidate correctness. The primary objective of the matched feature-ablation and model comparisons was probability prediction, assessed using the Brier score, with logarithmic loss as a complementary measure. Both scores are lower for better probability predictions. Prevalence correction used the positive fraction in a randomly selected labelled training subset; it was not estimated from the highest-ranked candidates.
+
+\subsection{Transport diagnostics improve probability prediction}\label{sec:transport-diagnostics}
+
+The matched feature ablation used 5\% labelled training data (774 pairs per alignment) and the same disjoint evaluation rows (3,096 pairs) for all seven nonempty subsets of $\pi$, $C$ and $M$. Across 320 alignments and five training seeds, prevalence-corrected logistic regression using all three features achieved the lowest mean Brier score, 0.1508, and logarithmic loss, 0.4668 (Table~\ref{tab:mesh-probability-features}). The corresponding values for $\pi$ alone were 0.1568 and 0.4820. Adding both diagnostics reduced these mean losses by approximately 3.8\% and 3.1\%, respectively. The three-feature model improved Brier score in 274 of 320 seed-averaged alignment conditions and logarithmic loss in 275; it also had the lowest mean values at each of the five overlap levels.
+
+The preferred feature set depended on the evaluation objective. Raw transport-score ranking retained the highest mean ROC-AUC (0.8002) and average precision (AP; 0.6239), whereas adding $C$ to $\pi$ yielded the highest mean precision among the ten highest-ranked candidates (0.8200, compared with 0.7763 for raw $\pi$). In contrast, $\pi+C+M$ was preferred for probability prediction, our primary objective. We therefore retained all three features for the nonlinear model comparison, without interpreting their lower probability losses as evidence of uniformly better ranking.
+
+\subsection{Nonlinear models improve probability prediction}\label{sec:nonlinear-models}
+
+Using the selected $\pi+C+M$ features, we compared logistic regression, histogram gradient-boosted trees and a small multilayer perceptron (MLP) with one hidden layer of 8 or 16 units. All models used the same outer training and evaluation rows and the same internal stratified five-fold cross-validation splits, with preprocessing fitted within training folds. Candidate settings were selected by cross-validated logarithmic loss on training data. Each learner was fitted for 1,600 alignment--seed combinations; probability losses were evaluated on the fixed evaluation rows.
+
+After prevalence correction, the MLP achieved the lowest mean Brier score (0.1440) and logarithmic loss (0.4512), compared with 0.1508 and 0.4668 for logistic regression (Table~\ref{tab:mesh-probability-models}). Gradient-boosted trees achieved 0.1446 and 0.4543. Corrected ROC-AUC was $0.7980\pm0.0391$ for the MLP, $0.7940\pm0.0406$ for the trees and $0.7897\pm0.0475$ for logistic regression (mean $\pm$ SD across 320 seed-averaged conditions). Relative to logistic regression, mean Brier score decreased by approximately 4.5\% for the MLP and 4.1\% for the trees. The MLP improved Brier score in 264 of 320 seed-averaged conditions; the trees improved it in 211. Prevalence correction improved average probability prediction for both nonlinear models: mean Brier score decreased from 0.1795 to 0.1440 for the MLP and from 0.1694 to 0.1446 for the trees (Fig.~\ref{fig:mesh-probability-correction}).
+
+The small overall advantage of the MLP over the trees depended on dataset overlap (Fig.~\ref{fig:mesh-probability-overlap}). Trees had the lowest mean Brier score and logarithmic loss at 60\%, 80\% and 100\% shared-record fractions. The MLP had the lowest mean Brier score at 20\% and 40\% overlap, although its advantage over logistic regression at 20\% was small (0.08219 versus 0.08236), and logistic regression retained the lowest logarithmic loss there. Here, overlap denotes the fraction of records present in both source and target sets, not the accuracy of extracted pairs. These results identify the MLP as the best model by the overall corrected probability losses in the tested grid, rather than a uniformly superior model across overlap settings.
+
+MLP fitting produced 2,753 convergence warnings across candidate cross-validation fits and final refits. Ten of the 1,600 selected final MLPs reached the 1,000-iteration limit. Excluding the ten affected alignment conditions from all learners left 310 conditions and preserved the model ordering: corrected mean Brier scores were 0.1451 for the MLP, 0.1456 for the trees and 0.1519 for logistic regression. This sensitivity analysis addresses final iteration-limit cases but does not remove every potential effect of nonconverged cross-validation candidates.
+
+\subsection{A small labelled sample supports candidate prioritization}\label{sec:candidate-prioritization}
+
+The matched comparisons in Sections~\ref{sec:transport-diagnostics} and~\ref{sec:nonlinear-models} establish probability-prediction performance at 5\% labelling. To assess ranking sensitivity to label quantity, we also examined the earlier sample-fraction experiment, which used the same outer evaluation splits but a different logistic cross-validation preprocessing implementation. The following sampling results are reported separately and are not pooled with the matched ablation or nonlinear comparison.
+
+With only 5\% of candidate pairs labelled for training (774 pairs per alignment), the pipeline concentrated correct correspondences near the top of the predicted ranking on a disjoint evaluation set of 3,096 pairs (Table~\ref{tab:mesh-prioritization}; Fig.~\ref{fig:mesh-prioritization}). At 20\% dataset overlap, correct pairs accounted for a mean fraction of 0.101 of evaluated candidates, whereas precision among the ten highest-ranked candidates was $0.623\pm0.212$. At complete overlap, the corresponding values were 0.633 and $0.941\pm0.071$. At the intermediate overlap settings, mean precision among the ten highest-ranked candidates was 0.756, 0.862 and 0.890. Averaging the within-alignment ratios, top-ten precision was 6.15-fold above the positive fraction at 20\% overlap and 1.49-fold above it at complete overlap. These comparisons use the evaluated candidate prevalence as a reference; they do not measure a reduction in review time directly.
+
+A direct comparison on these same evaluation rows showed that raw transport ranking already concentrated correct candidates near the top. At 20\% overlap, raw $\pi$ achieved precision at ten (P@10) of 0.6063, compared with 0.6231 for the three-feature logistic model; at complete overlap, the corresponding values were 0.8922 and 0.9413. Across all 320 conditions, mean P@10 increased from 0.7788 to 0.8143, a gain of 3.56 percentage points. In the separately matched feature ablation, the corresponding means were 0.7763 and 0.8111, with $\pi+C$ reaching 0.8200. At 20\% overlap, however, the matched three-feature gain was only 0.6031 to 0.6094. Thus, the top-ten benefit was modest at low overlap and depended on the analysis implementation; the two implementations are not pooled.
+
+Ranking performance extended beyond the first ten candidates. At 5\% labelling, mean precision among the 100 highest-ranked candidates was 0.429 at 20\% overlap and 0.930 at complete overlap. Mean area under the receiver operating characteristic curve (ROC-AUC) ranged from 0.771 to 0.794 across overlap settings, and mean average precision (AP) ranged from 0.306 to 0.848. AP divided by the positive fraction in the same evaluation rows yielded mean enrichment ratios of 3.016 and 1.340 at 20\% and complete overlap, respectively. Thus, a 5\% randomly labelled training sample supported narrowing of candidate term mappings to prioritize correct correspondences for review. Here, efficiency refers to enrichment of correct pairs within a short ranked list, rather than measured computational speed or annotation time.
+
+All summaries first average five training seeds within each alignment and then summarize 64 parameter settings at each overlap level. Reported standard deviations (SDs) describe variation across parameter settings. Designed dataset overlap is distinct from the fraction of correct extracted pairs; even complete overlap did not imply that every extracted pair was correct.
+
+\subsection{Candidate scoring across transport settings}\label{sec:candidate-scoring}
+
+Because the final FUGW objective changes with its hyperparameters, low objective values alone do not identify a preferred mapping configuration. In the separate sample-fraction analysis, we examined whether downstream correctness scoring remained informative across the full grid, rather than reporting only the best parameter setting. Using 5\% labelled training data, all 320 alignment conditions had seed-averaged ROC-AUC above 0.5 and AP above the positive fraction in their evaluated candidates. ROC-AUC ranged from 0.605 to 0.882, with 303 of 320 conditions (94.7\%) reaching at least 0.7. The mean within-seed AP-to-positive-fraction ratio ranged from 1.188 to 4.324 across conditions. Seed-averaged top-ten precision exceeded the evaluated positive fraction in 319 of 320 conditions.
+
+Thus, a 5\% randomly labelled training sample supported informative candidate prioritization across all tested hyperparameter settings without using final loss as a correctness score. This provides a practical basis for screening candidate pairs when loss alone does not resolve the choice of mapping parameters. However, the observed performance range demonstrates residual parameter sensitivity: the results support broad applicability within the tested grid, rather than parameter-independent prediction. A separate model was fitted for each alignment condition; transfer of one fitted model across FUGW settings was not tested.
+
+This utility should also be distinguished from an improvement over a training-free ranking. In that sampling analysis, the raw transport score alone achieved mean ROC-AUC of 0.800 and AP of 0.624 across the 320 conditions, compared with 0.784 and 0.608 for its logistic models trained with 5\% labelled data on the same fixed evaluation rows. The results therefore establish that the fitted pipeline remains informative across settings, but do not establish that prevalence calibration or the additional structural and marginal features improve ranking over the transport score. The matched comparisons in Section~\ref{sec:transport-diagnostics} provide that distinction: the diagnostics and prevalence correction improve probability prediction, while raw transport ranking remains a strong baseline for ROC-AUC and AP.
+
+\subsection{More labels add little average ranking benefit}\label{sec:label-quantity}
+
+To assess the label requirement, we compared training fractions of 5\%, 10\%, 20\% and 40\%, corresponding to 774, 1,548, 3,096 and 6,192 labelled candidates per alignment. The evaluation rows were fixed for each alignment across all fractions and five training seeds, and training subsets were nested within each seed. Unselected training-pool rows were excluded from fitting and evaluation. The experiment comprised 6,400 alignment--seed--fraction combinations and retained the same FUGW alignments throughout.
+
+Increasing the labelled fraction from 5\% to 40\% yielded small changes in average discrimination (Table~\ref{tab:mesh-fractions}; Fig.~\ref{fig:mesh-fractions}). At 20\% overlap, mean ROC-AUC changed from 0.771 to 0.774 and AP from 0.306 to 0.308. At complete overlap, mean ROC-AUC was 0.788 and 0.787, respectively, and AP was 0.848 at both endpoints after rounding. Across all five overlap settings, the absolute endpoint change was at most 0.0041 for mean ROC-AUC and 0.0037 for mean AP. The intermediate fractions did not consistently improve these metrics monotonically. These observations support the use of the smaller labelled subset for candidate prioritization in this benchmark, without establishing statistical equivalence between training fractions.
+
+The sample-fraction results evaluate ranking by the combined FUGW and logistic scoring pipeline. They do not alone isolate the probability benefit of prevalence correction, which is addressed by the matched comparisons above, establish complete calibration, or demonstrate recovery of correspondences absent from the candidate list. Parameter settings share records and are not independent biological replicates; the findings do not establish generalization to a separate terminology dataset.
+
+\subsection{Prediction differs from transport loss}\label{sec:transport-loss}
+
+The grid included feature--geometry trade-off values $\alpha=0,0.1,0.5,0.9$, marginal penalties $\rho=0.1,1,10,50$ and entropic regularization values $\varepsilon=10^{-2},10^{-3},10^{-4},10^{-5}$. In the separate evaluation summarized across overlap settings, $\alpha=0.5$ and $\varepsilon=10^{-3}$ gave the highest observed ROC-AUC and AP at every overlap level, although the best $\rho$ depended on the metric and overlap. Averaged across the five overlap settings, the highest ROC-AUC was 0.8599 at $\rho=10$, whereas the highest AP was 0.7119 at $\rho=50$. These are descriptive maxima on the evaluated data, rather than performance estimates for settings selected using independent validation. They provide context for parameter sensitivity and are separate from the fixed-evaluation-set experiment supporting the 5\% training result.
+
+Final total loss decreased with increasing $\alpha$ and increased with increasing $\rho$ and $\varepsilon$ in every adjacent-level comparison with the other parameters and overlap held fixed (240 comparisons per parameter). However, lower objective values did not consistently correspond to better downstream prediction performance (Table~\ref{tab:mesh-loss}). Across the 80 alignments at each $\alpha$, mean final loss decreased monotonically from 0.11195 at $\alpha=0$ to 0.10233, 0.06289 and 0.02098 at $\alpha=0.1$, 0.5 and 0.9, respectively. Mean ROC-AUC instead increased from 0.7875 to 0.7910 and 0.7964 before decreasing to 0.7583; average precision followed the same pattern, increasing from 0.6142 to 0.6249 and 0.6277 before decreasing to 0.5673. Thus, $\alpha=0.9$ had the lowest mean objective but poorer discrimination than $\alpha=0.5$. The table reports means and sample SDs over the other hyperparameters and five overlap levels in the full grid, separately from the restricted-grid top-ten analysis in Section~\ref{sec:mesh-top-ten}.
+
+Changing $\alpha$, $\rho$ or $\varepsilon$ changes the objective being optimized, so final objective values across settings do not provide a common scale of correspondence quality. These results support evaluating candidate correctness on held-out references when comparing transport settings, rather than choosing a setting solely because its recorded loss is smaller. They describe final objective values and downstream prediction metrics, not a test of solver convergence, optimality or direct mapping accuracy.
+
+
+\subsection{MeSH top-ten gains persist on a restricted transport grid}\label{sec:mesh-top-ten}
+
+We examined whether the top-ten comparison depended on including the lowest marginal penalty or the largest entropic regularization. Restricting to $\rho\in\{1,10,50\}$ and $\varepsilon\in\{10^{-3},10^{-4},10^{-5}\}$, while retaining $\alpha\in\{0,0.1,0.5,0.9\}$, gave 36 parameter settings and 180 alignments across the five overlap levels. Existing fits and fixed evaluation rows were reused. In the historical sampling implementation, mean P@10 increased from 0.7389 for raw $\pi$ to 0.8002 for logistic $\pi+C+M$. The matched feature analysis gave 0.7344 and 0.7993, respectively; $\pi+C$ achieved 0.8089. The matched three-feature model improved P@10 at every overlap level, from 0.5500 to 0.5756 at 20\% overlap and from 0.8472 to 0.9406 at complete overlap.
+
+This short-list benefit did not extend to overall discrimination. In the matched analysis, mean ROC-AUC was 0.8032 for raw $\pi$, compared with 0.7878 for $\pi+C+M$ and 0.7755 for $\pi+C$. The restricted-grid results therefore support improved precision in a short review list under these MeSH conditions, while retaining the distinction between top-ten precision, overall ranking and probability prediction. These are descriptive sensitivity analyses on shared concepts, not independent replications or significance tests.
+
+Dividing the MeSH comparison by both overlap and $\alpha$ revealed that the overall top-ten gain was concentrated in settings with a structural contribution (Table~\ref{tab:mesh-top10-alpha-overlap}). At $\alpha=0.1$ and 0.5, logistic $\pi+C+M$ improved mean P@10 at all five overlap levels, by 4.89--22.00 and 4.67--14.00 percentage points, respectively. At $\alpha=0.9$, it improved four of five overlap groups, with a small decrease at complete overlap ($-0.44$ percentage points). At $\alpha=0$, it reduced P@10 at 20--80\% overlap and improved it only at complete overlap. Overall, logistic scoring had higher mean P@10 in 15 of the 20 overlap--$\alpha$ groups.
+
+At $\alpha=0$, the stored structural diagnostic $C$ is zero. The pattern is therefore consistent with additional diagnostics being useful when structural information contributes to alignment, but nonzero $\alpha$ alone does not demonstrate meaningful structure or identify which diagnostic caused the gain. A separate model was fitted within each condition. These comparisons do not show that logistic scoring selects $\alpha$ automatically or compensates for an inappropriate choice of $\alpha$.
+
+
+
+\subsection{Candidate composition varies across seven embeddings}\label{sec:candidate-composition}
+
+We evaluated seven embedding implementations: BCmodernbertST, bgem3dense, clinicalbert, clinicalmodernbert, modernbertST, openai and CODER. The name modernbertST denotes the retained MS MARCO-trained ModernBERT checkpoint. Model comparisons use the archived 40-setting common grid, now restricted to these seven implementations (280 conditions), without expanding the parameter cohort. Each condition generated 1,326 candidates before unknown-reference exclusion. Strict equivalent-concept labels were used: \texttt{yes} was positive, and \texttt{related/no} were negative. These LLM references differ from the identity-based MeSH references and are not expert-adjudicated ground truth.
+
+The mean equivalent-candidate fraction ranged from 8.94\% to 17.90\% across retained embeddings (Fig.~\ref{fig:candidate-composition}; Table~\ref{tab:embedding-composition}). CODER had the largest equivalent fraction (17.90\%), followed by OpenAI (17.16\%) and BGE-M3 (16.43\%). These fractions describe extracted candidates, rather than recall of all true correspondences.
+
+\subsection{Diagnostic gains depend on the embedding}\label{sec:embedding-diagnostics}
+
+The matched comparisons used 5\% labelled training, approximately 66 pairs per condition, a disjoint 20\% evaluation subset and five training seeds. Preprocessing and regularization selection used training folds only. Successful seeds were averaged within each condition, followed by equal weighting of the 280 conditions.
+
+Across the seven embeddings, corrected logistic mean Brier scores were 0.0726 for $\pi$, 0.0739 for $\pi+C$, 0.0697 for $\pi+M$ and 0.0716 for $\pi+C+M$. Mean logarithmic loss was 0.2693 for $\pi$ and 0.2726 for $\pi+M$. Thus, $\pi+M$ minimized mean Brier score, while $\pi$ alone minimized logarithmic loss (Table~\ref{tab:embedding-features}). The Brier-optimal subset was $\pi+M$ for five embeddings and $\pi$ for BCmodernbertST and modernbertST. Adding $M$ to $\pi$ reduced mean Brier by approximately 20.2\% for clinicalmodernbert, 3.3\% for clinicalbert and 7.2\% for CODER. Adding $C$ alone improved Brier only for CODER; adding $C$ to $\pi+M$ did not improve any retained embedding's mean Brier. These results differ from the three-feature advantage in MeSH (Fig.~\ref{fig:embedding-features}).
+
+\subsection{Learner choice and labelled training quantity}\label{sec:learner-choice}
+
+With $\pi+C+M$ fixed, corrected mean Brier was 0.0716 for logistic regression, 0.0765 for the MLP and 0.0990 for boosted trees; logarithmic loss was 0.2776, 0.3194 and 0.3273, respectively (Fig.~\ref{fig:embedding-learners}). Logistic regression had lower mean probability losses within every retained embedding, reversing the overall MeSH learner ordering. Nonlinear learners were tested with $\pi+C+M$ only; these comparisons do not identify their optimal feature subsets.
+
+Increasing the labelled fraction from 5\% to 10\%, 20\% and 40\% reduced mean Brier to 0.0716, 0.0665, 0.0644, 0.0636, respectively; logarithmic loss was 0.2776, 0.2359, 0.2246, 0.2195. These probability gains are distinct from the small additional MeSH ranking gains with more labels.
+
+Additional analyses of representation perturbations, complete-case feature effects and reference-judge sensitivity are presented in Supplementary Sections~\ref{sec:supp-simulation}--\ref{sec:supp-strict}.
+
+\section{Discussion}\label{sec:discussion}
+
+%\subsection{Summary of key findings}\label{sec:discussion-key-findings}
+%Across the MeSH benchmark, transport mass together with structural and marginal diagnostics improved candidate-correctness probability prediction over transport-only logistic regression (Section~\ref{sec:transport-diagnostics}). Prevalence correction improved proper probability scores on average relative to the same uncorrected class-weighted models in both tasks (Section~\ref{sec:shared-findings}). In MeSH, the MLP and boosted trees further reduced corrected probability losses relative to logistic regression (Section~\ref{sec:nonlinear-models}). The Informa--GWAS analysis showed that candidate composition, the contribution of individual diagnostics and preferred learners varied across embeddings (Sections~\ref{sec:candidate-composition}--\ref{sec:learner-choice}). Together, these findings support probability assessment from a small random set of labelled candidates while making feature and learner selection specific to the mapping task.
+
+We provide a way to estimate which biomedical concept mappings deserve trust and review using a small labelled sample, complementing transport optimization with evidence about individual pairs. Across 320 MeSH alignment settings, adding structural and marginal diagnostics to transport mass reduced mean Brier score from 0.1568 to 0.1508 with 5\% of candidates labelled; a small neural model achieved 0.1440 (Sections~\ref{sec:transport-diagnostics} and~\ref{sec:nonlinear-models}). Prevalence correction improved probability prediction in both MeSH and Informa--GWAS (Section~\ref{sec:shared-findings}). Comparisons across seven embeddings further showed that candidate composition and the most useful diagnostics vary with the mapping task (Sections~\ref{sec:candidate-composition}--\ref{sec:embedding-diagnostics}). Together, these results make candidate-level probability assessment a practical basis for prioritizing biomedical mappings for review.
+
+%\subsection{Contextualization and comparison with prior work}\label{sec:discussion-context}
+
+Conventionally, FUGW combines feature similarity, relational geometry and allowance for unmatched mass \cite{vayer2019fgw,Chizat2018UnbalancedDynamic,thual2022fugw}. Its final optimization loss evaluates a transport objective, whereas our target is the correctness of individual extracted pairs. The transport-loss analysis (Section~\ref{sec:transport-loss}) shows why these quantities should be kept distinct: changing hyperparameters changes both the transport solution and the objective, so losses across settings do not provide a common scale of mapping accuracy. Our labelled-sample assessment adds a pair-level empirical reference to the alignment framework used in biological integration \cite{Demetci2022SCOT,Cao2022UniPort}. The variation across embeddings also accords with the motivation for biomedical representations trained on different text and terminology information \cite{Lee2020BioBERT,Gu2022PubMedBERT,Liu2021SapBERT,yuan2022coder}. It does not, however, isolate the effect of training data or learning objective. Embedding inputs, checkpoints, pooling, normalization, transport settings and reference-judgement error can also change the extracted candidate set. Likewise, our prevalence correction follows prior-probability adjustment principles \cite{Saerens2002PriorProbability}, but its observed benefit here is specifically an improvement in probability scores; an intercept shift preserves ranking apart from numerical ties (Section~\ref{sec:shared-findings}).
+
+%\subsection{Practical implications}\label{sec:discussion-practical}
+
+As a practical implication, transport mass and the two diagnostics can be used to fit a probability model from a random labelled sample rather than selecting pairs by transport loss alone for candidate review. The MeSH feature ablation (Section~\ref{sec:transport-diagnostics}) illustrates why the intended endpoint matters: top-ten precision measures a short review list, while Brier score and logarithmic loss assess probabilities across evaluated candidates. The best top-ten feature set ($\pi+C$) need not be the best probability model; $\pi+C+M$ was supported by both probability losses and mean performance at every overlap level. The diagnostics should be evaluated in combination with transport mass and within the intended settings, rather than assigned universal thresholds. In particular, stored $C$ values degenerate to zero at $\alpha=0$ and vary with loss scaling.
+
+Candidate generation and probability filtering also require separate checks. The embedding composition in Section~\ref{sec:candidate-composition} describes pairs generated before filtering; composition above a probability threshold would additionally depend on the fitted predictor, prevalence correction and threshold. A scoring model cannot recover a true pair absent from the extracted candidates. An applied evaluation should therefore report candidate coverage and final-pair precision and recall, compare scores against a constant-prevalence reference when candidate prevalences differ, and select acceptance thresholds on validation data. The modest additional ranking gain beyond 5\% labels in MeSH (Section~\ref{sec:label-quantity}) does not establish that this fraction is optimal for probability loss or for another terminology.
+
+%\subsection{Study limitations and alternative explanations}\label{sec:discussion-limitations}
+
+There are several limitations: LLM-derived positive fractions estimate candidate precision under the strict reference policy, not coverage of all true mappings. No expert-labelled evaluation was performed for Informa--GWAS; its reported losses, ranking metrics and embedding comparisons measure agreement with language-model reference judgements rather than accuracy against expert-adjudicated mappings.
+
+Several mechanistic interpretations also remain unresolved. The higher related fraction for openai may reflect how its representation captures broader medical relationships, but it is a descriptive association, not an isolated effect of model training or a direct measure of medical understanding (Section~\ref{sec:candidate-composition}). The limited contribution of $C$ in Informa--GWAS cannot be explained solely by its marginal correlation with $\pi$: near-zero mean correlations can hide conditional or nonlinear relationships (Section~\ref{sec:embedding-diagnostics}; Supplementary Section~\ref{sec:supp-complete-case}). The learner reversal between MeSH and Informa--GWAS may reflect sample size, candidate distribution or reference definition. Five percent corresponded to 774 training pairs in MeSH but about 66 in Informa--GWAS, with only about six to twelve positives expected at the observed prevalences (Sections~\ref{sec:nonlinear-models} and~\ref{sec:learner-choice}). These explanations were not separated experimentally. Further limitations of the controlled simulation and reference-judge analyses are discussed in Supplementary Section~\ref{sec:supp-discussion}.
+
+The tested settings do not establish transfer of one predictor across FUGW parameters, embeddings or vocabularies: each condition had its own fitted model (Sections~\ref{sec:candidate-scoring} and~\ref{sec:transport-loss}). Conditions share records, and the 40 common settings across seven retained embeddings are not independent biological replicates. Feature and learner selection used the same evaluation benchmark, so the comparisons remain exploratory pending a separate final evaluation. 
+
+%The MLP's advantage over boosted trees in MeSH was small and varied with overlap and probability score; although convergence sensitivity supported the average ordering, affected fits require further checks before publication estimates are finalized (Section~\ref{sec:nonlinear-models}).
+
+Matching mean predicted prevalence does not ensure calibration within every probability range, and a low candidate-positive fraction can lower the Brier loss of a low-probability predictor. The nearly twofold prevalence range in Informa--GWAS (Section~\ref{sec:candidate-composition}) therefore complicates absolute loss comparisons across embeddings. 
+Reliability curves, alternative calibration methods and tests under changes between training and deployment prevalence are needed before treating these probabilities as generally reliable confidence estimates. 
+
+%\subsection{Conclusion and future research directions}\label{sec:discussion-conclusion}
+
+In conclusion, probability assessment complements FUGW optimization by helping prioritize extracted correspondences for review, but the preferred features and learners depend on the task, embedding, and available labels.
+As future work, we prioritize building an expert-adjudicated test set. Have experts label equivalent, related, and unrelated pairs, including disagreements with the language-model judges. This would show whether the reported probabilities and embedding comparisons hold against expert decisions. Moreover, train a correctness model under one FUGW setting, embedding, or vocabulary, then evaluate that same model under another condition without retraining. This would test whether a predictor remains accurate across mapping conditions; the current study cannot answer that question because it fitted a separate model for each condition. Comparing tasks at matched numbers of labelled positive pairs, rather than matched percentages alone, would also help explain why different learners performed best in the benchmarks to treat generalization and adaptation to new datasets.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Transport and candidate extraction}\label{sec:transport-methods}
+Pretrained encoders transformed each source and target text into a vector. The historical MeSH and Informa analyses used columnwise embedding normalization. Within each vocabulary, pairwise embedding geometry and cross-vocabulary feature costs entered fused unbalanced Gromov--Wasserstein transport. Its transport matrix $\Pi$ balances feature similarity against within-vocabulary geometry through $\alpha$, permits unequal source and target mass through the marginal penalty $\rho$, and uses entropic regularization $\varepsilon$ \cite{vayer2019fgw,thual2022fugw}. The MeSH grid crossed $\alpha\in\{0,0.1,0.5,0.9\}$, $\rho\in\{0.1,1,10,50\}$ and $\varepsilon\in\{10^{-2},10^{-3},10^{-4},10^{-5}\}$. The final objective is configuration dependent and was not treated as a correspondence probability.
+
+One-to-one candidate pairs were extracted from $\Pi$ by linear assignment minimizing $-\log(\max\{\Pi_{ij},10^{-12}\})$. The pair's transport feature $\pi$ was its selected matrix entry. For source $i$, we used the stored structural contribution $C_i$ and marginal mismatch $M_i$ as candidate features. With source and target geometries $D^s,D^t$ and source weight $w_i=1/n_s$, these are
+\begin{equation}
+C_i=\sum_{j,k,l}(D^s_{ij}-D^t_{kl})^2\Pi_{ik}\Pi_{jl},\qquad
+M_i=\rho\{u_i\log(u_i/w_i)-u_i+w_i\},\quad u_i=\sum_k\Pi_{ik}.
+\end{equation}
+The archived code rescales $C_i$ to the recorded geometric loss when its unscaled sum is nonzero. These values diagnose source-side contributions to the fitted transport objective; neither has a universal threshold for pair correctness.
+
+\subsection{Prediction and evaluation}\label{sec:prediction-methods}
+Candidate identity was defined by the original MeSH record in the benchmark and by a strict equivalent-concept judgement in Informa--GWAS. Within each alignment condition, a disjoint 20\% evaluation set was held fixed across training fractions. Five percent labelled training meant 774 of 15,480 MeSH candidates or approximately 66 of 1,326 Informa candidates. Feature ablations considered all seven nonempty subsets of $\pi,C,M$. Class-balanced logistic regression used training-fold median imputation and standardization, with regularization selected by stratified cross-validation using logarithmic loss. The matched learner comparison also considered histogram gradient boosting and small multilayer perceptrons, with identical outer splits. Models were fitted separately for each alignment; no across-setting transfer was evaluated.
+
+The positive fraction was estimated from the random training labels. A common shift $c$ was then applied to fitted logits so that the mean adjusted prediction on evaluation covariates equalled that training fraction: $\frac{1}{n}\sum_i\operatorname{logit}^{-1}(\operatorname{logit}(p_i)+c)=\hat q_{\rm train}$. Evaluation labels were not used to determine $c$. Probability quality was measured by Brier score, $n^{-1}\sum_i(p_i-y_i)^2$, and logarithmic loss; ranking was assessed with receiver-operating-characteristic area, average precision and precision among the ten highest-scoring pairs. The metric called \texttt{auprc} in archived files is average precision, not trapezoidal precision--recall area. Summary means first averaged successful training seeds within each condition and then weighted conditions equally. Parameter settings share concepts and are descriptive repeated analyses, not independent biological replicates.
+
+
+We investigated whether transport-derived features predict the correctness of candidate medical-concept correspondences. We used pretrained embeddings without updating their encoder weights on the study's mapping labels. Model pretraining described below was performed by the model developers; it is distinct from fitting the downstream candidate-correctness predictors. Dataset counts refer to the archived local files, rather than current database sizes.
+
+\subsection{Embedding models}\label{sec:embedding-methods}
+The analysis used seven implementation identifiers. These identifiers distinguish experimental inputs and do not by themselves establish the identity or revision of historical checkpoints. Exact identifiers and resolved revisions for newly generated embeddings are provided in the accompanying model inventory.
+
+\begin{longtable}{p{0.16\textwidth}p{0.22\textwidth}p{0.49\textwidth}}
+\toprule
+Identifier & Architecture/output & Developer training data and method \\
+\midrule
+\endhead
+BCmodernbertST & ModernBERT-base family; 22 layers, 768 hidden units, 12 attention heads; 768-dimensional mean-pooled embeddings & BioClinical ModernBERT was further trained on PubMed title--abstract and similar-title pairs using MultipleNegativesRankingLoss. This is a sentence-embedding checkpoint, rather than the unadapted biomedical language model.\cite{neumlmodel} \\
+BGE-M3 dense & XLM-RoBERTa family; 24 layers, 1,024 hidden units, 16 heads; dense CLS representation & Multilingual weakly supervised pairs, supervised retrieval data and synthetic examples; joint dense, sparse and multi-vector retrieval training with self-knowledge distillation. Only the 1,024-dimensional dense output was used in newly generated experiments.\cite{chen2024bgem3} \\
+Bio\_ClinicalBERT & BERT-base; 12 layers, 768 hidden units, 12 heads & BioBERT continued pretraining on all MIMIC-III notes, approximately 880 million words. This is the Alsentzer et al. Bio+Clinical checkpoint, not another model sharing the ClinicalBERT name.\cite{alsentzer2019clinical} \\
+ClinicalModernBERT & BioClinical ModernBERT-base; 22 layers, 768 hidden units, 12 heads & Continued masked-language-model pretraining using a 53.5-billion-token biomedical/clinical corpus, followed by clinical-domain training.\cite{sounack2025bioclinical} \\
+ModernBERT ST & ModernBERT-base; mean-pooled, 768-dimensional output & The joe32140 checkpoint was trained on MS MARCO-derived query/positive/negative examples with CachedMultipleNegativesRankingLoss.\cite{st1model} \\
+CODER & CODER English; BERT-family encoder, 768-dimensional output & The identifier GanjinZero/UMLSBert\_ENG denotes CODER English. CODER uses UMLS synonyms and relation triplets with contrastive objectives. The published English configuration initializes from PubMedBERT, but the exact historical checkpoint's initialization remains unverified; it must not be conflated with a separately published UMLSBert model.\cite{yuan2022coder,coderidentity} \\
+OpenAI & API-provided vector; 1,536 dimensions for the confirmed text-embedding-3-small experiments & MeSH and simulation metadata identify text-embedding-3-small. Its detailed training corpus and internal architecture are not established by the consulted documentation. The older Informa OpenAI artifact's API model identity remains to be confirmed.\cite{openaimodel,openaiguide} \\
+\bottomrule
+\end{longtable}
+
+The ModernBERT base family is an encoder-only Transformer pretrained on two trillion predominantly English tokens spanning web, code and scientific text. Its architecture uses rotary positions and alternating local/global attention.\cite{warner2024modernbert} A model's biomedical pretraining, sentence-similarity adaptation and the study's pooling procedure should be reported separately.
+
+Historical embedding scripts used analysis-specific preprocessing. The duplicate implementation identifier \texttt{modernbert}, which pointed to the same BioClinical ModernBERT model as \texttt{clinicalmodernbert}, was excluded.
+
+\subsection{MeSH}\label{sec:mesh-methods}
+Medical Subject Headings (MeSH), maintained by the US National Library of Medicine, provides a hierarchically organized biomedical vocabulary.\cite{meshintro} We used the 2026 XML files \texttt{desc2026.xml} and \texttt{supp2026.xml}, downloaded on 13 October 2026. Source URLs, acquisition timestamps and SHA-256 checksums were retained.\cite{mesh2026}
+
+The archived files contained 31,110 Descriptor records and 324,046 Supplemental records. A preferred-term/definition table was constructed from 30,960 Descriptors with a ScopeNote for their own preferred concept. Supplemental Notes were not substituted for ScopeNotes, and definitions were neither inherited from parent Descriptors nor generated. The main MeSH experiment used preferred terms as source texts and definitions as target texts, with 15,480 entries per side and designed identifier overlaps of 20, 40, 60, 80 or 100\%. This designed overlap is distinct from the proportion of correctly estimated candidate pairs.
+
+\subsection{Informa/Pharmaprojects}\label{sec:informa-methods}
+The Informa dataset was purchased in June 2021 from Citeline's Pharmaprojects drug-development pipeline database, according to investigator acquisition records. Pharmaprojects provides curated information about drugs, indications, targets and development status.\cite{pharmaprojects} The locally archived export contained 90,522 rows and distinct nonempty Citeline Drug IDs. The derived gene--trait tables contained 37,220 rows and 1,326 distinct traits; these traits matched the 1,326-node Informa input dictionary used for mapping. Counts of source drug records, derived gene--trait rows and mapped indication terms represent different analysis units.
+
+We reconstructed the mapping vocabulary from the archived export and the saved g:Profiler conversion table. Nonmissing Drug Disease and Target Entrez Gene ID fields were split on newlines, expanded into disease--gene combinations and joined to the saved Entrez-to-gene-symbol conversion. Distinct nonmissing disease--symbol pairs reproduced all 37,220 pairs in both archived derived tables, yielding the same 1,326 mapping terms in the same dictionary order. No drug-status or event-history restriction was required to reproduce this vocabulary. Supplementary Section~\ref{sec:supp-primary-processing} specifies the operations, validation and the separate unresolved provenance of development-status scores, which were not used for concept mapping. The June 2021 purchase date is investigator-provided provenance, not an inference from the later derived filenames or filesystem timestamps.
+
+\subsection{GWAS Catalog}\label{sec:gwas-methods}
+We used the NHGRI--EBI GWAS Catalog association file \path{gwas_catalog_v1.0.2-associations_e112_r2024-06-17.tsv}, retrieved from \url{https://www.ebi.ac.uk/gwas/} in June 2024.\cite{gwasrelease2024,sollis2023gwas,cerezo2025gwas} The filename identifies a 17 June 2024 release; the exact day of download was not independently established. This is a curated-association download, not a collection of full per-study genome-wide summary statistics.\cite{gwasdownloads}
+
+The archived file contained 622,784 association rows and 10,492 distinct nonempty MAPPED\_TRAIT strings. The derived gene--trait table contained 407,079 rows and 9,615 distinct traits. Its trait set matched the mapping input dictionary, and all 9,615 strings occurred in the original MAPPED\_TRAIT field. These string counts should not be interpreted as counts of independent associations or deduplicated ontology concepts. We selected MAPPED\_TRAIT, MAPPED\_GENE and PVALUE\_MLOG, removed duplicate triples, excluded gene fields containing the literal separator \texttt{ - } and discarded rows with missing trait or gene fields. Gene fields were split successively at semicolon--space and comma--space separators and expanded into rows; composite trait strings were retained intact. The archived gene assignments were used directly, without a new variant-to-gene mapping or an additional significance threshold. Dividing PVALUE\_MLOG by eight reproduced the archived weight column within floating-point tolerance; repeated trait--gene pairs were retained. The reconstructed table reproduced all 407,079 rows and the ordered 9,615-term mapping dictionary (Supplementary Section~\ref{sec:supp-primary-processing}). Gene associations and weights were not inputs to the text-based concept alignment.
+
+
+\subsection{Reference labels}\label{sec:reference-labels}
+MeSH identifier-derived correctness and the Informa--GWAS LLM reference labels were kept distinct. For the latter, \texttt{yes} denoted equivalent concepts, whereas \texttt{related} and \texttt{no} were negative labels for strict correspondence. These labels were not expert-adjudicated ground truth. Mapping IDs in the Informa and GWAS input dictionaries were local row identifiers and did not establish semantic equivalence.
+
+
+Details of the alternative reference judge, controlled simulation and conditional bootstrap intervals are provided in Supplementary Section~\ref{sec:supp-methods}.
+
+\section{Data availability}\label{sec:data-availability}
+MeSH 2026 Descriptor and Supplemental XML files are available from the US National Library of Medicine \cite{mesh2026}. The curated GWAS Catalog associations file \path{gwas_catalog_v1.0.2-associations_e112_r2024-06-17.tsv} is available from the NHGRI--EBI GWAS Catalog \cite{gwasrelease2024}. Numerical source tables, condition summaries and provenance checks for the figures are included in the accompanying \texttt{provenance/} directory. The Pharmaprojects export was obtained under a commercial licence; access to the underlying proprietary records should be requested from Citeline. The authors must confirm the exact licence terms and a stable public location for shareable derived data before submission.
+
+\section{Code availability}\label{sec:code-availability}
+The accompanying repository contains the archived transport, candidate-extraction, probability-evaluation and manuscript-audit scripts. A stable public repository identifier and environment specification must be supplied before submission, and the accompanying \path{provenance/primary_processing/} directory provides the executable vocabulary/GWAS reconstruction, source-code extracts from the parent-directory notebooks and checksum-based validation. Informa development-status score provenance remains unresolved, as detailed in Supplementary Section~\ref{sec:supp-primary-processing}.
+
+\section{Author contributions}\label{sec:author-contributions}
+To be completed by the authors after confirming individual contributions.
+
+\section{Competing interests}\label{sec:competing-interests}
+To be completed by all authors after confirming financial and non-financial interests.
+
+\begin{thebibliography}{49}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Sollis et~al.(2023)]{sollis2023gwas}
+Elliot Sollis et~al.
+\newblock {The NHGRI-EBI GWAS Catalog}: knowledgebase and deposition resource.
+\newblock \emph{Nucleic Acids Research}, 51\penalty0 (D1):\penalty0 D977--D985,
+  2023.
+\newblock \doi{10.1093/nar/gkac1010}.
+\newblock URL \url{https://doi.org/10.1093/nar/gkac1010}.
+
+\bibitem[Piñero et~al.(2017)]{Pinero2017DisGeNET}
+Janet Piñero et~al.
+\newblock Disgenet: a comprehensive platform integrating information on human
+  disease-associated genes and variants.
+\newblock \emph{Nucleic Acids Research}, 45:\penalty0 D833--D839, 2017.
+\newblock \doi{10.1093/nar/gkw943}.
+
+\bibitem[Knox et~al.(2024)]{Knox2024DrugBank}
+Craig Knox et~al.
+\newblock Drugbank 6.0: the drugbank knowledgebase for 2024.
+\newblock \emph{Nucleic Acids Research}, 52:\penalty0 D1265--D1275, 2024.
+\newblock \doi{10.1093/nar/gkad976}.
+
+\bibitem[Bodenreider(2004)]{bodenreider2004umls}
+Olivier Bodenreider.
+\newblock The unified medical language system (umls): integrating biomedical
+  terminology.
+\newblock \emph{Nucleic Acids Research}, 32\penalty0 (suppl\_1):\penalty0
+  D267--D270, 2004.
+\newblock \doi{10.1093/nar/gkh061}.
+
+\bibitem[Schriml et~al.(2022)]{Schriml2022DiseaseOntology}
+Lynn~M. Schriml et~al.
+\newblock Human disease ontology 2022 update.
+\newblock \emph{Nucleic Acids Research}, 50:\penalty0 D1255--D1261, 2022.
+\newblock \doi{10.1093/nar/gkab1063}.
+
+\bibitem[Köhler et~al.(2021)]{Kohler2021HPO}
+Sebastian Köhler et~al.
+\newblock The human phenotype ontology in 2021.
+\newblock \emph{Nucleic Acids Research}, 49:\penalty0 D1207--D1217, 2021.
+\newblock \doi{10.1093/nar/gkaa1043}.
+
+\bibitem[Malone et~al.(2010)]{Malone2010EFO}
+James Malone et~al.
+\newblock Modeling sample variables with an experimental factor ontology.
+\newblock \emph{Bioinformatics}, 26:\penalty0 1112--1118, 2010.
+\newblock \doi{10.1093/bioinformatics/btq099}.
+
+\bibitem[Ruiz et~al.(2021)Ruiz, Zitnik, and
+  Leskovec]{Ruiz2021MultiscaleInteractome}
+Camilo Ruiz, Marinka Zitnik, and Jure Leskovec.
+\newblock Identification of disease treatment mechanisms through the multiscale
+  interactome.
+\newblock \emph{Nature Communications}, 12:\penalty0 1796, 2021.
+\newblock \doi{10.1038/s41467-021-21770-8}.
+
+\bibitem[Fries et~al.(2021)]{Fries2021OntologyWeakSupervision}
+Jason~A. Fries et~al.
+\newblock Ontology-driven weak supervision for clinical entity classification
+  in electronic health records.
+\newblock \emph{Nature Communications}, 12:\penalty0 2017, 2021.
+\newblock \doi{10.1038/s41467-021-22328-4}.
+
+\bibitem[Fernández-Torras et~al.(2022)Fernández-Torras, Duran-Frigola,
+  Bertoni, Locatelli, and Aloy]{FernandezTorras2022Bioteque}
+Adrià Fernández-Torras, Miquel Duran-Frigola, Martino Bertoni, Marco
+  Locatelli, and Patrick Aloy.
+\newblock Integrating and formatting biomedical data as pre-calculated
+  knowledge graph embeddings in the bioteque.
+\newblock \emph{Nature Communications}, 13:\penalty0 5304, 2022.
+\newblock \doi{10.1038/s41467-022-33026-0}.
+
+\bibitem[Pividori et~al.(2023)]{Pividori2023PhenoPLIER}
+Milton Pividori et~al.
+\newblock Projecting genetic associations through gene expression patterns
+  highlights disease etiology and drug mechanisms.
+\newblock \emph{Nature Communications}, 14:\penalty0 5562, 2023.
+\newblock \doi{10.1038/s41467-023-41057-4}.
+
+\bibitem[Bang et~al.(2023)Bang, Lim, Lee, et~al.]{Bang2023DREAMwalk}
+Dongmin Bang, Seunghyun Lim, Sanghyun Lee, et~al.
+\newblock Biomedical knowledge graph learning for drug repurposing by extending
+  guilt-by-association to multiple layers.
+\newblock \emph{Nature Communications}, 14:\penalty0 3570, 2023.
+\newblock \doi{10.1038/s41467-023-39301-y}.
+
+\bibitem[Sadegh et~al.(2023)]{sadegh2023definitions}
+Sepideh Sadegh et~al.
+\newblock Lacking mechanistic disease definitions and corresponding association
+  data hamper progress in network medicine and beyond.
+\newblock \emph{Nature Communications}, 2023.
+\newblock \doi{10.1038/s41467-023-37349-4}.
+
+\bibitem[Lee et~al.(2020)]{Lee2020BioBERT}
+Jinhyuk Lee et~al.
+\newblock Biobert: a pre-trained biomedical language representation model for
+  biomedical text mining.
+\newblock \emph{Bioinformatics}, 36:\penalty0 1234--1240, 2020.
+\newblock \doi{10.1093/bioinformatics/btz682}.
+
+\bibitem[Alsentzer et~al.(2019)Alsentzer, Murphy, Boag, Weng, Jin, Naumann, and
+  McDermott]{alsentzer2019clinical}
+Emily Alsentzer, John~R. Murphy, Willie Boag, Wei-Hung Weng, Di~Jin, Tristan
+  Naumann, and Matthew McDermott.
+\newblock Publicly available clinical {BERT} embeddings.
+\newblock In \emph{Proceedings of the 2nd Clinical Natural Language Processing
+  Workshop}, pages 72--78, 2019.
+\newblock \doi{10.18653/v1/W19-1909}.
+\newblock URL \url{https://aclanthology.org/W19-1909/}.
+
+\bibitem[Gu et~al.(2022)]{Gu2022PubMedBERT}
+Yu~Gu et~al.
+\newblock Domain-specific language model pretraining for biomedical natural
+  language processing.
+\newblock \emph{ACM Transactions on Computing for Healthcare}, 3:\penalty0
+  1--23, 2022.
+\newblock \doi{10.1145/3458754}.
+
+\bibitem[Michalopoulos et~al.(2021)Michalopoulos, Wang, Kaka, Chen, and
+  Wong]{Michalopoulos2021UmlsBERT}
+George Michalopoulos, Yuan Wang, Hussam Kaka, Helen Chen, and Alexander Wong.
+\newblock Umlsbert: Clinical domain knowledge augmentation of contextual
+  embeddings using the unified medical language system metathesaurus.
+\newblock In \emph{Proceedings of NAACL-HLT}, pages 1744--1753, 2021.
+\newblock \doi{10.18653/v1/2021.naacl-main.139}.
+
+\bibitem[Liu et~al.(2021)]{Liu2021SapBERT}
+Fangyu Liu et~al.
+\newblock Self-alignment pretraining for biomedical entity representations.
+\newblock In \emph{Proceedings of NAACL-HLT}, pages 4228--4238, 2021.
+\newblock \doi{10.18653/v1/2021.naacl-main.334}.
+
+\bibitem[Yuan et~al.(2022)Yuan, Zhao, Sun, Li, Wang, and Yu]{yuan2022coder}
+Zheng Yuan, Zhengyun Zhao, Haixia Sun, Jiao Li, Fei Wang, and Sheng Yu.
+\newblock {CODER}: Knowledge-infused cross-lingual medical term embedding for
+  term normalization.
+\newblock \emph{Journal of Biomedical Informatics}, 126:\penalty0 103983, 2022.
+\newblock \doi{10.1016/j.jbi.2021.103983}.
+\newblock URL \url{https://doi.org/10.1016/j.jbi.2021.103983}.
+
+\bibitem[Zhou et~al.(2026)Zhou, Tong, Wang, et~al.]{Zhou2026GAME}
+Doudou Zhou, Han Tong, Linshanshan Wang, et~al.
+\newblock Representation learning to advance multi-institutional studies with
+  electronic health record data from us and france.
+\newblock \emph{Nature Communications}, 17:\penalty0 4800, 2026.
+\newblock \doi{10.1038/s41467-026-71152-1}.
+
+\bibitem[Cuturi(2013)]{Cuturi2013Sinkhorn}
+Marco Cuturi.
+\newblock Sinkhorn distances: Lightspeed computation of optimal transport.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~26, 2013.
+
+\bibitem[Peyré et~al.(2016)Peyré, Cuturi, and
+  Solomon]{Peyre2016GromovWasserstein}
+Gabriel Peyré, Marco Cuturi, and Justin Solomon.
+\newblock Gromov-wasserstein averaging of kernel and distance matrices.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning}, volume~48, pages 2664--2672, 2016.
+
+\bibitem[Vayer et~al.(2019)Vayer, Chapel, Flamary, Tavenard, and
+  Courty]{vayer2019fgw}
+Titouan Vayer, Laetitia Chapel, R{\'e}mi Flamary, Romain Tavenard, and Nicolas
+  Courty.
+\newblock Optimal transport for structured data with application on graphs.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research},
+  pages 6275--6284, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/titouan19a.html}.
+
+\bibitem[Chizat et~al.(2018{\natexlab{a}})Chizat, Peyré, Schmitzer, and
+  Vialard]{Chizat2018UnbalancedDynamic}
+Lénaïc Chizat, Gabriel Peyré, Bernhard Schmitzer, and François-Xavier
+  Vialard.
+\newblock Unbalanced optimal transport: Dynamic and kantorovich formulations.
+\newblock \emph{Journal of Functional Analysis}, 274:\penalty0 3090--3123,
+  2018{\natexlab{a}}.
+\newblock \doi{10.1016/j.jfa.2018.03.008}.
+
+\bibitem[Chizat et~al.(2018{\natexlab{b}})Chizat, Peyré, Schmitzer, and
+  Vialard]{Chizat2018Scaling}
+Lénaïc Chizat, Gabriel Peyré, Bernhard Schmitzer, and François-Xavier
+  Vialard.
+\newblock Scaling algorithms for unbalanced optimal transport problems.
+\newblock \emph{Mathematics of Computation}, 87:\penalty0 2563--2609,
+  2018{\natexlab{b}}.
+\newblock \doi{10.1090/mcom/3303}.
+
+\bibitem[Thual et~al.(2022)Thual, Tran, Zemskova, Courty, Flamary, Dehaene, and
+  Thirion]{thual2022fugw}
+Alexis Thual, Quang~Huy Tran, Tatiana Zemskova, Nicolas Courty, R{\'e}mi
+  Flamary, Stanislas Dehaene, and Bertrand Thirion.
+\newblock Aligning individual brains with fused unbalanced gromov wasserstein.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+\newblock URL
+  \url{https://papers.neurips.cc/paper_files/paper/2022/hash/8906cac4ca58dcaf17e97a0486ad57ca-Abstract-Conference.html}.
+
+\bibitem[Demetci et~al.(2022)Demetci, Santorella, Sandstede, Noble, and
+  Singh]{Demetci2022SCOT}
+Pinar Demetci, Rebecca Santorella, Björn Sandstede, William~S. Noble, and
+  Ritambhara Singh.
+\newblock Scot: Single-cell multi-omics alignment with optimal transport.
+\newblock \emph{Journal of Computational Biology}, 29:\penalty0 3--18, 2022.
+\newblock \doi{10.1089/cmb.2021.0446}.
+
+\bibitem[Cao et~al.(2022)Cao, Gong, Hong, and Wan]{Cao2022UniPort}
+Kai Cao, Qiyu Gong, Yiguang Hong, and Lu~Wan.
+\newblock A unified computational framework for single-cell data integration
+  with optimal transport.
+\newblock \emph{Nature Communications}, 13:\penalty0 7419, 2022.
+\newblock \doi{10.1038/s41467-022-35094-8}.
+
+\bibitem[Zeira et~al.(2022)Zeira, Land, Strzalkowski, and
+  Raphael]{Zeira2022SpatialAlignment}
+Ron Zeira, Max Land, Aleksandra Strzalkowski, and Benjamin~J. Raphael.
+\newblock Alignment and integration of spatial transcriptomics data.
+\newblock \emph{Nature Methods}, 19:\penalty0 567--575, 2022.
+\newblock \doi{10.1038/s41592-022-01459-6}.
+
+\bibitem[Xia et~al.(2024)]{Xia2024STGEARS}
+Tianyi Xia et~al.
+\newblock St-gears: Advancing 3d downstream research through accurate spatial
+  information recovery.
+\newblock \emph{Nature Communications}, 15:\penalty0 7806, 2024.
+\newblock \doi{10.1038/s41467-024-51935-0}.
+
+\bibitem[Govek et~al.(2023)]{Govek2023CAJAL}
+Kiya~W. Govek et~al.
+\newblock Cajal enables analysis and integration of single-cell morphological
+  data using metric geometry.
+\newblock \emph{Nature Communications}, 14:\penalty0 3672, 2023.
+\newblock \doi{10.1038/s41467-023-39424-2}.
+
+\bibitem[Yang et~al.(2025)]{Yang2025SIMO}
+Penghui Yang et~al.
+\newblock Spatial integration of multi-omics single-cell data with simo.
+\newblock \emph{Nature Communications}, 16:\penalty0 1265, 2025.
+\newblock \doi{10.1038/s41467-025-56523-4}.
+
+\bibitem[Fang et~al.(2025)Fang, Xu, Cao, et~al.]{Fang2025Stereopy}
+Shuangsang Fang, Meng Xu, Lei Cao, et~al.
+\newblock Stereopy: modeling comparative and spatiotemporal cellular
+  heterogeneity via multi-sample spatial transcriptomics.
+\newblock \emph{Nature Communications}, 16:\penalty0 3741, 2025.
+\newblock \doi{10.1038/s41467-025-58079-9}.
+
+\bibitem[Rahimi et~al.(2024)Rahimi, Vale-Silva, Fälth~Savitski, Tanevski, and
+  Saez-Rodriguez]{Rahimi2024DOT}
+Arezou Rahimi, Luis~A. Vale-Silva, Maria Fälth~Savitski, Jovan Tanevski, and
+  Julio Saez-Rodriguez.
+\newblock Dot: a flexible multi-objective optimization framework for
+  transferring features across single-cell and spatial omics.
+\newblock \emph{Nature Communications}, 15:\penalty0 4994, 2024.
+\newblock \doi{10.1038/s41467-024-48868-z}.
+
+\bibitem[Saerens et~al.(2002)Saerens, Latinne, and
+  Decaestecker]{Saerens2002PriorProbability}
+Marco Saerens, Patrice Latinne, and Christine Decaestecker.
+\newblock Adjusting the outputs of a classifier to new a priori probabilities:
+  a simple procedure.
+\newblock \emph{Neural Computation}, 14:\penalty0 21--41, 2002.
+\newblock \doi{10.1162/089976602753284446}.
+
+\bibitem[{NeuML}()]{neumlmodel}
+{NeuML}.
+\newblock {BioClinical ModernBERT Embeddings}: model card.
+\newblock
+  \url{https://huggingface.co/NeuML/bioclinical-modernbert-base-embeddings}.
+\newblock Accessed 20 October 2026.
+
+\bibitem[Chen et~al.(2024)Chen, Xiao, Zhang, Luo, Lian, and Liu]{chen2024bgem3}
+Jianlv Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, and Zheng Liu.
+\newblock {BGE M3-Embedding}: Multi-lingual, multi-functionality,
+  multi-granularity text embeddings through self-knowledge distillation, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.03216}.
+
+\bibitem[Sounack et~al.(2025)Sounack, Davis, Durieux, Chaffin, Pollard, Lehman,
+  Johnson, McDermott, Naumann, and Lindvall]{sounack2025bioclinical}
+Thomas Sounack, Joshua Davis, Brigitte Durieux, Antoine Chaffin, Tom~J.
+  Pollard, Eric Lehman, Alistair E.~W. Johnson, Matthew McDermott, Tristan
+  Naumann, and Charlotta Lindvall.
+\newblock {BioClinical ModernBERT}: A state-of-the-art long-context encoder for
+  biomedical and clinical {NLP}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2506.10896}.
+
+\bibitem[{joe32140}()]{st1model}
+{joe32140}.
+\newblock {ModernBERT-base-msmarco}: model card.
+\newblock \url{https://huggingface.co/joe32140/ModernBERT-base-msmarco}.
+\newblock Accessed 20 October 2026.
+
+\bibitem[{CODER authors}()]{coderidentity}
+{CODER authors}.
+\newblock {GanjinZero/UMLSBert\_ENG}: model card and historical model
+  identifier.
+\newblock \url{https://huggingface.co/GanjinZero/UMLSBert_ENG}.
+\newblock Accessed 20 October 2026; identifies this checkpoint as CODER
+  English, not UMLSBert.
+
+\bibitem[{OpenAI}({\natexlab{a}})]{openaimodel}
+{OpenAI}.
+\newblock {text-embedding-3-small}: official model documentation.
+\newblock
+  \url{https://developers.openai.com/api/docs/models/text-embedding-3-small},
+  {\natexlab{a}}.
+\newblock Accessed 20 October 2026.
+
+\bibitem[{OpenAI}({\natexlab{b}})]{openaiguide}
+{OpenAI}.
+\newblock Vector embeddings: official {API} guide.
+\newblock \url{https://developers.openai.com/api/docs/guides/embeddings},
+  {\natexlab{b}}.
+\newblock Accessed 20 October 2026.
+
+\bibitem[Warner et~al.(2024)Warner, Chaffin, Clavi{\'e}, Weller, Hallstr{\"o}m,
+  Taghadouini, Gallagher, Biswas, Ladhak, Aarsen, Cooper, Adams, Howard, and
+  Poli]{warner2024modernbert}
+Benjamin Warner, Antoine Chaffin, Benjamin Clavi{\'e}, Orion Weller, Oskar
+  Hallstr{\"o}m, Said Taghadouini, Alexis Gallagher, Raja Biswas, Faisal
+  Ladhak, Tom Aarsen, Nathan Cooper, Griffin Adams, Jeremy Howard, and Iacopo
+  Poli.
+\newblock Smarter, better, faster, longer: A modern bidirectional encoder for
+  fast, memory efficient, and long context finetuning and inference, 2024.
+\newblock URL \url{https://arxiv.org/abs/2412.13663}.
+
+\bibitem[{National Library of Medicine}({\natexlab{a}})]{meshintro}
+{National Library of Medicine}.
+\newblock Introduction to {MeSH}.
+\newblock \url{https://www.nlm.nih.gov/mesh/introduction.html}, {\natexlab{a}}.
+\newblock Accessed 20 October 2026.
+
+\bibitem[{National Library of Medicine}({\natexlab{b}})]{mesh2026}
+{National Library of Medicine}.
+\newblock Medical subject headings: 2026 {XML} release.
+\newblock \url{https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/},
+  {\natexlab{b}}.
+\newblock desc2026.xml and supp2026.xml; downloaded 13 October 2026; hashes in
+  local provenance manifest.
+
+\bibitem[{Citeline}()]{pharmaprojects}
+{Citeline}.
+\newblock Pharmaprojects: drug development pipeline intelligence.
+\newblock
+  \url{https://www.citeline.com/en/products-services/clinical/pharmaprojects}.
+\newblock Product description accessed 20 October 2026; study data purchased in
+  June 2021 according to investigator provenance.
+
+\bibitem[{NHGRI--EBI GWAS Catalog}({\natexlab{a}})]{gwasrelease2024}
+{NHGRI--EBI GWAS Catalog}.
+\newblock Curated associations download, release 17 june 2024.
+\newblock \url{https://www.ebi.ac.uk/gwas/}, {\natexlab{a}}.
+\newblock gwas\_catalog\_v1.0.2-associations\_e112\_r2024-06-17.tsv; retrieved
+  in June 2024 according to investigator provenance.
+
+\bibitem[Cerezo et~al.(2025)]{cerezo2025gwas}
+Maria Cerezo et~al.
+\newblock {The NHGRI-EBI GWAS Catalog}: standards for reusability,
+  sustainability and diversity.
+\newblock \emph{Nucleic Acids Research}, 53\penalty0 (D1):\penalty0
+  D998--D1005, 2025.
+\newblock \doi{10.1093/nar/gkae1070}.
+\newblock URL \url{https://doi.org/10.1093/nar/gkae1070}.
+
+\bibitem[{NHGRI--EBI GWAS Catalog}({\natexlab{b}})]{gwasdownloads}
+{NHGRI--EBI GWAS Catalog}.
+\newblock Downloading the {GWAS Catalog}.
+\newblock \url{https://www.ebi.ac.uk/gwas/docs/file-downloads/},
+  {\natexlab{b}}.
+\newblock Accessed 20 October 2026; file-format versions and
+  curated-association downloads.
+
+\end{thebibliography}
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{MeSH top-ten precision by shared-record fraction and transport trade-off. Entries are means $\pm$ sample SD across nine $\rho$--$\varepsilon$ settings, after averaging training seeds within each condition. The grid uses $\rho=1,10,50$ and $\varepsilon=10^{-3},10^{-4},10^{-5}$. Correctness requires matching MeSH record IDs. $\Delta$ is logistic minus raw precision in percentage points (pp), calculated before rounding. SD describes parameter variation, not uncertainty in the mean.}
+\label{tab:mesh-top10-alpha-overlap}
+\begin{tabular}{lrrrr}
+\toprule
+Overlap & $\alpha$ & Raw $\pi$ & Logistic $\pi+C+M$ & $\Delta$ (pp) \\
+\midrule
+20\% & 0.0 & $0.4778 \pm 0.3032$ & $0.4533 \pm 0.1936$ & -2.44 \\
+20\% & 0.1 & $0.5444 \pm 0.2506$ & $0.5933 \pm 0.1304$ & +4.89 \\
+20\% & 0.5 & $0.5444 \pm 0.2963$ & $0.6000 \pm 0.2429$ & +5.56 \\
+20\% & 0.9 & $0.6333 \pm 0.2550$ & $0.6556 \pm 0.1857$ & +2.22 \\
+\midrule
+40\% & 0.0 & $0.6667 \pm 0.1936$ & $0.5778 \pm 0.2016$ & -8.89 \\
+40\% & 0.1 & $0.6000 \pm 0.2872$ & $0.7689 \pm 0.0872$ & +16.89 \\
+40\% & 0.5 & $0.6444 \pm 0.2242$ & $0.7800 \pm 0.1000$ & +13.56 \\
+40\% & 0.9 & $0.7444 \pm 0.2242$ & $0.7778 \pm 0.1583$ & +3.33 \\
+\midrule
+60\% & 0.0 & $0.7778 \pm 0.1481$ & $0.7644 \pm 0.1191$ & -1.33 \\
+60\% & 0.1 & $0.7111 \pm 0.3060$ & $0.8933 \pm 0.0843$ & +18.22 \\
+60\% & 0.5 & $0.8000 \pm 0.1871$ & $0.9400 \pm 0.0648$ & +14.00 \\
+60\% & 0.9 & $0.8556 \pm 0.1333$ & $0.8933 \pm 0.0837$ & +3.78 \\
+\midrule
+80\% & 0.0 & $0.8000 \pm 0.1581$ & $0.7933 \pm 0.1942$ & -0.67 \\
+80\% & 0.1 & $0.7889 \pm 0.1833$ & $0.8444 \pm 0.0853$ & +5.56 \\
+80\% & 0.5 & $0.9000 \pm 0.1118$ & $0.9467 \pm 0.0583$ & +4.67 \\
+80\% & 0.9 & $0.8111 \pm 0.1269$ & $0.9422 \pm 0.0570$ & +13.11 \\
+\midrule
+100\% & 0.0 & $0.8111 \pm 0.1364$ & $0.8911 \pm 0.1073$ & +8.00 \\
+100\% & 0.1 & $0.7556 \pm 0.2186$ & $0.9756 \pm 0.0433$ & +22.00 \\
+100\% & 0.5 & $0.9000 \pm 0.1323$ & $0.9778 \pm 0.0441$ & +7.78 \\
+100\% & 0.9 & $0.9222 \pm 0.1641$ & $0.9178 \pm 0.1037$ & -0.44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Matched logistic feature ablation using 5\% labelled training data. Entries are means across 320 conditions after averaging five training seeds. All values are after prevalence correction. Brier score and logarithmic loss are lower for better probability predictions; ROC-AUC, AP and P@10 are higher for better ranking. Entries are mean $\pm$ sample SD across conditions after averaging training seeds; SDs are descriptive, not confidence intervals.}
+\label{tab:mesh-probability-features}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lrrrrr}
+\toprule
+Features & Brier & Log loss & ROC-AUC & AP & P@10 \\
+\midrule
+$\pi$ & $0.1568\pm0.0458$ & $0.4820\pm0.1163$ & $0.8002\pm0.0429$ & $0.6239\pm0.2031$ & $0.7762\pm0.2218$ \\
+$\pi+C$ & $0.1550\pm0.0445$ & $0.4775\pm0.1136$ & $0.7825\pm0.0553$ & $0.6085\pm0.2064$ & $0.8200\pm0.1982$ \\
+$\pi+M$ & $0.1517\pm0.0422$ & $0.4687\pm0.1093$ & $0.7907\pm0.0478$ & $0.6094\pm0.2060$ & $0.7749\pm0.2190$ \\
+$\pi+C+M$ & $0.1508\pm0.0416$ & $0.4668\pm0.1081$ & $0.7897\pm0.0475$ & $0.6126\pm0.2041$ & $0.8111\pm0.1942$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Probability prediction with $\pi+C+M$ across model classes. All learners use matched training and evaluation rows. Means first average five seeds within an alignment and then all 320 alignment conditions. ``Corrected'' denotes the prevalence-based intercept correction. Both probability losses are lower for better predictions. Entries are mean $\pm$ sample SD across conditions after averaging training seeds; SDs are descriptive, not confidence intervals.}
+\label{tab:mesh-probability-models}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lrrrr}
+\toprule
+Model & Brier (raw) & Brier (corrected) & Log loss (corrected) & ROC-AUC (corrected) \\
+\midrule
+Logistic regression & $0.1905\pm0.0227$ & $0.1508\pm0.0416$ & $0.4668\pm0.1081$ & $0.7897\pm0.0475$ \\
+Gradient-boosted trees & $0.1694\pm0.0185$ & $0.1446\pm0.0340$ & $0.4543\pm0.0801$ & $0.7940\pm0.0406$ \\
+Small MLP & $0.1795\pm0.0163$ & $0.1440\pm0.0363$ & $0.4512\pm0.0915$ & $0.7980\pm0.0391$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Prioritization of correct candidate correspondences using 5\% labelled training data. Each mean averages five training seeds within each alignment and then 64 parameter settings. Evaluation uses 3,096 disjoint pairs per alignment. Positive fraction refers to evaluated extracted pairs. AP is average precision; AP lift is the mean within-alignment-and-seed AP-to-positive-fraction ratio; P@10 is precision among the ten highest-ranked candidates. Entries are mean $\pm$ sample SD across conditions after averaging training seeds; SDs are descriptive, not confidence intervals.}
+\label{tab:mesh-prioritization}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lrrrrr}
+\toprule
+Overlap & Positive fraction & ROC-AUC & AP & AP lift & P@10 \\
+\midrule
+20\% & $0.101\pm0.006$ & $0.771\pm0.054$ & $0.306\pm0.072$ & $3.016\pm0.703$ & $0.623\pm0.212$ \\
+40\% & $0.209\pm0.010$ & $0.780\pm0.050$ & $0.492\pm0.082$ & $2.350\pm0.376$ & $0.756\pm0.196$ \\
+60\% & $0.331\pm0.012$ & $0.788\pm0.047$ & $0.640\pm0.072$ & $1.935\pm0.202$ & $0.862\pm0.137$ \\
+80\% & $0.462\pm0.014$ & $0.794\pm0.045$ & $0.752\pm0.060$ & $1.626\pm0.117$ & $0.890\pm0.122$ \\
+100\% & $0.633\pm0.017$ & $0.788\pm0.051$ & $0.848\pm0.044$ & $1.340\pm0.063$ & $0.941\pm0.071$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Endpoint comparison of labelled training fractions on fixed evaluation sets. Each value averages five sampling seeds within an alignment, then 64 parameter settings. Training fractions are relative to all 15,480 extracted pairs; the disjoint evaluation fraction remains 20\%. Entries are mean $\pm$ sample SD across conditions after averaging training seeds; SDs are descriptive, not confidence intervals.}
+\label{tab:mesh-fractions}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lrrrr}
+\toprule
+Overlap & ROC-AUC (5\%) & ROC-AUC (40\%) & AP (5\%) & AP (40\%) \\
+\midrule
+20\% & $0.771\pm0.054$ & $0.774\pm0.052$ & $0.306\pm0.072$ & $0.308\pm0.072$ \\
+40\% & $0.780\pm0.050$ & $0.784\pm0.046$ & $0.492\pm0.082$ & $0.496\pm0.077$ \\
+60\% & $0.788\pm0.047$ & $0.789\pm0.047$ & $0.640\pm0.072$ & $0.641\pm0.071$ \\
+80\% & $0.794\pm0.045$ & $0.794\pm0.046$ & $0.752\pm0.060$ & $0.752\pm0.061$ \\
+100\% & $0.788\pm0.051$ & $0.787\pm0.053$ & $0.848\pm0.044$ & $0.848\pm0.045$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Final FUGW objective and downstream prediction performance by $\alpha$ in the full MeSH grid. Entries are means $\pm$ sample SD across 80 alignments per level: four marginal penalties ($\rho=0.1,1,10,50$), four entropic regularization values ($\varepsilon=10^{-2},10^{-3},10^{-4},10^{-5}$) and five overlap levels. Lower loss and higher ROC-AUC or average precision indicate better values of their respective endpoints. The objective changes with its weights and is not a common measure of matching quality across settings. This analysis is separate from the restricted-grid top-ten comparisons.}
+\label{tab:mesh-loss}
+\begin{tabular}{rrrr}
+\toprule
+$\alpha$ & Final FUGW loss & Prediction ROC-AUC & Average precision \\
+\midrule
+0.0 & $0.11195 \pm 0.03260$ & $0.7875 \pm 0.0490$ & $0.6142 \pm 0.2002$ \\
+0.1 & $0.10233 \pm 0.02992$ & $0.7910 \pm 0.0404$ & $0.6249 \pm 0.1942$ \\
+0.5 & $0.06289 \pm 0.01845$ & $0.7964 \pm 0.0453$ & $0.6277 \pm 0.1996$ \\
+0.9 & $0.02098 \pm 0.00676$ & $0.7583 \pm 0.0684$ & $0.5673 \pm 0.2172$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/mesh/precision_at_10_by_sample_frac.png}
+\caption{\textbf{Enrichment of correct correspondences in a short candidate list.} Precision among the ten highest-ranked evaluation candidates is shown across labelled training fractions and dataset overlap settings. Each evaluation set contains 3,096 fixed, disjoint pairs. At each fraction, points and error bars show means and SDs across 64 FUGW parameter settings after averaging five training seeds within each alignment. The leftmost points correspond to training on 774 labelled candidates (5\%). SDs are descriptive and are not confidence intervals.}
+\label{fig:mesh-prioritization}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\textbf{a}\par
+\includegraphics[width=0.76\linewidth]{figures/mesh/roc_auc_by_sample_frac.png}
+\textbf{b}\par
+\includegraphics[width=0.76\linewidth]{figures/mesh/auprc_by_sample_frac.png}
+\caption{\textbf{Sensitivity of downstream correctness scoring to labelled training fraction.} \textbf{a}, ROC-AUC. \textbf{b}, Average precision (plotted as \texttt{auprc}). The evaluation set contains 3,096 fixed, disjoint pairs per alignment. At each fraction, results are averaged across five training seeds within each alignment and then summarized as means and SDs across 64 parameter settings. Colours identify designed overlap settings. SDs are descriptive and are not confidence intervals.}
+\label{fig:mesh-fractions}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/mesh/probability_quality_by_overlap_frac005.png}
+\caption{\textbf{Corrected probability prediction across source--target overlap settings.} Brier score and logarithmic loss are shown for logistic regression, gradient-boosted trees and the small MLP using $\pi+C+M$. Each point averages 64 FUGW settings after averaging five training seeds within each setting. Overlap is the designed shared-record fraction, not the fraction of correctly extracted pairs. Both losses are lower for better predictions; comparisons across learners should be made within an overlap setting.}
+\label{fig:mesh-probability-overlap}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/mesh/prevalence_correction_frac005.png}
+\caption{\textbf{Prevalence correction improves mean probability prediction.} Brier score and logarithmic loss are compared before and after the common intercept shift for the same fitted models and evaluation pairs. All models use $\pi+C+M$ and a 5\% labelled training subset, from which the target prevalence is estimated. Bars average five seeds within each alignment and then all 320 alignment conditions. Both losses are lower for better probability predictions; the comparison does not imply complete calibration or improved ranking.}
+\label{fig:mesh-probability-correction}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Mean relation composition of unfiltered Informa--GWAS candidates. Percentages are computed within each common FUGW setting and averaged with equal weight across 40 settings. Unknown labels are excluded. Entries are mean $\pm$ sample SD in percentage points across 40 settings.}
+\label{tab:embedding-composition}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lrrr}
+\toprule
+Embedding identifier & Equivalent (\%) & Related (\%) & Unrelated (\%) \\
+\midrule
+BCmodernbertST & $14.91\pm3.33$ & $40.07\pm5.43$ & $45.03\pm7.75$ \\
+CODER & $17.89\pm1.53$ & $45.89\pm5.58$ & $36.21\pm6.12$ \\
+bgem3dense & $16.43\pm1.53$ & $38.80\pm5.24$ & $44.77\pm6.44$ \\
+clinicalbert & $14.12\pm0.55$ & $35.06\pm5.23$ & $50.82\pm5.55$ \\
+clinicalmodernbert & $8.94\pm0.67$ & $31.11\pm2.97$ & $59.95\pm3.36$ \\
+modernbertST & $14.35\pm3.49$ & $35.59\pm4.28$ & $50.06\pm6.75$ \\
+openai & $17.16\pm2.14$ & $53.97\pm4.56$ & $28.86\pm5.74$ \\
+\bottomrule
+\end{tabular}}
+
+
+
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Corrected logistic Brier scores and ROC-AUC at 5\% labelling in Informa--GWAS. Means first average successful seeds within each condition and then the 40 common FUGW settings. Absolute scores across embeddings are affected by differing candidate prevalences. Entries are mean $\pm$ sample SD across conditions after averaging training seeds; SDs are descriptive, not confidence intervals. The second panel reports ROC-AUC on the same conditions.}
+\label{tab:embedding-features}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lrrrr}
+\toprule
+Embedding identifier & $\pi$ & $\pi+C$ & $\pi+M$ & $\pi+C+M$ \\
+\midrule
+\multicolumn{5}{l}{Brier (mean $\pm$ SD)} \\
+BCmodernbertST & $0.0822\pm0.0260$ & $0.0839\pm0.0260$ & $0.0829\pm0.0259$ & $0.0826\pm0.0252$ \\
+CODER & $0.0753\pm0.0200$ & $0.0730\pm0.0178$ & $0.0698\pm0.0198$ & $0.0716\pm0.0197$ \\
+bgem3dense & $0.0644\pm0.0150$ & $0.0666\pm0.0151$ & $0.0642\pm0.0164$ & $0.0664\pm0.0161$ \\
+clinicalbert & $0.0777\pm0.0237$ & $0.0803\pm0.0228$ & $0.0751\pm0.0234$ & $0.0779\pm0.0229$ \\
+clinicalmodernbert & $0.0598\pm0.0222$ & $0.0611\pm0.0207$ & $0.0478\pm0.0181$ & $0.0510\pm0.0176$ \\
+modernbertST & $0.0697\pm0.0268$ & $0.0719\pm0.0263$ & $0.0699\pm0.0268$ & $0.0712\pm0.0257$ \\
+openai & $0.0788\pm0.0235$ & $0.0808\pm0.0215$ & $0.0780\pm0.0241$ & $0.0804\pm0.0228$ \\
+\multicolumn{5}{l}{ROC-AUC (mean $\pm$ SD)} \\
+BCmodernbertST & $0.8572\pm0.1368$ & $0.8505\pm0.1271$ & $0.8483\pm0.1305$ & $0.8549\pm0.1220$ \\
+CODER & $0.9434\pm0.0472$ & $0.9374\pm0.0484$ & $0.9384\pm0.0532$ & $0.9322\pm0.0521$ \\
+bgem3dense & $0.9437\pm0.0496$ & $0.9322\pm0.0632$ & $0.9364\pm0.0647$ & $0.9306\pm0.0687$ \\
+clinicalbert & $0.9275\pm0.0482$ & $0.9097\pm0.0593$ & $0.9100\pm0.0605$ & $0.9017\pm0.0667$ \\
+clinicalmodernbert & $0.8884\pm0.0994$ & $0.8748\pm0.0951$ & $0.9191\pm0.0878$ & $0.9082\pm0.0851$ \\
+modernbertST & $0.9134\pm0.0999$ & $0.9045\pm0.0797$ & $0.9045\pm0.1010$ & $0.9035\pm0.0818$ \\
+openai & $0.9009\pm0.1255$ & $0.8993\pm0.0939$ & $0.8977\pm0.1203$ & $0.8993\pm0.0953$ \\
+\bottomrule
+\end{tabular}}
+
+
+
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/informa/candidate_composition_common40.png}
+\caption{\textbf{Embedding-dependent semantic composition of all candidate mappings.} Equivalent (yes), related and unrelated (no) fractions are shown before probability-based filtering, averaging within-setting fractions equally across 40 common FUGW settings. Unknown references are excluded. These are LLM-judged relations, not expert-adjudicated gold-standard labels.}
+\label{fig:candidate-composition}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/informa/feature_ablation_common40.png}
+\caption{\textbf{Feature contributions vary across embeddings.} Mean prevalence-corrected logistic Brier scores for the seven feature subsets at 5\% training, averaged across successful seeds and common settings. Lower values indicate smaller probability errors; comparisons across embeddings also depend on candidate prevalence.}
+\label{fig:embedding-features}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/informa/nonlinear_by_embedding_common40.png}
+\caption{\textbf{Logistic regression outperforms the tested nonlinear learners within each embedding.} All learners use $\pi+C+M$, 5\% training and prevalence correction. Bars summarize common settings after averaging successful training seeds. The experiment does not optimize feature subsets for the nonlinear learners.}
+\label{fig:embedding-learners}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

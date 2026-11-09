@@ -203,7 +203,7 @@ def calibrate_intercept_shift(raw_prob, target_prevalence):
     return calibrated_prob, c_hat
 
 
-def build_model(args, n_labeled):
+def build_model(args, n_labeled, minority_count=None):
     if args.C is not None:
         if args.penalty == "elasticnet":
             clf = LogisticRegression(
@@ -231,7 +231,7 @@ def build_model(args, n_labeled):
                 class_weight="balanced",
             )
     else:
-        cv = min(5, n_labeled)
+        cv = min(5, minority_count if minority_count is not None else n_labeled)
 
         if cv < 2:
             raise ValueError("At least 2 labeled samples are required.")
@@ -570,7 +570,9 @@ def main():
     X_labeled = X.loc[labeled_mask]
     X_unlabeled = X.loc[unlabeled_mask]
 
-    model = build_model(args, n_labeled=labeled_mask.sum())
+    if y_labeled.value_counts().min() < 2 and args.C is None:
+        raise ValueError("At least two labels per class needed for CV; increase sample fraction")
+    model = build_model(args, n_labeled=labeled_mask.sum(), minority_count=int(y_labeled.value_counts().min()))
     model.fit(X_labeled, y_labeled)
 
     raw_prob_unlabeled = model.predict_proba(X_unlabeled)[:, 1]

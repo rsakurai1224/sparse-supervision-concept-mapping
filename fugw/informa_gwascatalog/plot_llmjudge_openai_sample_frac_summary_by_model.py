@@ -55,7 +55,6 @@ DEFAULT_INPUT = Path(
 
 DEFAULT_MODELS = ["openai", "bgem3dense", "umlsbert", 
     "BCbert", "clinicalbert", "clinicalmodernbert", 
-    "BCmodernbert",
     "modernbertST1", "modernbertST2", "BCmodernbertST"]
 
 DEFAULT_METRICS = [
@@ -73,7 +72,7 @@ RESULT_TO_MODEL = {
     "result2": "bgem3dense",
     "result3": "clinicalbert", # 'clinicalbert' to 'BCbert'
     "result4": "clinicalmodernbert", # exclude due to the mistake to use the same as results5's model
-    "result5": "modernbert", # 'modernbert' to 'BCmodernbert'
+    "result5": None, # 'modernbert' to 'BCmodernbert'
     "result6": "modernbertST1",
     "result7": "modernbertST2",
     "result8": "openai",
@@ -158,13 +157,13 @@ def normalize_model_name(value: object) -> str | None:
         return "umlsbert"
 
     if "clinicalmodernbert" in compact:
-        return None #"clinicalmodernbert"
+        return "clinicalmodernbert"
 
     if "clinicalbert" in compact:
-        return "BCbert"
+        return "clinicalbert"
 
     if "modernbert" in compact:
-        return "BCmodernbert"
+        return None  # Excluded duplicate modernbert.
 
     if "openai" in compact or re.search(r"\bgpt(?:[-_ ]?\d+)?\b", text):
         return "openai"

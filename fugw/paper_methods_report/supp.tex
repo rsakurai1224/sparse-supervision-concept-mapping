@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,amsmath,longtable,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary information: biomedical concept mapping with sparse supervision\par}
+\end{center}
+
+\section{Simulations show model-dependent effects}\label{sec:supp-simulation}
+We evaluated five completed embedding models in 540 controlled MeSH mapping runs (108 conditions per model). Each source and target contained the same 240 concept identities, while target wording and ordering were altered. Thus, these experiments assess candidate reliability under representation perturbations rather than establish that FUGW recovers every correspondence. Bio\_ClinicalBERT and CODER English were not included in the completed simulation. The corrected simulation protocol rescaled the column-normalized features to unit mean row energy; its absolute results should not be pooled with those from the historical Informa protocol.
+
+For probability evaluation, 44 archived complete-case conditions shared by all five retained models and all 20 successful split/training seeds were retained (Table~\ref{tab:simulation-ci}). Adding $M$ to $\pi$ reduced mean Brier score for four models with paired 95\% intervals above zero: BCmodernbertST, 0.00635 [0.00542, 0.00722]; BGE-M3, 0.00813 [0.00714, 0.00920]; ClinicalModernBERT, 0.00217 [0.00133, 0.00291]; modernbertST, 0.00639 [0.00518, 0.00762]. For OpenAI, the improvement was 0.00065 [$-0.00042$, 0.00169]. The lowest mean Brier score was obtained with $\pi+M$ for four models and $\pi+C$ for OpenAI. Adding $C$ to $\pi+M$ did not improve any model's overall mean, although effects differed across subgroups: ClinicalModernBERT at $\alpha=0.9$ improved by 0.00118 [0.00013, 0.00227]. Thus, structural diagnostics can provide complementary information, but neither their benefit nor its magnitude is universal.
+
+\begin{table}[p]
+\centering
+\resizebox{\linewidth}{!}{% Corrected simulation; conditional split-seed CIs. See summary_ja.md for coverage and caveats.
+\begin{tabular}{lrrrr}
+\hline
+Model & $\pi$ & $\pi+C$ & $\pi+M$ & $\pi+C+M$ \\
+\hline
+BCmodernbertST & 0.11634 $\pm$ 0.00775 [0.11309, 0.11961] & 0.11497 $\pm$ 0.00777 [0.11181, 0.11843] & 0.10999 $\pm$ 0.00744 [0.10685, 0.11317] & 0.11163 $\pm$ 0.00769 [0.10838, 0.11492] \\
+bgem3dense & 0.10047 $\pm$ 0.00744 [0.09744, 0.10374] & 0.10075 $\pm$ 0.00704 [0.09792, 0.10387] & 0.09235 $\pm$ 0.00747 [0.08931, 0.09562] & 0.09332 $\pm$ 0.00726 [0.09035, 0.09647] \\
+clinicalmodernbert & 0.15474 $\pm$ 0.00491 [0.15253, 0.15672] & 0.15401 $\pm$ 0.00532 [0.15159, 0.15615] & 0.15257 $\pm$ 0.00520 [0.15023, 0.15465] & 0.15330 $\pm$ 0.00553 [0.15083, 0.15551] \\
+modernbertST & 0.11997 $\pm$ 0.00526 [0.11779, 0.12228] & 0.11923 $\pm$ 0.00590 [0.11679, 0.12180] & 0.11357 $\pm$ 0.00605 [0.11115, 0.11630] & 0.11396 $\pm$ 0.00645 [0.11138, 0.11687] \\
+openai & 0.07088 $\pm$ 0.00684 [0.06803, 0.07384] & 0.06995 $\pm$ 0.00697 [0.06707, 0.07307] & 0.07022 $\pm$ 0.00717 [0.06728, 0.07337] & 0.07048 $\pm$ 0.00749 [0.06740, 0.07379] \\
+\hline
+\midrule
+
+ROC-AUC & $\pi$ & $\pi+C$ & $\pi+M$ & $\pi+C+M$ \\
+\midrule
+BCmodernbertST & $0.9060\pm0.0096$ & $0.8956\pm0.0110$ & $0.8983\pm0.0130$ & $0.8940\pm0.0122$ \\
+bgem3dense & $0.9318\pm0.0059$ & $0.9231\pm0.0065$ & $0.9284\pm0.0080$ & $0.9259\pm0.0083$ \\
+clinicalmodernbert & $0.8075\pm0.0082$ & $0.8010\pm0.0091$ & $0.8138\pm0.0085$ & $0.8062\pm0.0093$ \\
+modernbertST & $0.9140\pm0.0073$ & $0.9047\pm0.0092$ & $0.9088\pm0.0099$ & $0.9081\pm0.0100$ \\
+openai & $0.9121\pm0.0119$ & $0.9035\pm0.0119$ & $0.8958\pm0.0129$ & $0.8948\pm0.0119$ \\
+\bottomrule
+\end{tabular}}
+\caption{Corrected MeSH simulation: mean Brier score [95\% conditional seed-bootstrap interval] across 44 matched conditions and 20 seeds. Lower scores are better. Brier entries report mean $\pm$ sample SD [95\% conditional interval]; SDs are across the condition-averaged training seeds (20 simulation seeds or five Informa seeds). The lower panel gives ROC-AUC mean $\pm$ SD over the same seed summaries. These SDs differ from across-setting SDs in the other tables.}
+\label{tab:simulation-ci}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/simulation/paired_brier_gain_ci.png}
+\caption{Paired Brier gains in the corrected simulation, using 44 matched conditions and 20 seeds. Intervals quantify conditional seed variability.}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/simulation/effects_by_alpha.png}
+\caption{Model-specific diagnostic effects across FUGW alpha in the corrected simulation. Subgroup effects need not agree with the overall mean.}
+\end{figure}
+
+\section{Complete-case feature comparisons}\label{sec:supp-complete-case}
+For paired confidence intervals across the seven retained Informa embedding implementations, we restricted the original 40-setting analysis to 37 settings with successful fits for every model, all five seeds and all four feature sets (Table~\ref{tab:informa-ci}). This restriction changes the estimand relative to the preceding 40-setting summaries. Adding $M$ to $\pi$ produced positive intervals for Bio\_ClinicalBERT, ClinicalModernBERT and CODER English. CODER English was the only implementation with a positive interval for adding $C$ alone (0.00251 [0.00181, 0.00289]); the other six had negative intervals. For ClinicalModernBERT, the improvement from $M$ alone (0.01312 [0.01269, 0.01356]) exceeded that from adding both diagnostics (0.00991 [0.00941, 0.01043]). CODER denotes the CODER English checkpoint.
+
+\begin{table}[p]
+\centering
+\resizebox{\linewidth}{!}{% Mean [95% conditional training-seed CI]. Gains: Brier(pi) - Brier(augmented LR).
+\begin{tabular}{lcccc}
+\hline
+Embedding & $\pi$ Brier & $+M$ improvement & $+C$ improvement & $+(M+C)$ improvement \\
+\hline
+BCmodernbertST & 0.081130 $\pm$ 0.00130 [0.080225, 0.082274] & -0.000733 $\pm$ 0.00105 [-0.001640, +0.000012] & -0.001701 $\pm$ 0.00131 [-0.002883, -0.000876] & -0.000533 $\pm$ 0.00161 [-0.001724, +0.000681] \\
+bgem3dense & 0.062668 $\pm$ 0.00253 [0.060935, 0.064898] & +0.000476 $\pm$ 0.00126 [-0.000481, +0.001428] & -0.002348 $\pm$ 0.00048 [-0.002720, -0.001976] & -0.001742 $\pm$ 0.00085 [-0.002400, -0.001084] \\
+clinicalbert & 0.075800 $\pm$ 0.00146 [0.074613, 0.076864] & +0.002781 $\pm$ 0.00119 [+0.001851, +0.003675] & -0.002855 $\pm$ 0.00105 [-0.003671, -0.002059] & -0.000065 $\pm$ 0.00155 [-0.001291, +0.001068] \\
+clinicalmodernbert & 0.061312 $\pm$ 0.00233 [0.059564, 0.063099] & +0.013124 $\pm$ 0.00055 [+0.012690, +0.013557] & -0.001097 $\pm$ 0.00057 [-0.001508, -0.000633] & +0.009913 $\pm$ 0.00067 [+0.009413, +0.010427] \\
+modernbertST & 0.067996 $\pm$ 0.00197 [0.066616, 0.069710] & +0.000023 $\pm$ 0.00158 [-0.001186, +0.001259] & -0.002044 $\pm$ 0.00044 [-0.002370, -0.001680] & -0.001104 $\pm$ 0.00182 [-0.002581, +0.000166] \\
+openai & 0.079245 $\pm$ 0.00314 [0.076682, 0.081534] & +0.000817 $\pm$ 0.00099 [-0.000002, +0.001529] & -0.001681 $\pm$ 0.00129 [-0.002655, -0.000581] & -0.001455 $\pm$ 0.00105 [-0.002149, -0.000539] \\
+CODER & 0.074212 $\pm$ 0.00216 [0.072648, 0.076120] & +0.005823 $\pm$ 0.00194 [+0.004275, +0.007279] & +0.002510 $\pm$ 0.00078 [+0.001805, +0.002894] & +0.004126 $\pm$ 0.00158 [+0.002983, +0.005387] \\
+\hline
+\midrule
+
+ROC-AUC & $\pi$ & $\pi+C$ & $\pi+M$ & $\pi+C+M$ \\
+\midrule
+BCmodernbertST & $0.8606\pm0.0083$ & $0.8555\pm0.0104$ & $0.8509\pm0.0154$ & $0.8593\pm0.0140$ \\
+bgem3dense & $0.9501\pm0.0002$ & $0.9392\pm0.0056$ & $0.9447\pm0.0059$ & $0.9389\pm0.0051$ \\
+clinicalbert & $0.9319\pm0.0001$ & $0.9160\pm0.0070$ & $0.9150\pm0.0191$ & $0.9087\pm0.0209$ \\
+clinicalmodernbert & $0.8898\pm0.0070$ & $0.8760\pm0.0057$ & $0.9219\pm0.0094$ & $0.9110\pm0.0079$ \\
+modernbertST & $0.9165\pm0.0011$ & $0.9096\pm0.0042$ & $0.9100\pm0.0034$ & $0.9096\pm0.0056$ \\
+openai & $0.9055\pm0.0051$ & $0.9012\pm0.0077$ & $0.9006\pm0.0098$ & $0.9007\pm0.0092$ \\
+CODER & $0.9485\pm0.0001$ & $0.9432\pm0.0045$ & $0.9444\pm0.0102$ & $0.9375\pm0.0062$ \\
+\bottomrule
+\end{tabular}}
+\caption{Informa--GWAS: seven implementations, 37 complete-case settings and five seeds. Entries are means [95\% conditional intervals]. Positive paired Brier gains indicate improvement over fitted, corrected $\pi$-only regression. Brier entries report mean $\pm$ sample SD [95\% conditional interval]; SDs are across the condition-averaged training seeds (20 simulation seeds or five Informa seeds). The lower panel gives ROC-AUC mean $\pm$ SD over the same seed summaries. These SDs differ from across-setting SDs in the other tables.}
+\label{tab:informa-ci}
+\end{table}
+
+\section{Reference-judge sensitivity among the retained embeddings}\label{sec:supp-judge}
+We compared corrected logistic predictions under archived OpenAI and Opus reference judgements on 308 shared embedding--FUGW conditions among the seven retained implementations. The comparison matched successful training seeds within conditions, then weighted conditions equally. Unknown judgements were excluded separately for each judge, so some training and evaluation memberships differ even with identical split seeds.
+
+For $\pi+C+M$, mean Brier decreased from 0.0798 at 5\% training to 0.0709 at 40\% under Opus references, compared with 0.0707 and 0.0626 under OpenAI references (Table~\ref{tab:claude-fractions}; Fig.~\ref{fig:claude-judge}). At 5\% training, $\pi+M$ had the lowest mean corrected Brier for both judges (Table~\ref{tab:claude-features}). These are comparisons against each judge's own references, rather than evidence that one judge is more accurate.
+
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+Metric panels & OpenAI & Claude & OpenAI & Claude \\
+\midrule
+Training & Brier (OpenAI) & Brier (Claude) & Log loss (OpenAI) & Log loss (Claude) \\
+5\% & $0.0707\pm0.0230$ & $0.0798\pm0.0250$ & $0.2768\pm0.1016$ & $0.3053\pm0.1037$ \\
+10\% & $0.0656\pm0.0232$ & $0.0739\pm0.0254$ & $0.2331\pm0.0839$ & $0.2626\pm0.0912$ \\
+20\% & $0.0634\pm0.0235$ & $0.0715\pm0.0258$ & $0.2214\pm0.0840$ & $0.2496\pm0.0895$ \\
+40\% & $0.0626\pm0.0237$ & $0.0709\pm0.0261$ & $0.2163\pm0.0811$ & $0.2440\pm0.0861$ \\
+Training & ROC-AUC (OpenAI) & ROC-AUC (Claude) & AP (OpenAI) & AP (Claude) \\
+5\% & $0.9076\pm0.0839$ & $0.8982\pm0.0863$ & $0.7026\pm0.1903$ & $0.7080\pm0.1843$ \\
+10\% & $0.9176\pm0.0809$ & $0.9079\pm0.0833$ & $0.7251\pm0.1886$ & $0.7294\pm0.1807$ \\
+20\% & $0.9221\pm0.0784$ & $0.9122\pm0.0811$ & $0.7310\pm0.1909$ & $0.7352\pm0.1827$ \\
+40\% & $0.9237\pm0.0798$ & $0.9150\pm0.0799$ & $0.7331\pm0.1942$ & $0.7374\pm0.1864$ \\
+\bottomrule
+\end{tabular}}
+\caption{OpenAI- and Claude-reference mapping prediction on the 308 shared embedding--FUGW conditions. Logistic regression uses $\pi+C+M$ and training-label prevalence correction. Successful matching seeds are averaged within conditions, then conditions are weighted equally. Lower Brier and logarithmic loss are better; higher ROC-AUC and AP are better. Each judge supplies its own references, and evaluation rows can differ after unknown-label exclusion. All four fractions include 308 conditions, with available successful seeds. Entries are mean $\pm$ sample SD across conditions after averaging training seeds; SDs are descriptive, not confidence intervals.}
+\label{tab:claude-fractions}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lrrrr}
+\toprule
+Features & OpenAI Brier & Claude Brier & OpenAI ROC-AUC & Claude ROC-AUC \\
+\midrule
+$C$ & $0.1199\pm0.0257$ & $0.1337\pm0.0317$ & $0.6118\pm0.0887$ & $0.6037\pm0.0950$ \\
+$C+M$ & $0.1202\pm0.0261$ & $0.1340\pm0.0317$ & $0.6141\pm0.0853$ & $0.6087\pm0.0898$ \\
+$M$ & $0.1217\pm0.0268$ & $0.1365\pm0.0329$ & $0.5377\pm0.0696$ & $0.5331\pm0.0741$ \\
+$\pi$ & $0.0715\pm0.0233$ & $0.0805\pm0.0257$ & $0.9140\pm0.0939$ & $0.9038\pm0.0985$ \\
+$\pi+C$ & $0.0729\pm0.0225$ & $0.0821\pm0.0248$ & $0.9048\pm0.0859$ & $0.8952\pm0.0899$ \\
+$\pi+C+M$ & $0.0707\pm0.0230$ & $0.0798\pm0.0250$ & $0.9076\pm0.0839$ & $0.8982\pm0.0863$ \\
+$\pi+M$ & $0.0688\pm0.0238$ & $0.0779\pm0.0262$ & $0.9112\pm0.0926$ & $0.9024\pm0.0932$ \\
+\bottomrule
+\end{tabular}}
+\caption{Feature comparison at 5\% labelled training on the 308 shared conditions, using prevalence-corrected logistic regression. Each column uses that judge's own reference labels. $\pi+M$ has the lowest mean Brier score for both judges. Averages use matched successful seeds and equal condition weights; they are descriptive rather than expert-validated comparisons of judge quality. Entries are mean $\pm$ sample SD across conditions after averaging training seeds; SDs are descriptive, not confidence intervals.}
+\label{tab:claude-features}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/informa/claude_judge_comparison.png}
+\caption{Probability losses decrease with additional labelled training data under both reference judges. Points show corrected $\pi+C+M$ logistic means over the 308 shared conditions after averaging matched successful training seeds. Each judge uses its own reference labels and eligible rows. Lines connect descriptive means and do not show uncertainty intervals.}
+\label{fig:claude-judge}
+\end{figure}
+
+\section{Strict-reference ranking across transport settings}\label{sec:supp-strict}
+The restricted Opus-reference comparison used 36 transport settings per embedding, including $\alpha=0$, and the seven retained embeddings (252 conditions). The candidate and label files include the previously accepted retry answers; no new API requests or fitted models were required for this manuscript revision. Unknown judgements remain excluded. Within each condition, five training seeds were averaged before weighting conditions equally. At $\alpha=0$, $C$ is zero, so the three-feature model does not test an incremental structural contribution.
+
+
+
+At $\alpha=0$, raw and logistic P@10 were 0.8000 and 0.8105, respectively. At $\alpha=0.1$, raw and logistic P@10 were 0.8111 and 0.8151, respectively. At $\alpha=0.5$, raw and logistic P@10 were 0.8206 and 0.8015, respectively. At $\alpha=0.9$, raw and logistic P@10 were 0.8175 and 0.7597, respectively. The corresponding means and SDs are shown alongside MeSH in Table~\ref{tab:top10-strict-alpha}. Raw transport had higher mean ROC-AUC at every $\alpha$. The pattern therefore differed from MeSH, whose largest average top-ten gains occurred at $\alpha=0.1$ and 0.5. These results do not support a general claim that logistic scoring compensates for an inappropriate transport setting.
+
+Across the 36 settings within each embedding, ClinicalModernBERT was the only retained embedding whose logistic mean P@10 exceeded raw transport (0.6290 versus 0.4861). CODER had the highest mean strict-reference P@10 for both methods (0.9444 raw; 0.9172 logistic). These comparisons concern each embedding's generated candidates and do not measure recall of all possible correspondences. Unresolved references may be nonrandom, and LLM reference validity remains separate from API completion or parseable output.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Top-ten precision by $\alpha$ on the restricted transport grid. Entries are means $\pm$ sample SD across seed-averaged conditions: 45 per $\alpha$ for MeSH (nine parameter settings and five overlap levels), and 63 for Informa--GWAS (nine settings and seven embeddings). MeSH uses matching record IDs; Informa--GWAS uses Opus equivalent-only judgements after the six successful retries. These references and aggregation units differ. $\Delta$ is logistic minus raw precision in percentage points (pp); SD does not quantify significance.}
+\label{tab:top10-strict-alpha}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & $\alpha$ & Raw $\pi$ & Logistic $\pi+C+M$ & $\Delta$ (pp) \\
+\midrule
+MeSH & 0.0 & $0.7067 \pm 0.2270$ & $0.6960 \pm 0.2265$ & -1.07 \\
+MeSH & 0.1 & $0.6800 \pm 0.2590$ & $0.8151 \pm 0.1569$ & +13.51 \\
+MeSH & 0.5 & $0.7578 \pm 0.2398$ & $0.8489 \pm 0.1870$ & +9.11 \\
+MeSH & 0.9 & $0.7933 \pm 0.2049$ & $0.8373 \pm 0.1623$ & +4.40 \\
+Informa--GWAS & 0.0 & $0.8000 \pm 0.3095$ & $0.8105 \pm 0.2836$ & +1.05 \\
+Informa--GWAS & 0.1 & $0.8111 \pm 0.2908$ & $0.8151 \pm 0.2528$ & +0.40 \\
+Informa--GWAS & 0.5 & $0.8206 \pm 0.3049$ & $0.8015 \pm 0.2563$ & -1.91 \\
+Informa--GWAS & 0.9 & $0.8175 \pm 0.2709$ & $0.7597 \pm 0.2345$ & -5.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Supplementary Methods}\label{sec:supp-methods}
+\subsection{Primary processing of the historical Informa--GWAS inputs}\label{sec:supp-primary-processing}
+The primary-processing sources were the parent-directory Jupyter notebooks \path{data/regenerate_gene_trait_list20251212.ipynb}, \path{data/regenerate_gene_trait_list_gwascatalog.ipynb} and \path{check_data.ipynb}, together with \path{gen_fugw_inputdata.py}. The accompanying \path{provenance/primary_processing/} directory preserves code-cell extracts without notebook outputs, SHA-256 identifiers of the original sources, an executable reconstruction and its validation report. The reconstruction was checked against the actual archived derived tables and mapping dictionaries; notebook execution order alone was not treated as proof of provenance.
+
+\paragraph{Pharmaprojects vocabulary.}
+The CSV contained 90,522 drug records. Select Drug Disease, Target Entrez Gene ID and Global Status, remove duplicate triples and discard rows missing either disease or gene ID. Split both disease and gene-ID fields on newline characters and explode both columns, forming the combinations within each original record; remove duplicate expanded triples. Join the gene-ID column to the saved \texttt{initial\_alias} column of \path{gProfiler_hsapiens_2025-8-27 13-08-36.csv}, using an inner join and taking its \texttt{name} column as the gene symbol. This archived conversion table is required; a fresh query to an updated gene-conversion service is not an equivalent input. Retain distinct nonmissing disease--symbol pairs. This produces 37,220 pairs and 1,326 distinct disease strings, matching both \path{informa_gene_trait20251212_final.tsv} and \path{informa_gene_trait20260715_final.tsv} exactly on the trait and gene columns. Disease strings are retained without additional trimming, ontology expansion or synonym merging at this stage.
+
+The Informa notebook contains an event-history restriction to records mentioning Preclinical, a status-recoding loop and two different exploded-data variables. Running the visible cells sequentially does not reproduce the archived final table. Consequently, these branches are not asserted as the historical generation procedure. The two archived tables have identical ordered trait--gene pairs but differ in 11,806 \texttt{status\_num} values. The reconstruction deliberately does not generate development-status scores. These scores and gene associations were not used in the text embeddings, FUGW concept alignment or candidate-correctness models reported here. The reconstruction establishes the analysed vocabulary, not the development-status provenance or a reproducible drug-development outcome analysis.
+
+\paragraph{GWAS vocabulary and association rows.}
+Read the 17 June 2024 association release and select MAPPED\_TRAIT, MAPPED\_GENE and PVALUE\_MLOG. Remove duplicate triples, exclude MAPPED\_GENE values containing the literal string \texttt{ - }, and drop missing trait/gene fields. Split MAPPED\_GENE first on \texttt{; } and then on \texttt{, }, exploding after each split. Do not split MAPPED\_TRAIT or map variants to genes anew. Rename the columns to \texttt{trait}, \texttt{gene} and \texttt{weight}; divide the weight by eight and add \texttt{source=gwas\_catalog}. No further significance filter, post-expansion deduplication or trait--gene aggregation is applied. This reproduces the 407,079 archived rows in order, including 9,615 distinct traits; weight differences are restricted to floating-point rounding. The notebook's unassigned \texttt{groupby(...).mean()} expression does not modify its table, and applying that aggregation would not reproduce the archived rows.
+
+\paragraph{Mapping IDs, execution and access.}
+The \path{check_data.ipynb} notebook constructs a shared sorted dictionary across the historical source datasets; \path{gen_fugw_inputdata.py} selects each dataset's dictionary and embedding rows using its saved global indices. The reconstruction retains the archived \path{data/trait_dic.tsv} and the two \path{data/trait_nt/} index files, preserving the original IDs and order, and checks each row against the analysed Informa and GWAS dictionaries. These integer IDs are bookkeeping identifiers. Subsequent embedding text preprocessing is described in the main Methods.
+
+Run \texttt{python reproduce\_primary\_tables.py --data-dir DATA --output-dir OUT} with Python, pandas and NumPy, where DATA contains the archived raw files, conversion table, derived comparison tables and shared dictionary/index files. OUT receives reconstructed tables, ordered mapping dictionaries and a JSON validation report recording input checksums, package versions and comparison results. The bundled report records a successful run against the local archive. The proprietary export and conversion-derived Informa outputs are not redistributed by this supplement; access to the export must be obtained from Citeline under the applicable commercial terms. Public deposition of permitted derived inputs and confirmation of redistribution rights remain necessary before submission. These access restrictions are distinct from the documented processing steps.
+
+\subsection{Claude reference-judge sensitivity analysis}\label{sec:supp-claude-methods}
+We repeated the Informa--GWAS logistic analysis with archived Claude labels (recorded model identifier \texttt{claude-opus-4-5}), using the same repository judging prompt and the same strict label rule: \texttt{yes}=1 and \texttt{related/no}=0. Unresolved responses were excluded, rather than assigned negative labels. The expanded Claude candidate files preserved the original ordered pairs and FUGW features. Seven embedding identifiers were retained after duplicate exclusion; comparisons with the original OpenAI results were restricted to 308 shared conditions among the seven retained embeddings. Historical alternative output files were not pooled into this analysis. Here, OpenAI and Claude denote reference judges; the embedding identifier \texttt{openai} is a distinct experimental factor.
+
+For each judge and condition, we applied the same random 20\% evaluation holdout (split seed 2026), nested training fractions of 5, 10, 20 and 40\%, and training seeds 42--46. The split was applied after excluding that judge's unknown references, so equal seeds do not guarantee equal original row IDs across judges. Balanced logistic regression used fold-local imputation and standardization, ten regularization candidates and internal stratified cross-validation selected by logarithmic loss, with at most five folds. The fold count was reduced to the minority-class count; fits with fewer than two feasible folds were skipped. Prevalence was estimated only from the corresponding training labels. An intercept shift matched the mean evaluation prediction to this training prevalence without using evaluation labels. The fraction comparison used $\pi+C+M$; all seven nonempty subsets of these features were compared at 5\% training. Nonlinear learners were not refitted for Claude.
+
+Descriptive judge comparisons matched condition, training seed, fraction, learner, features and correction stage, retaining only successful fits for both judges. Successful matching seeds were averaged within each condition, followed by equal weighting of conditions. Label agreement and positive fractions used jointly valid candidate-row occurrences, including repeated text pairs across conditions. Neither paired candidate occurrences nor conditions were treated as independent biological replicates. We did not infer a more accurate judge from scores evaluated against different reference labels. The bundled comparison sources, input hashes, run configuration and validation records document provenance separately from the original OpenAI analyses.
+
+\subsection{Controlled simulation and conditional confidence intervals}\label{sec:supp-simulation-methods}
+For the newly implemented extraction pipeline, Bio\_ClinicalBERT, BioClinical ModernBERT and CODER averaged the final four hidden layers followed by attention-mask-aware token mean pooling. SentenceTransformer checkpoints used their packaged pooling modules. Local-model inputs were limited to 512 tokens, and output vectors were L2-normalized. The corrected simulation additionally rescaled column-normalized features to unit mean squared row norm. Only five models completed the simulation; Bio\_ClinicalBERT and CODER English were not included.
+
+
+Three disease-concept cohorts of 240 MeSH records were sampled using seeds 101--103. They contained 642 distinct concepts across 720 occurrences, so cohorts were not independent. Preferred names were retained on the source side; target concepts were permuted and represented by unchanged names, synonyms or definitions, with replacement fractions of 25\%, 50\%, 75\% and 100\%. The 27 conditions contained 1,969 distinct input texts; synonyms were restricted to the same preferred concept, and ambiguous strings and duplicate definitions were screened. The resulting 27 text conditions were crossed with $\alpha=0,0.1,0.5,0.9$, with $\rho=1$ and $\epsilon=0.001$. Known MeSH identity supplied the reference. Each successful probability fit used 96 random training candidates, 96 disjoint evaluation candidates and 48 unused candidates, with 20 split/cross-validation seeds (1000--1019).
+
+For each feature comparison, we first averaged the fixed matched conditions within each seed, then resampled the same seed indices for both feature sets in 10,000 percentile-bootstrap replicates. Positive improvement denotes $\mathrm{Brier}(\pi)-\mathrm{Brier}(\pi+\mathrm{features})$. Simulation bootstrap seed was 20261019; the Informa tables used bootstrap seed 20261020 and training seeds 42--46. Informa training used approximately 66 candidates and a fixed evaluation subset of approximately 265 candidates per condition. All probabilities in the new feature tables are prevalence-corrected logistic-regression predictions: ``$\pi$ only'' denotes a fitted regression using $\pi$, rather than the raw transport score interpreted as a probability. No additional API calls or refitting were required to assemble the manuscript tables.
+
+\section{Supplementary Discussion}\label{sec:supp-discussion}
+The simulation and real-data analyses suggest that a small random labelled subset can help prioritize candidate pairs; the real-data assessment remains conditional on language-model reference judgements. They do not establish complete recovery of true pairs or a universal best feature combination. Model-dependent gains are compatible with differences in training objectives, pooling and normalization, but the present comparisons do not isolate their causal contributions. In particular, a benefit from $C$ is not evidence that source and target geometries must be identical: structural similarity must be measured independently to test that mechanism.
+
+The reported new intervals are conditional seed-bootstrap intervals, not uncertainty intervals for new biological datasets or expert reference judgements. Simulation cohorts share concepts, and retaining only conditions with successful minority-class fits selects a subset of mapping regimes. The primary simulation analysis retained 44 conditions with cohort counts 20, 20 and 4; equal-cohort weighting reduced the number of clearly positive $M$ effects among the retained models. The Informa complete-case table retained 37 of 40 settings. These restrictions, the fixed evaluation subsets, only five training seeds in Informa, and the absence of multiplicity adjustment limit inferential generalization. LLM labels and unresolved historical checkpoint metadata introduce additional uncertainty. A lower mean Brier score assesses probability quality, whereas ranking metrics and identity-based mapping accuracy answer different questions.
+
+\end{document}
