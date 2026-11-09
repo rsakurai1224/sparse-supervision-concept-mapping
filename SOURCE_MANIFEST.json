@@ -1088,16 +1088,16 @@
     {
       "path": "fugw/paper_methods_report/manuscripts.tex",
       "source": "fugw/paper_methods_report/manuscripts.tex",
-      "source_sha256": "c6a67a6c70efb070f1fc800fdcb17ef91915752aa55b0c95372d4c6a34946607",
-      "sha256": "c6a67a6c70efb070f1fc800fdcb17ef91915752aa55b0c95372d4c6a34946607",
-      "bytes": 91894
+      "source_sha256": "917e831e94aa31adb2ac132509514b7725f9491bac94e48485352e729ced8231",
+      "sha256": "917e831e94aa31adb2ac132509514b7725f9491bac94e48485352e729ced8231",
+      "bytes": 92157
     },
     {
       "path": "fugw/paper_methods_report/supp.tex",
       "source": "fugw/paper_methods_report/supp.tex",
-      "source_sha256": "1bc6941e3720696048ee289871111df93a2a570d64f9f9fefcb5443c523a5da1",
-      "sha256": "1bc6941e3720696048ee289871111df93a2a570d64f9f9fefcb5443c523a5da1",
-      "bytes": 28638
+      "source_sha256": "90f699fd02d1557e602f1c20701c36a051ff76963c6eb12d889473a58dd41c02",
+      "sha256": "90f699fd02d1557e602f1c20701c36a051ff76963c6eb12d889473a58dd41c02",
+      "bytes": 28915
     },
     {
       "path": "fugw/paper_methods_report/report_top10_comparison.py",
