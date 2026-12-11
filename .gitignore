@@ -12,6 +12,25 @@
 !/historical_notebooks/embeddings/*.ipynb
 !/fugw/paper_methods_report/figures/**/*.png
 !/fugw/paper_methods_report/figures/**/*.pdf
+!/fugw/paper_methods_report/main_vr1.pdf
+!/fugw/paper_methods_report/supp_vr1.pdf
+!/fugw/paper_methods_report/model_inventory.csv
+!/fugw/paper_methods_report/provenance/seven_model_revision/scope.json
+!/fugw/paper_methods_report/provenance/seven_model_revision/feature_summary.csv
+!/fugw/paper_methods_report/provenance/seven_model_revision/fraction_summary.csv
+!/fugw/paper_methods_report/provenance/seven_model_revision/learner_summary.csv
+!/fugw/paper_methods_report/provenance/seven_model_revision/judge_fraction_summary.csv
+!/fugw/paper_methods_report/provenance/seven_model_revision/opus_by_alpha.csv
+!/fugw/paper_methods_report/provenance/seven_model_revision/threshold_composition.csv
+!/fugw/paper_methods_report/provenance/mesh/mesh_results_loss_and_performance_by_alpha.csv
+!/fugw/paper_methods_report/provenance/mesh/mesh_results_five_percent_source_data.csv
+!/fugw/paper_methods_report/provenance/mesh/mesh_results_sample_fraction_source_data.csv
+!/fugw/paper_methods_report/provenance/mesh/mesh_results_probability_source_data.csv
+!/fugw/paper_methods_report/provenance/mesh/nonlinear_by_overlap.csv
+!/fugw/paper_methods_report/provenance/mesh/nonlinear_iteration_limit_sensitivity.csv
+!/fugw/paper_methods_report/provenance/mesh/nonlinear_prevalence_correction.csv
+!/fugw/paper_methods_report/provenance/mesh/feature_ablation_audit.json
+!/fugw/paper_methods_report/provenance/mesh/nonlinear_comparison_audit.json
 !/.github/workflows/check-release.yml
 # Runtime/credential locations must never be staged, even if source-like.
 **/.env*

@@ -1,0 +1,19 @@
+{
+  "retained_models": [
+    "BCmodernbertST",
+    "CODER",
+    "bgem3dense",
+    "clinicalbert",
+    "clinicalmodernbert",
+    "modernbertST",
+    "openai"
+  ],
+  "historical_common_conditions": 280,
+  "shared_judge_conditions": 308,
+  "opus_conditions": 252,
+  "simulation_models": 5,
+  "simulation_runs": 540,
+  "frozen_simulation_complete_cases": 44,
+  "frozen_informa_complete_cases": 37,
+  "raw_experiments_modified": false
+}

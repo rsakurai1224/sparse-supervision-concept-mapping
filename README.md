@@ -1,16 +1,12 @@
-# Biomedical concept mapping with sparse supervision
+# Sparse supervision supports assessment of biomedical concept mappings
 
-Code collected for the latest `fugw/paper_methods_report/manuscripts.tex` and
-`supp.tex`. This release preserves the historical `fugw/` hierarchy so cross-script
-imports work. See [pipeline map](docs/PIPELINES.md) and [access policy](docs/DATA_ACCESS.md).
+This repository accompanies the submission on scoring biomedical concept mappings with sparse labels. The main analysis covers seven embeddings across 40 shared Informa–GWAS Catalog settings and 320 MeSH term–definition alignments.
 
-This is a code release, not a complete data archive. Proprietary inputs, mapping
-rows, LLM requests/responses, embeddings, fitted models and experiment outputs
-are excluded. Exact manuscript numbers require the archived inputs and run
-configurations; a fresh run with current model/API versions is not guaranteed to
-recreate them. Original READMEs within pipeline folders are historical notes and
-may describe superseded model counts; the two latest TeX files define the final
-reported scope.
+- Read the [main paper (PDF)](fugw/paper_methods_report/main_vr1.pdf) and [supplement (PDF)](fugw/paper_methods_report/supp_vr1.pdf).
+- Build the LaTeX sources with the [paper build instructions](fugw/paper_methods_report/README.md).
+- Find the analysis scripts in the [pipeline map](docs/PIPELINES.md), the checkpoint identifiers in the [model inventory](fugw/paper_methods_report/model_inventory.csv), and numerical summaries and checks in [provenance](fugw/paper_methods_report/provenance).
+
+The pipeline directories preserve historical runs and their original model identifiers. The pipeline map identifies the cohorts used for submission. Reproducing the fits requires archived inputs and run configurations. The [data access guide](docs/DATA_ACCESS.md) describes the licensed inputs and the records held outside this repository.
 
 ## Environment
 
@@ -42,10 +38,4 @@ licensed data outside the repository, for example `PROJECT/data` and
 an ignored runtime directory inside their pipeline folder or explicit CLI path
 arguments. Keep runtime files ignored and never use `git add -f` for them.
 
-## Publication
-
-Initialize Git only in this clean directory, not the old 147 GB working archive.
-Run `python tools/check_release.py` and inspect its report before committing.
-No GitHub repository or remote is created by this bundle. No source-code licence
-is assigned here: the authors must choose one after confirming ownership and
-third-party obligations. Data-provider terms apply separately.
+The repository has no assigned source-code licence. Data-provider terms apply separately.

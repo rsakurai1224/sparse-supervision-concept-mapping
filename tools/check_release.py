@@ -16,6 +16,9 @@ TOKEN=re.compile(r'(?<![A-Za-z0-9])(?:sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}|gh[po
 
 def main():
     manifest=json.loads((ROOT/'SOURCE_MANIFEST.json').read_text())
+    reviewed_tables = {line[2:] for line in (ROOT/'.gitignore').read_text().splitlines()
+                       if line.startswith('!/fugw/paper_methods_report/') and line.endswith('.csv')
+                       and not any(c in line for c in '*?[')}
     errors=[];portable=[];compiled=0;notebooks=0
     paths=set()
     for entry in manifest['files']:
@@ -38,7 +41,8 @@ def main():
         except UnicodeError:text=''
         if TOKEN.search(text):errors.append(f'credential-like literal: {rel}')
         if re.search(r'/data1/|/home/user/|/media/NAS/',text):portable.append(rel)
-        if path.suffix.lower() in {'.csv','.tsv','.pkl','.npy','.npz','.pt','.pth','.jsonl','.zip'}:errors.append(f'data/archive file: {rel}')
+        if path.suffix.lower() in {'.csv','.tsv','.pkl','.npy','.npz','.pt','.pth','.jsonl','.zip'}:
+            if rel not in reviewed_tables or rel not in paths:errors.append(f'data/archive file: {rel}')
         if path.suffix=='.ipynb' and not rel.startswith('historical_notebooks/'):errors.append(f'unreviewed notebook: {rel}')
     # When used in Git, also reject tracked files outside the collected release.
     if (ROOT/'.git').exists():

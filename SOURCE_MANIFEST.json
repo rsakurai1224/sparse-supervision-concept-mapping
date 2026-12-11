@@ -596,6 +596,13 @@
       "bytes": 13827
     },
     {
+      "path": "fugw/informa_gwascatalog/plot_mesh_style_thresholds.py",
+      "source": "fugw/informa_gwascatalog/plot_mesh_style_thresholds.py",
+      "source_sha256": "1f1a0142ba8f37418303355946ebc582eabcd3466fbbe90be519204137ac3a6a",
+      "sha256": "1f1a0142ba8f37418303355946ebc582eabcd3466fbbe90be519204137ac3a6a",
+      "bytes": 7970
+    },
+    {
       "path": "fugw/informa_gwascatalog/plot_probability_evaluation.py",
       "source": "fugw/informa_gwascatalog/plot_probability_evaluation.py",
       "source_sha256": "5556e273edd6c0d870af0224b596d5042cd0a13195a53eb0f9169af861a17839",
@@ -1086,20 +1093,6 @@
       "bytes": 1063
     },
     {
-      "path": "fugw/paper_methods_report/manuscripts.tex",
-      "source": "fugw/paper_methods_report/manuscripts.tex",
-      "source_sha256": "917e831e94aa31adb2ac132509514b7725f9491bac94e48485352e729ced8231",
-      "sha256": "917e831e94aa31adb2ac132509514b7725f9491bac94e48485352e729ced8231",
-      "bytes": 92157
-    },
-    {
-      "path": "fugw/paper_methods_report/supp.tex",
-      "source": "fugw/paper_methods_report/supp.tex",
-      "source_sha256": "90f699fd02d1557e602f1c20701c36a051ff76963c6eb12d889473a58dd41c02",
-      "sha256": "90f699fd02d1557e602f1c20701c36a051ff76963c6eb12d889473a58dd41c02",
-      "bytes": 28915
-    },
-    {
       "path": "fugw/paper_methods_report/report_top10_comparison.py",
       "source": "fugw/paper_methods_report/report_top10_comparison.py",
       "source_sha256": "7198de47e6552db6844398397bb5c58114fa4ef4ee8e4a85a73522fe57594d16",
@@ -1107,81 +1100,235 @@
       "bytes": 8488
     },
     {
-      "path": "fugw/paper_methods_report/figures/mesh/precision_at_10_by_sample_frac.png",
-      "source": "fugw/paper_methods_report/figures/mesh/precision_at_10_by_sample_frac.png",
-      "source_sha256": "8b3ad233f848a716dbc73d1f91dd409487465d1a7c98293b93b0bd39d67785ac",
-      "sha256": "8b3ad233f848a716dbc73d1f91dd409487465d1a7c98293b93b0bd39d67785ac",
-      "bytes": 102839
+      "path": "fugw/paper_methods_report/main_vr1.tex",
+      "source": "fugw/paper_methods_report/final_bundle/main_vr1.tex",
+      "source_sha256": "df4d477e4c81b7cb44b89360c97e547db733b327fa14ee40bbb2248a0e41094f",
+      "sha256": "df4d477e4c81b7cb44b89360c97e547db733b327fa14ee40bbb2248a0e41094f",
+      "bytes": 82310
+    },
+    {
+      "path": "fugw/paper_methods_report/supp_vr1.tex",
+      "source": "fugw/paper_methods_report/final_bundle/supp_vr1.tex",
+      "source_sha256": "1dc170f5cca2e9454fd3494506ac75386f14c26bf13df3f53275351c11f7fb13",
+      "sha256": "1dc170f5cca2e9454fd3494506ac75386f14c26bf13df3f53275351c11f7fb13",
+      "bytes": 50431
+    },
+    {
+      "path": "fugw/paper_methods_report/main_vr1.pdf",
+      "source": "fugw/paper_methods_report/final_bundle/main_vr1.pdf",
+      "source_sha256": "26a05e07c2e962a8d8bb5a35ad3053964ca5128e6d39ff5c5e66c4e4aa893916",
+      "sha256": "26a05e07c2e962a8d8bb5a35ad3053964ca5128e6d39ff5c5e66c4e4aa893916",
+      "bytes": 1069599
+    },
+    {
+      "path": "fugw/paper_methods_report/supp_vr1.pdf",
+      "source": "fugw/paper_methods_report/final_bundle/supp_vr1.pdf",
+      "source_sha256": "27284239a5238dc0b171e4f0941dc50a6c4151a0cee7ed2890b52c8bc5259cc7",
+      "sha256": "27284239a5238dc0b171e4f0941dc50a6c4151a0cee7ed2890b52c8bc5259cc7",
+      "bytes": 941216
+    },
+    {
+      "path": "fugw/paper_methods_report/README.md",
+      "source": "fugw/paper_methods_report/final_bundle/README.md",
+      "source_sha256": "4578d780728c353c4fe250a682018ba37556fca269ee6ddc28c5b6785e697bf7",
+      "sha256": "4578d780728c353c4fe250a682018ba37556fca269ee6ddc28c5b6785e697bf7",
+      "bytes": 548
+    },
+    {
+      "path": "fugw/paper_methods_report/figures/informa/threshold_composition_7_embeddings_common40_train5pct.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/informa/threshold_composition_7_embeddings_common40_train5pct.png",
+      "source_sha256": "54e431dd9a09050ffdde820d062840fcfd459d87c87cd2eae1d16913423b9fb1",
+      "sha256": "54e431dd9a09050ffdde820d062840fcfd459d87c87cd2eae1d16913423b9fb1",
+      "bytes": 113035
+    },
+    {
+      "path": "fugw/paper_methods_report/figures/informa/feature_ablation_common40.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/informa/feature_ablation_common40.png",
+      "source_sha256": "da8213d13a0fada91db2830f663e4294b48878e9ef67e5097409c42cc34d35aa",
+      "sha256": "da8213d13a0fada91db2830f663e4294b48878e9ef67e5097409c42cc34d35aa",
+      "bytes": 94478
+    },
+    {
+      "path": "fugw/paper_methods_report/figures/informa/nonlinear_by_embedding_common40.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/informa/nonlinear_by_embedding_common40.png",
+      "source_sha256": "04f42462fbe9e26083f71a5cf1477aa554db10b6cd66c9174afc5221c24d9812",
+      "sha256": "04f42462fbe9e26083f71a5cf1477aa554db10b6cd66c9174afc5221c24d9812",
+      "bytes": 96707
+    },
+    {
+      "path": "fugw/paper_methods_report/figures/mesh/probability_quality_by_overlap_frac005.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/mesh/probability_quality_by_overlap_frac005.png",
+      "source_sha256": "341fbce9f1dec77121120a45b86626574a13527562c32d76e94a2e6bce2eb3f8",
+      "sha256": "341fbce9f1dec77121120a45b86626574a13527562c32d76e94a2e6bce2eb3f8",
+      "bytes": 172094
     },
     {
       "path": "fugw/paper_methods_report/figures/mesh/roc_auc_by_sample_frac.png",
-      "source": "fugw/paper_methods_report/figures/mesh/roc_auc_by_sample_frac.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/mesh/roc_auc_by_sample_frac.png",
       "source_sha256": "55d40f2f495dffbd7ad5b6c7ec842b0b23167bce0f520d133024fdcd867fea0c",
       "sha256": "55d40f2f495dffbd7ad5b6c7ec842b0b23167bce0f520d133024fdcd867fea0c",
       "bytes": 109521
     },
     {
       "path": "fugw/paper_methods_report/figures/mesh/auprc_by_sample_frac.png",
-      "source": "fugw/paper_methods_report/figures/mesh/auprc_by_sample_frac.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/mesh/auprc_by_sample_frac.png",
       "source_sha256": "aafb27f16c41dc237a506675ab121347bf943afb6350510ea57eb249da362b41",
       "sha256": "aafb27f16c41dc237a506675ab121347bf943afb6350510ea57eb249da362b41",
       "bytes": 97252
     },
     {
-      "path": "fugw/paper_methods_report/figures/mesh/probability_quality_by_overlap_frac005.png",
-      "source": "fugw/paper_methods_report/figures/mesh/probability_quality_by_overlap_frac005.png",
-      "source_sha256": "341fbce9f1dec77121120a45b86626574a13527562c32d76e94a2e6bce2eb3f8",
-      "sha256": "341fbce9f1dec77121120a45b86626574a13527562c32d76e94a2e6bce2eb3f8",
-      "bytes": 172094
+      "path": "fugw/paper_methods_report/figures/simulation/paired_brier_gain_ci.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/simulation/paired_brier_gain_ci.png",
+      "source_sha256": "c164f9886df1a8e16d5fb3a1ee100b1d89d0900ad01685b7b71894c8e44a7842",
+      "sha256": "c164f9886df1a8e16d5fb3a1ee100b1d89d0900ad01685b7b71894c8e44a7842",
+      "bytes": 128032
+    },
+    {
+      "path": "fugw/paper_methods_report/figures/simulation/effects_by_alpha.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/simulation/effects_by_alpha.png",
+      "source_sha256": "952dff4a6193a67029582671051d7d550408c6a13bad94bc30d706dcfa7adc45",
+      "sha256": "952dff4a6193a67029582671051d7d550408c6a13bad94bc30d706dcfa7adc45",
+      "bytes": 352961
+    },
+    {
+      "path": "fugw/paper_methods_report/figures/informa/claude_judge_comparison.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/informa/claude_judge_comparison.png",
+      "source_sha256": "2703684385aa12418e53d3a250b30525497defcb8290a07deabfcbb70c50a047",
+      "sha256": "2703684385aa12418e53d3a250b30525497defcb8290a07deabfcbb70c50a047",
+      "bytes": 120614
     },
     {
       "path": "fugw/paper_methods_report/figures/mesh/prevalence_correction_frac005.png",
-      "source": "fugw/paper_methods_report/figures/mesh/prevalence_correction_frac005.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/mesh/prevalence_correction_frac005.png",
       "source_sha256": "3c52c485bdc0503cfbd12c10be182461c43a769d01900978505095843ffefbae",
       "sha256": "3c52c485bdc0503cfbd12c10be182461c43a769d01900978505095843ffefbae",
       "bytes": 77074
     },
     {
-      "path": "fugw/paper_methods_report/figures/informa/candidate_composition_common40.png",
-      "source": "fugw/paper_methods_report/figures/informa/candidate_composition_common40.png",
-      "source_sha256": "27c468d9077706cbf8b18e566fc26a200434d335451e1834ff75c8775547d277",
-      "sha256": "27c468d9077706cbf8b18e566fc26a200434d335451e1834ff75c8775547d277",
-      "bytes": 99902
+      "path": "fugw/paper_methods_report/figures/mesh/precision_at_10_by_sample_frac.png",
+      "source": "fugw/paper_methods_report/final_bundle/figures/mesh/precision_at_10_by_sample_frac.png",
+      "source_sha256": "8b3ad233f848a716dbc73d1f91dd409487465d1a7c98293b93b0bd39d67785ac",
+      "sha256": "8b3ad233f848a716dbc73d1f91dd409487465d1a7c98293b93b0bd39d67785ac",
+      "bytes": 102839
     },
     {
-      "path": "fugw/paper_methods_report/figures/informa/feature_ablation_common40.png",
-      "source": "fugw/paper_methods_report/figures/informa/feature_ablation_common40.png",
-      "source_sha256": "9b30b6fef43972a6efd725742cb14035488f9921bb63bcd082ce77d2e9c9c3d2",
-      "sha256": "9b30b6fef43972a6efd725742cb14035488f9921bb63bcd082ce77d2e9c9c3d2",
-      "bytes": 98934
+      "path": "fugw/paper_methods_report/provenance/seven_model_revision/scope.json",
+      "source": "fugw/paper_methods_report/provenance/seven_model_revision/scope.json",
+      "source_sha256": "102d27041c0b12ac760b176d31eb0872b5e33fcd8c863fb445b715a7365de101",
+      "sha256": "102d27041c0b12ac760b176d31eb0872b5e33fcd8c863fb445b715a7365de101",
+      "bytes": 432
     },
     {
-      "path": "fugw/paper_methods_report/figures/informa/nonlinear_by_embedding_common40.png",
-      "source": "fugw/paper_methods_report/figures/informa/nonlinear_by_embedding_common40.png",
-      "source_sha256": "b12945d77d0f128484005fb786e5608f262dd53c9bfe6bfd0aab970d05a277c9",
-      "sha256": "b12945d77d0f128484005fb786e5608f262dd53c9bfe6bfd0aab970d05a277c9",
-      "bytes": 101145
+      "path": "fugw/paper_methods_report/provenance/seven_model_revision/feature_summary.csv",
+      "source": "fugw/paper_methods_report/provenance/seven_model_revision/feature_summary.csv",
+      "source_sha256": "dabb49b7340bae098191b8ec9a4c1193cc9fbb117dbd296b08e7e91bed84e101",
+      "sha256": "dabb49b7340bae098191b8ec9a4c1193cc9fbb117dbd296b08e7e91bed84e101",
+      "bytes": 465
     },
     {
-      "path": "fugw/paper_methods_report/figures/simulation/paired_brier_gain_ci.png",
-      "source": "fugw/paper_methods_report/figures/simulation/paired_brier_gain_ci.png",
-      "source_sha256": "c0a99ce2dd9664e8670521df7b809bd5e3b418568d57cfa06033fe153b890fac",
-      "sha256": "c0a99ce2dd9664e8670521df7b809bd5e3b418568d57cfa06033fe153b890fac",
-      "bytes": 129470
+      "path": "fugw/paper_methods_report/provenance/seven_model_revision/fraction_summary.csv",
+      "source": "fugw/paper_methods_report/provenance/seven_model_revision/fraction_summary.csv",
+      "source_sha256": "360fac403e7d9ef3e74f75fabdd17f19378f2848363d4bc2fc5dc7a82621c553",
+      "sha256": "360fac403e7d9ef3e74f75fabdd17f19378f2848363d4bc2fc5dc7a82621c553",
+      "bytes": 198
     },
     {
-      "path": "fugw/paper_methods_report/figures/simulation/effects_by_alpha.png",
-      "source": "fugw/paper_methods_report/figures/simulation/effects_by_alpha.png",
-      "source_sha256": "e21c975492d645daad67066ff8ed9719d401fd9a3aa14d7bb59fba50ecabd324",
-      "sha256": "e21c975492d645daad67066ff8ed9719d401fd9a3aa14d7bb59fba50ecabd324",
-      "bytes": 353117
+      "path": "fugw/paper_methods_report/provenance/seven_model_revision/learner_summary.csv",
+      "source": "fugw/paper_methods_report/provenance/seven_model_revision/learner_summary.csv",
+      "source_sha256": "e975d9be15ed69931e4151d1082e7e92463d7461fa92fe130f2df61e09fa3a71",
+      "sha256": "e975d9be15ed69931e4151d1082e7e92463d7461fa92fe130f2df61e09fa3a71",
+      "bytes": 156
     },
     {
-      "path": "fugw/paper_methods_report/figures/informa/claude_judge_comparison.png",
-      "source": "fugw/paper_methods_report/figures/informa/claude_judge_comparison.png",
-      "source_sha256": "2703684385aa12418e53d3a250b30525497defcb8290a07deabfcbb70c50a047",
-      "sha256": "2703684385aa12418e53d3a250b30525497defcb8290a07deabfcbb70c50a047",
-      "bytes": 120614
+      "path": "fugw/paper_methods_report/provenance/seven_model_revision/judge_fraction_summary.csv",
+      "source": "fugw/paper_methods_report/provenance/seven_model_revision/judge_fraction_summary.csv",
+      "source_sha256": "4514a19255c6be2e259982f5e645a12932d0a217ec756935a0b992a1cc6558aa",
+      "sha256": "4514a19255c6be2e259982f5e645a12932d0a217ec756935a0b992a1cc6558aa",
+      "bytes": 2097
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/seven_model_revision/opus_by_alpha.csv",
+      "source": "fugw/paper_methods_report/provenance/seven_model_revision/opus_by_alpha.csv",
+      "source_sha256": "b6a86ce8a08159eeb8b7b340cbde9c22e86be5df32d5e821556aadb9daf5c98c",
+      "sha256": "b6a86ce8a08159eeb8b7b340cbde9c22e86be5df32d5e821556aadb9daf5c98c",
+      "bytes": 801
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/mesh/mesh_results_loss_and_performance_by_alpha.csv",
+      "source": "fugw/paper_methods_report/provenance/mesh/mesh_results_loss_and_performance_by_alpha.csv",
+      "source_sha256": "657bf5e41afd1d4a0556283ce1b3b74dba26705a6652783974f597bea67c21f6",
+      "sha256": "657bf5e41afd1d4a0556283ce1b3b74dba26705a6652783974f597bea67c21f6",
+      "bytes": 577
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/mesh/mesh_results_five_percent_source_data.csv",
+      "source": "fugw/paper_methods_report/provenance/mesh/mesh_results_five_percent_source_data.csv",
+      "source_sha256": "cb08ca458a6228fd9817f1abc82817f611f6c23c8d3e8e2e4451ee8c8e015d99",
+      "sha256": "cb08ca458a6228fd9817f1abc82817f611f6c23c8d3e8e2e4451ee8c8e015d99",
+      "bytes": 1594
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/mesh/mesh_results_sample_fraction_source_data.csv",
+      "source": "fugw/paper_methods_report/provenance/mesh/mesh_results_sample_fraction_source_data.csv",
+      "source_sha256": "1c90945de57c7cc03933b703b5953c057d8dcede7534ce4c16c88a25adede550",
+      "sha256": "1c90945de57c7cc03933b703b5953c057d8dcede7534ce4c16c88a25adede550",
+      "bytes": 6100
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/mesh/mesh_results_probability_source_data.csv",
+      "source": "fugw/paper_methods_report/provenance/mesh/mesh_results_probability_source_data.csv",
+      "source_sha256": "5cde830c8b049ee63472dba4ae1a02d91cf414d02d0ab2a810d0dff1cc384e98",
+      "sha256": "5cde830c8b049ee63472dba4ae1a02d91cf414d02d0ab2a810d0dff1cc384e98",
+      "bytes": 670
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/mesh/nonlinear_by_overlap.csv",
+      "source": "fugw/paper_methods_report/provenance/mesh/nonlinear_by_overlap.csv",
+      "source_sha256": "fc469d1c7862fb0431bd360782e8b8852f1efe8439b5b30802e0d07ca4543a45",
+      "sha256": "fc469d1c7862fb0431bd360782e8b8852f1efe8439b5b30802e0d07ca4543a45",
+      "bytes": 2287
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/mesh/nonlinear_iteration_limit_sensitivity.csv",
+      "source": "fugw/paper_methods_report/provenance/mesh/nonlinear_iteration_limit_sensitivity.csv",
+      "source_sha256": "0436f91030f8836a94eff18eb1ec90d62ab5bf707a1a0a1990a86edb116974f1",
+      "sha256": "0436f91030f8836a94eff18eb1ec90d62ab5bf707a1a0a1990a86edb116974f1",
+      "bytes": 513
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/mesh/nonlinear_prevalence_correction.csv",
+      "source": "fugw/paper_methods_report/provenance/mesh/nonlinear_prevalence_correction.csv",
+      "source_sha256": "24b65dfdcc86f1d8d2d7550aef5c54a83246bf22375cedf50e87c468e513d8cb",
+      "sha256": "24b65dfdcc86f1d8d2d7550aef5c54a83246bf22375cedf50e87c468e513d8cb",
+      "bytes": 573
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/mesh/feature_ablation_audit.json",
+      "source": "fugw/paper_methods_report/provenance/mesh/feature_ablation_audit.json",
+      "source_sha256": "f28c756d3ff5540b73019203065976c8dfd676b81af46c391764d7d4f6a61999",
+      "sha256": "f28c756d3ff5540b73019203065976c8dfd676b81af46c391764d7d4f6a61999",
+      "bytes": 824
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/mesh/nonlinear_comparison_audit.json",
+      "source": "fugw/paper_methods_report/provenance/mesh/nonlinear_comparison_audit.json",
+      "source_sha256": "0417c7a476f1536027ea9852ad9bcf8e9a33c4ddd7842d9113d69fae721151af",
+      "sha256": "0417c7a476f1536027ea9852ad9bcf8e9a33c4ddd7842d9113d69fae721151af",
+      "bytes": 632
+    },
+    {
+      "path": "fugw/paper_methods_report/provenance/seven_model_revision/threshold_composition.csv",
+      "source": "fugw/informa_gwascatalog/mesh_style_analysis/report/submission_thresholds/accepted_composition.csv",
+      "source_sha256": "5d49d0ebc79f152c463a2a26521a72e5d332a2c2fba95bcd36279036e5af1c7d",
+      "sha256": "5d49d0ebc79f152c463a2a26521a72e5d332a2c2fba95bcd36279036e5af1c7d",
+      "bytes": 37294
+    },
+    {
+      "path": "fugw/paper_methods_report/model_inventory.csv",
+      "source": "fugw/paper_methods_report/model_inventory.csv",
+      "source_sha256": "04d3fcef5898c8d4f5a5a9804f71de3a916fe0fa148c429cbd142b0c17fab461",
+      "sha256": "14c408cabb0814ec1113f623cf157fb68d6f656e9994923f74c83d609ba30a37",
+      "bytes": 3358
     }
   ],
   "redactions": [

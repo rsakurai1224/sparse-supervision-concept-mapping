@@ -1,0 +1,28 @@
+{
+  "inputs": 320,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "features": [
+    "pi",
+    "C",
+    "M"
+  ],
+  "sample_fracs": [
+    0.05
+  ],
+  "records": 11200,
+  "verified_checkpoints": 4800,
+  "seed_averages_reproduced": true,
+  "metric_and_model_info_hashes_verified": true,
+  "prediction_hashes_verified": false,
+  "convergence_warning_count": 2753,
+  "selected_mlp_at_iteration_limit": 10,
+  "excluded_conditions_in_sensitivity": 10,
+  "config_sha256": "509ee3efd691c0be71f09b009031d240fa2409e7aeabe33dc1507eb4e417ddb4",
+  "summary_sha256": "ee4bd276014ebd96e536627cf5f3e1e01777008934ecb15f138b62c7072bef24"
+}

@@ -5,8 +5,9 @@ CODEOWNERS, branches, directory names, Unix chmod and .gitignore do not make a
 folder private inside a public repository. Use two separate repositories or keep
 licensed data outside Git:
 
-* Public repository: analysis code, cleaned code-only notebooks, manuscript,
-  figure dependencies, pipeline documentation and source checksums.
+* The code release includes the submission PDFs and LaTeX, figures, analysis
+  code, code-only notebooks, the seven-embedding model inventory, aggregate
+  numerical summaries, audit records and source checksums.
 * Restricted storage/private repository: Pharmaprojects exports and any derived
   dictionaries, gene–trait tables, embeddings, candidate rows, reference labels,
   LLM request/response logs, predictions and configurations containing such data.
@@ -20,9 +21,10 @@ https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-f
 The Informa-related source directories in this public bundle contain algorithms,
 not the proprietary dataset. The shared global trait dictionary also contains
 Informa terms and is excluded, even when another dataset uses its integer IDs.
-Numerical figure dependencies are included only as referenced by the manuscript;
-row-level source evidence is excluded. These figures and manuscript contents
-still require the authors' ordinary publication-rights review.
+The threshold table records pooled counts by cutoff and probability variant.
+Other summary tables report metrics by model, training fraction or experimental
+condition. Candidate pairs, individual judgements and fit-level predictions stay
+in the controlled archive. [Numerical summaries](../fugw/paper_methods_report/provenance)
 
 Access requirements:
 

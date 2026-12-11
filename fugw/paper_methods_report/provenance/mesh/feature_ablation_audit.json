@@ -1,0 +1,34 @@
+{
+  "inputs": 320,
+  "expected_checkpoints": 1600,
+  "verified_metric_checkpoints": 1600,
+  "result_rows": 24000,
+  "sample_fracs": [
+    0.05
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "training_sizes": [
+    774
+  ],
+  "evaluation_sizes": [
+    3096
+  ],
+  "config_sha256": "7660959246e7c0679a6438fcf46f34ff6940e8f15984895afb1918a57cfa7d97",
+  "summary_sha256": "f1cb82f51c4f9bd45f0716683d5d5ffd4ac005e7287a214fc9bbe5731922e073",
+  "seed_average_reproduced": true,
+  "metrics_checkpoint_hashes_verified": true,
+  "full_prediction_hashes_verified": false,
+  "dependency_versions": {
+    "numpy": "2.0.1",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2",
+    "sklearn": "1.6.1"
+  },
+  "interpretation": "Descriptive, equal weighting after seed averaging; no independent replicate or significance claim."
+}

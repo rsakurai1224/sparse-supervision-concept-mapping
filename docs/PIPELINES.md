@@ -1,9 +1,8 @@
-# Pipeline map for the latest manuscript and supplement
+# Pipeline map for the submission
 
-Run from the indicated working directory. All paths below are in this release.
-Historical sources are preserved; this map distinguishes code availability from
-recovery of an exact archived run. Large computation and paid API calls were not
-rerun to assemble the release.
+The Informa–GWAS comparison uses the original 40 shared transport settings and seven retained embeddings (280 conditions). Historical run directories store CODER as `umlsbert`, BCbert as `clinicalbert`, BCmodernbert as `clinicalmodernbert`, and modernbertST as `modernbertST1`. The other three identifiers are `bgem3dense`, `BCmodernbertST`, and `openai`. Historical eight-model summaries include `modernbertST2`. Use the seven-model summaries for submission values. [Model inventory](../fugw/paper_methods_report/model_inventory.csv) · [Submission summaries](../fugw/paper_methods_report/provenance/seven_model_revision)
+
+The MeSH term–definition benchmark uses five overlap levels and 64 transport settings (320 alignments). The controlled simulation uses five completed embeddings, 540 mapping runs and 44 complete-case conditions for probability evaluation. [MeSH benchmark summaries and checks](../fugw/paper_methods_report/provenance/mesh)
 
 | Manuscript analysis | Working directory and entry points | Required input / limitation |
 | --- | --- | --- |
@@ -19,12 +18,23 @@ rerun to assemble the release.
 | Informa/GWAS alignment and candidate extraction | `fugw/informa_gwascatalog/`: `fugw_cpu_v7.py`, `fugw_extract_1to1.py`, dated FUGW launchers | Licensed 1,326-term Informa and 9,615-term GWAS dictionaries and historical embeddings; older grids differ |
 | OpenAI reference judgement | `fugw/informa_gwascatalog/medical_relation_cli/`: `batch_openai_cli.py`, shared `common.py` | Private candidate terms; environment API key and paid requests; request logs remain restricted |
 | Matched Informa fractions/features/learners | `fugw/informa_gwascatalog/`: `run_mesh_style_analysis.py`, `summarize_mesh_style_analysis.py`, `model_policy.py` | Labelled candidate CSVs and original configuration; manuscript retains seven distinct embeddings and 40 common settings |
+| Informa threshold composition (main figure and table) | `fugw/informa_gwascatalog/plot_mesh_style_thresholds.py --submission` | Saved π+C+M logistic predictions and three-way judge labels. Pool held-out prediction counts across successful fits at 5% training. |
 | Informa complete-case intervals | `fugw/informa_gwascatalog/`: `make_all_embedding_brier_ci_table.py` | Archived successful fits; 37 matched settings, five training seeds |
-| ST2 prefix sensitivity | `fugw/informa_gwascatalog/`: `run_st2_prefix_experiment.py`, `summarize_st2_prefix_results.py`; `fugw/simulation/experiment_st2_prefix.py` | Prefix experiment has a separate protocol; do not pool with historical scores |
 | Alternative reference judge | `fugw/informa_gwascatalog_claude/claude_judge_comparison/workflow.py`; `run_mapping_prediction.sh`, `compare_mapping_predictions.py` | Controlled exact ordered text-pair labels; original judge comparison retains 308 shared conditions after model exclusions |
 | Top-ten and broad-reference analyses | `fugw/paper_methods_report/report_top10_comparison.py`, `top10_comparison/evaluate_alpha0.py`, `reanalyze_opus_successes.py`, `summarize_restricted27.py`, `validate_retry_success_reanalysis.py`, `alpha0_extension/validate_and_report.py` | Archived candidates, prior split membership and accepted retry labels; final supplement uses seven embeddings and 36 settings (252 conditions); do not submit retries again to reproduce tables |
 | Corrected controlled simulation | `fugw/simulation/`: `prepare_mesh_catalog.py`, `build_conditions.py`, `embed_conditions.py`, `run_simulation.py`, `report_corrected_simulation.py`, `seed_confidence_intervals.py`, `report_model_trends.py`, `plot_corrected_intervals.py` | MeSH records, design/configs and checkpoint revisions; column-normalized features are additionally scaled to unit mean row energy; five completed models, 44 complete-case conditions and 20 seeds |
-| Final presentation | `fugw/paper_methods_report/manuscripts.tex`, `supp.tex`, directly referenced `figures/` | Build supplement, then manuscript, then repeat to resolve cross-document refs; requires LaTeX packages in the TeX preamble |
+| Submission sources and PDFs | [Main manuscript](../fugw/paper_methods_report/main_vr1.tex), [supplement](../fugw/paper_methods_report/supp_vr1.tex), [build instructions](../fugw/paper_methods_report/README.md) | Build the supplement first so LaTeX resolves its labels in the main paper. |
+
+## Reproduce the Informa threshold counts
+
+From the repository root, supply the archived `mesh_style_analysis` directory containing the fit summary, configuration, coverage and saved predictions.
+
+```bash
+python fugw/informa_gwascatalog/plot_mesh_style_thresholds.py --submission \
+  --input-dir /path/to/mesh_style_analysis --output-dir /path/to/report
+```
+
+The command writes `accepted_composition.csv` and plots for the unadjusted and prevalence-corrected probabilities. A candidate contributes once per fit in which it was evaluated. In the calibrated rows, the 1,397 successful fits contribute 370,185 held-out predictions at cutoff zero. At 0.50, 28,372 of 39,216 retained predictions were judged equivalent. At 0.90, the counts are 13,080 of 15,035. [Submission threshold counts](../fugw/paper_methods_report/provenance/seven_model_revision/threshold_composition.csv)
 
 ## Important boundaries
 
