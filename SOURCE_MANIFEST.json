@@ -1100,41 +1100,6 @@
       "bytes": 8488
     },
     {
-      "path": "fugw/paper_methods_report/main_vr1.tex",
-      "source": "fugw/paper_methods_report/final_bundle/main_vr1.tex",
-      "source_sha256": "df4d477e4c81b7cb44b89360c97e547db733b327fa14ee40bbb2248a0e41094f",
-      "sha256": "df4d477e4c81b7cb44b89360c97e547db733b327fa14ee40bbb2248a0e41094f",
-      "bytes": 82310
-    },
-    {
-      "path": "fugw/paper_methods_report/supp_vr1.tex",
-      "source": "fugw/paper_methods_report/final_bundle/supp_vr1.tex",
-      "source_sha256": "1dc170f5cca2e9454fd3494506ac75386f14c26bf13df3f53275351c11f7fb13",
-      "sha256": "1dc170f5cca2e9454fd3494506ac75386f14c26bf13df3f53275351c11f7fb13",
-      "bytes": 50431
-    },
-    {
-      "path": "fugw/paper_methods_report/main_vr1.pdf",
-      "source": "fugw/paper_methods_report/final_bundle/main_vr1.pdf",
-      "source_sha256": "26a05e07c2e962a8d8bb5a35ad3053964ca5128e6d39ff5c5e66c4e4aa893916",
-      "sha256": "26a05e07c2e962a8d8bb5a35ad3053964ca5128e6d39ff5c5e66c4e4aa893916",
-      "bytes": 1069599
-    },
-    {
-      "path": "fugw/paper_methods_report/supp_vr1.pdf",
-      "source": "fugw/paper_methods_report/final_bundle/supp_vr1.pdf",
-      "source_sha256": "27284239a5238dc0b171e4f0941dc50a6c4151a0cee7ed2890b52c8bc5259cc7",
-      "sha256": "27284239a5238dc0b171e4f0941dc50a6c4151a0cee7ed2890b52c8bc5259cc7",
-      "bytes": 941216
-    },
-    {
-      "path": "fugw/paper_methods_report/README.md",
-      "source": "fugw/paper_methods_report/final_bundle/README.md",
-      "source_sha256": "4578d780728c353c4fe250a682018ba37556fca269ee6ddc28c5b6785e697bf7",
-      "sha256": "4578d780728c353c4fe250a682018ba37556fca269ee6ddc28c5b6785e697bf7",
-      "bytes": 548
-    },
-    {
       "path": "fugw/paper_methods_report/figures/informa/threshold_composition_7_embeddings_common40_train5pct.png",
       "source": "fugw/paper_methods_report/final_bundle/figures/informa/threshold_composition_7_embeddings_common40_train5pct.png",
       "source_sha256": "54e431dd9a09050ffdde820d062840fcfd459d87c87cd2eae1d16913423b9fb1",

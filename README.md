@@ -2,9 +2,7 @@
 
 This repository accompanies the submission on scoring biomedical concept mappings with sparse labels. The main analysis covers seven embeddings across 40 shared Informa–GWAS Catalog settings and 320 MeSH term–definition alignments.
 
-- Read the [main paper (PDF)](fugw/paper_methods_report/main_vr1.pdf) and [supplement (PDF)](fugw/paper_methods_report/supp_vr1.pdf).
-- Build the LaTeX sources with the [paper build instructions](fugw/paper_methods_report/README.md).
-- Find the analysis scripts in the [pipeline map](docs/PIPELINES.md), the checkpoint identifiers in the [model inventory](fugw/paper_methods_report/model_inventory.csv), and numerical summaries and checks in [provenance](fugw/paper_methods_report/provenance).
+Find the analysis scripts in the [pipeline map](docs/PIPELINES.md), checkpoint identifiers in the [model inventory](fugw/paper_methods_report/model_inventory.csv), and numerical summaries and checks in [provenance](fugw/paper_methods_report/provenance).
 
 The pipeline directories preserve historical runs and their original model identifiers. The pipeline map identifies the cohorts used for submission. Reproducing the fits requires archived inputs and run configurations. The [data access guide](docs/DATA_ACCESS.md) describes the licensed inputs and the records held outside this repository.
 

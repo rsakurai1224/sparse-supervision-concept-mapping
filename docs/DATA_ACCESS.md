@@ -5,7 +5,7 @@ CODEOWNERS, branches, directory names, Unix chmod and .gitignore do not make a
 folder private inside a public repository. Use two separate repositories or keep
 licensed data outside Git:
 
-* The code release includes the submission PDFs and LaTeX, figures, analysis
+* The code release includes figures, analysis
   code, code-only notebooks, the seven-embedding model inventory, aggregate
   numerical summaries, audit records and source checksums.
 * Restricted storage/private repository: Pharmaprojects exports and any derived

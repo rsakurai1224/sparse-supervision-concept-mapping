@@ -4,7 +4,6 @@
 !*.py
 !*.sh
 !*.md
-!*.tex
 !requirements*.txt
 !.gitignore
 !SOURCE_MANIFEST.json
@@ -12,8 +11,6 @@
 !/historical_notebooks/embeddings/*.ipynb
 !/fugw/paper_methods_report/figures/**/*.png
 !/fugw/paper_methods_report/figures/**/*.pdf
-!/fugw/paper_methods_report/main_vr1.pdf
-!/fugw/paper_methods_report/supp_vr1.pdf
 !/fugw/paper_methods_report/model_inventory.csv
 !/fugw/paper_methods_report/provenance/seven_model_revision/scope.json
 !/fugw/paper_methods_report/provenance/seven_model_revision/feature_summary.csv
